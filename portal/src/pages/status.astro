@@ -1,0 +1,139 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { extractCatalogUrls } from "../lib/curriculum";
+
+const catalog = extractCatalogUrls();
+---
+
+<BaseLayout title="Platform Status & Telemetry" activeNav="status">
+  <section class="hero" style="padding-bottom:1.25rem;">
+    <span class="badge badge-lab">Read-Only Public Observability Showcase</span>
+    <h1>Live Platform Telemetry & Link-Health SLOs</h1>
+    <p>
+      Powered by our distroless Go operational microservice (<code>services/prober</code>), which
+      periodically verifies HTTP reachability across all {catalog.length} curated MIT, Stanford, ETH
+      Zürich, UC Berkeley, Cambridge, and CERN URLs and exports Prometheus histograms scraped by Grafana.
+    </p>
+  </section>
+
+  <div class="grid-3" style="margin-bottom:1.5rem;">
+    <div class="card">
+      <div class="section-label" style="margin-top:0;">Telemetry Mode</div>
+      <div id="st-mode" class="mono" style="font-size:1.4rem;font-weight:700;color:var(--mauve);">Connecting...</div>
+      <div id="st-updated" style="font-size:0.84rem;color:var(--subtext0);margin-top:0.25rem;">Querying /api/status</div>
+    </div>
+
+    <div class="card">
+      <div class="section-label" style="margin-top:0;">Curated Link Availability</div>
+      <div id="st-health" class="mono" style="font-size:1.4rem;font-weight:700;color:var(--green);">—</div>
+      <div id="st-counts" style="font-size:0.84rem;color:var(--subtext0);margin-top:0.25rem;">{catalog.length} cataloged primary URLs</div>
+    </div>
+
+    <div class="card">
+      <div class="section-label" style="margin-top:0;">Service Runtime & Build</div>
+      <div id="st-version" class="mono" style="font-size:1.4rem;font-weight:700;color:var(--blue);">—</div>
+      <div id="st-uptime" style="font-size:0.84rem;color:var(--subtext0);margin-top:0.25rem;">Signed OCI Release · Kyverno Verified</div>
+    </div>
+  </div>
+
+  <section class="card" style="margin-bottom:1.5rem;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.85rem;">
+      <div>
+        <div class="section-label" style="margin:0;">Curated Resource Link Probe Results</div>
+        <div style="font-size:0.86rem;color:var(--subtext0);">
+          Live output from <code>GET /api/status</code> (gracefully falls back to build-time catalog preview when running Astro statically without the Go backend).
+        </div>
+      </div>
+      <button id="refresh-status" class="btn" type="button">Refresh Probe Data</button>
+    </div>
+
+    <div class="prose" style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Discipline</th>
+            <th>Module</th>
+            <th>Resource</th>
+            <th>Status</th>
+            <th>Latency</th>
+          </tr>
+        </thead>
+        <tbody id="st-table-body">
+          {catalog.slice(0, 15).map((item) => (
+            <tr>
+              <td class="mono">{item.discipline_id}</td>
+              <td class="mono">{item.module_code}</td>
+              <td><a href={item.url} target="_blank" rel="noopener noreferrer">{item.title}</a></td>
+              <td><span class="badge badge-seeded">cataloged</span></td>
+              <td class="mono">—</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-label" style="margin-top:0;">Internal Grafana & Prometheus (Private Management Plane)</div>
+    <p style="margin:0.35rem 0 0;color:var(--subtext1);font-size:0.92rem;">
+      Per <strong>ADR-0004</strong>, full Grafana admin panels, Prometheus UI, Argo CD, GitLab CE, and Harbor
+      remain strictly behind our Tailscale mesh VPN. The Go prober exports <code>polymath_link_up</code>,
+      <code>polymath_link_probe_duration_seconds</code>, and <code>polymath_http_request_duration_seconds</code>
+      at <code>:8081/metrics</code> for in-cluster Prometheus scraping and multi-burn-rate SLO alerting.
+    </p>
+  </section>
+
+  <script is:inline define:vars={{ catalogCount: catalog.length }}>
+    (() => {
+      const modeEl = document.getElementById("st-mode");
+      const updatedEl = document.getElementById("st-updated");
+      const healthEl = document.getElementById("st-health");
+      const countsEl = document.getElementById("st-counts");
+      const versionEl = document.getElementById("st-version");
+      const uptimeEl = document.getElementById("st-uptime");
+      const tbody = document.getElementById("st-table-body");
+
+      const loadStatus = async () => {
+        try {
+          const res = await fetch("/api/status", { headers: { Accept: "application/json" } });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+
+          if (modeEl) modeEl.textContent = "LIVE · Go Prober";
+          if (updatedEl) updatedEl.textContent = `Last probe: ${data.last_probe_at || "just now"}`;
+          const pct = data.total_links > 0 ? ((data.healthy_links / data.total_links) * 100).toFixed(1) : "0.0";
+          if (healthEl) healthEl.textContent = `${pct}% UP`;
+          if (countsEl) countsEl.textContent = `${data.healthy_links} / ${data.total_links} links reachable`;
+          if (versionEl) versionEl.textContent = data.version || "v1.0.0";
+          if (uptimeEl) uptimeEl.textContent = `Uptime: ${Math.round(data.uptime_seconds || 0)}s · Go ${data.go_version || ""}`;
+
+          if (tbody && Array.isArray(data.results) && data.results.length > 0) {
+            tbody.innerHTML = data.results
+              .slice(0, 30)
+              .map((r) => {
+                const badgeClass = r.healthy ? "badge-tier-intuitive" : "badge-seeded";
+                const statusLabel = r.healthy ? `HTTP ${r.status_code}` : (r.error || `HTTP ${r.status_code || "ERR"}`);
+                return `<tr>
+                  <td class="mono">${r.discipline_id}</td>
+                  <td class="mono">${r.module_code}</td>
+                  <td><a href="${r.url}" target="_blank" rel="noopener noreferrer">${r.title}</a></td>
+                  <td><span class="badge ${badgeClass}">${statusLabel}</span></td>
+                  <td class="mono">${r.latency_ms} ms</td>
+                </tr>`;
+              })
+              .join("");
+          }
+        } catch {
+          if (modeEl) modeEl.textContent = "STATIC PREVIEW";
+          if (updatedEl) updatedEl.textContent = "Go prober microservice not attached on this host";
+          if (healthEl) healthEl.textContent = `${catalogCount} URLs`;
+          if (countsEl) countsEl.textContent = "Exported at /api/urls.json for Go prober";
+          if (versionEl) versionEl.textContent = "Astro SSG";
+        }
+      };
+
+      loadStatus();
+      document.getElementById("refresh-status")?.addEventListener("click", loadStatus);
+    })();
+  </script>
+</BaseLayout>

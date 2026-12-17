@@ -1,0 +1,238 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import DagViewer from "../../components/DagViewer.astro";
+import ModuleCard from "../../components/ModuleCard.astro";
+import { loadAllDisciplines, type Discipline } from "../../lib/curriculum";
+import { renderInlineMath } from "../../lib/math";
+
+export function getStaticPaths() {
+  return loadAllDisciplines().map((discipline) => ({
+    params: { slug: discipline.id },
+    props: { discipline },
+  }));
+}
+
+interface Props {
+  discipline: Discipline;
+}
+
+const { discipline } = Astro.props;
+const allModIds = discipline.stages.flatMap((s) => s.modules.map((m) => m.id));
+const hasExtras = Boolean(
+  (discipline.capstones && discipline.capstones.length > 0) ||
+  (discipline.career_bridges && discipline.career_bridges.length > 0)
+);
+---
+
+<BaseLayout title={discipline.title} description={discipline.summary} activeNav={discipline.id}>
+  <section class="hero" style="padding:1rem 0 0.75rem;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:0.75rem;">
+      <div>
+        <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+          <span class={`badge badge-${discipline.status}`}>{discipline.status}</span>
+          <span class="mono" style="font-size:0.76rem;color:var(--subtext0);">
+            {discipline.stages.length} Stages · {allModIds.length} Modules
+          </span>
+        </div>
+        <h1 style="margin:0.3rem 0 0.2rem;">{discipline.title}</h1>
+        {discipline.subtitle && (
+          <div style="font-size:0.9rem;color:var(--mauve);font-weight:500;">{discipline.subtitle}</div>
+        )}
+      </div>
+
+      <div style="min-width:240px;flex:0 1 320px;">
+        <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--subtext1);margin-bottom:0.3rem;" class="mono">
+          <span id="disc-progress-summary">0 / {allModIds.length} mastered</span>
+          <span>{discipline.category.toUpperCase()}</span>
+        </div>
+        <div class="progress-track">
+          <div id="disc-progress-bar" class="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compact Workspace Tabs (Eliminates Endless Vertical Scrolling!) -->
+  <div class="tabs-bar no-print" role="tablist" aria-label="Discipline views">
+    <button class="tab-btn is-active" role="tab" data-tab="graph" type="button">
+      Graph &amp; Inspector
+    </button>
+    {discipline.stages.map((st) => (
+      <button class="tab-btn" role="tab" data-tab={st.id} type="button">
+        Stage {st.number} ({st.modules.length})
+      </button>
+    ))}
+    {hasExtras && (
+      <button class="tab-btn" role="tab" data-tab="capstones-career" type="button">
+        Capstones &amp; Career
+      </button>
+    )}
+  </div>
+
+  <!-- Tab 1: Split DAG + Live Inspector (Zero-Scroll Default View) -->
+  <div class="tab-panel is-active" data-panel="graph">
+    <DagViewer discipline={discipline} />
+  </div>
+
+  <!-- Stage Tabs: Compact 2-Column Collapsible Accordions -->
+  {discipline.stages.map((stage) => (
+    <section class="tab-panel" data-panel={stage.id}>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.85rem;">
+        <div>
+          <h2 style="margin:0;font-size:1.25rem;">{stage.title}</h2>
+          <p style="margin:0.2rem 0 0;color:var(--subtext1);font-size:0.88rem;">{stage.summary}</p>
+        </div>
+        <div style="display:flex;gap:0.4rem;" class="no-print">
+          <button class="btn stage-expand-all" data-stage-panel={stage.id} type="button">Expand All</button>
+          <button class="btn stage-collapse-all" data-stage-panel={stage.id} type="button">Collapse All</button>
+        </div>
+      </div>
+
+      <div class="grid-2" style="align-items:start;">
+        {stage.modules.map((mod) => (
+          <ModuleCard module={mod} disciplineId={discipline.id} mode="accordion" />
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <!-- Capstones & Career Bridge Tab -->
+  {hasExtras && (
+    <section class="tab-panel" data-panel="capstones-career">
+      {discipline.capstones && discipline.capstones.length > 0 && (
+        <div style="margin-bottom:1.5rem;">
+          <div class="section-label" style="margin-top:0;">Resume-Grade Capstone Projects</div>
+          <div class="grid-2">
+            {discipline.capstones.map((cap) => (
+              <article class="card">
+                <h3 style="margin:0 0 0.3rem;font-size:1.05rem;">
+                  {cap.url ? (
+                    <a href={cap.url} target="_blank" rel="noopener noreferrer" set:html={renderInlineMath(cap.title)} />
+                  ) : (
+                    <span set:html={renderInlineMath(cap.title)} />
+                  )}
+                </h3>
+                <div class="mono" style="font-size:0.76rem;color:var(--teal);margin-bottom:0.45rem;">
+                  Stack: {cap.stack}
+                </div>
+                <p style="margin:0 0 0.5rem;color:var(--subtext1);font-size:0.88rem;" set:html={renderInlineMath(cap.goal)} />
+                {cap.resume_signal && (
+                  <div class="bridge-box" style="margin-top:0.4rem;">
+                    <strong style="color:var(--green);">Resume Signal:</strong> {cap.resume_signal}
+                  </div>
+                )}
+              </article>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {discipline.career_bridges && discipline.career_bridges.length > 0 && (
+        <div>
+          <div class="section-label">Career &amp; Technical Bridge</div>
+          <div class="card prose" style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Specialty</th>
+                  <th>Key Prerequisites</th>
+                  <th>Target Organizations &amp; Groups</th>
+                  <th>Entry Pathways</th>
+                </tr>
+              </thead>
+              <tbody>
+                {discipline.career_bridges.map((cb) => (
+                  <tr>
+                    <td><strong>{cb.specialty}</strong></td>
+                    <td>{cb.key_prerequisites}</td>
+                    <td>
+                      <ul style="margin:0;padding-left:1rem;">
+                        {cb.target_orgs.map((org) => <li>{org}</li>)}
+                      </ul>
+                    </td>
+                    <td>{cb.entry_pathways ?? "Direct Application / Research Internship"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+    </section>
+  )}
+
+  <script is:inline define:vars={{ allModIds }}>
+    (() => {
+      // Tab switching
+      const setTab = (tabId) => {
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          b.classList.toggle("is-active", b.getAttribute("data-tab") === tabId);
+        });
+        document.querySelectorAll(".tab-panel").forEach((p) => {
+          p.classList.toggle("is-active", p.getAttribute("data-panel") === tabId);
+        });
+        window.dispatchEvent(new CustomEvent("polymath:tab-changed", { detail: { tab: tabId } }));
+      };
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => setTab(btn.getAttribute("data-tab")));
+      });
+
+      document.querySelectorAll(".stage-expand-all").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-stage-panel");
+          document.querySelectorAll(`[data-panel="${id}"] details.module-accordion`).forEach((d) => (d.open = true));
+        });
+      });
+
+      document.querySelectorAll(".stage-collapse-all").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-stage-panel");
+          document.querySelectorAll(`[data-panel="${id}"] details.module-accordion`).forEach((d) => (d.open = false));
+        });
+      });
+
+      // Synchronize checkboxes across both Inspector panel and Stage accordions
+      const syncUi = () => {
+        const state = window.polymathProgress?.read?.() || { modules: {}, labs: {} };
+        const seenCompleted = new Set();
+
+        document.querySelectorAll(".module-complete-checkbox").forEach((el) => {
+          const id = el.getAttribute("data-module-id");
+          const isDone = Boolean(state.modules?.[id]);
+          el.checked = isDone;
+          const acc = el.closest(".module-accordion");
+          if (acc) acc.classList.toggle("is-complete", isDone);
+          if (isDone && allModIds.includes(id)) seenCompleted.add(id);
+        });
+
+        document.querySelectorAll(".lab-complete-checkbox").forEach((el) => {
+          const id = el.getAttribute("data-lab-id");
+          el.checked = Boolean(state.labs?.[id]);
+        });
+
+        const completed = seenCompleted.size;
+        const pct = allModIds.length > 0 ? Math.round((completed / allModIds.length) * 100) : 0;
+        const summary = document.getElementById("disc-progress-summary");
+        const bar = document.getElementById("disc-progress-bar");
+        if (summary) summary.textContent = `${completed} / ${allModIds.length} mastered (${pct}%)`;
+        if (bar) bar.style.width = `${pct}%`;
+      };
+
+      document.querySelectorAll(".module-complete-checkbox").forEach((el) => {
+        el.addEventListener("change", () => {
+          window.polymathProgress.toggleModule(el.getAttribute("data-module-id"), el.checked);
+        });
+      });
+
+      document.querySelectorAll(".lab-complete-checkbox").forEach((el) => {
+        el.addEventListener("change", () => {
+          window.polymathProgress.toggleLab(el.getAttribute("data-lab-id"), el.checked);
+        });
+      });
+
+      syncUi();
+      window.addEventListener("polymath:progress-changed", syncUi);
+    })();
+  </script>
+</BaseLayout>

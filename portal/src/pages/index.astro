@@ -1,0 +1,130 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { loadAllDisciplines, extractCatalogUrls } from "../lib/curriculum";
+
+const disciplines = loadAllDisciplines();
+const totalModules = disciplines.reduce(
+  (sum, d) => sum + d.stages.reduce((s, st) => s + st.modules.length, 0),
+  0
+);
+const totalLabs = disciplines.reduce(
+  (sum, d) =>
+    sum +
+    d.stages.reduce(
+      (s, st) => s + st.modules.reduce((mSum, m) => mSum + m.labs.length, 0),
+      0
+    ),
+  0
+);
+const totalUrls = extractCatalogUrls().length;
+---
+
+<BaseLayout title="Curriculum" activeNav="home">
+  <section class="hero" style="padding:1.25rem 0 0.85rem;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;">
+      <div>
+        <span class="badge badge-flagship">6 Flagship Disciplines · Zero-Scroll Interactive DAGs</span>
+        <h1>Systems, Silicon, Physics &amp; Polymath Roadmaps</h1>
+        <p>
+          Primary university courses (MIT, Stanford, ETH Zürich, UC Berkeley, Cambridge, CERN),
+          tiered textbooks, and resume-grade under-the-hood Labs—delivered via our two-tier CloudStack + GCP platform.
+        </p>
+      </div>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <a href="/architecture/" class="btn btn-primary">Platform Architecture</a>
+        <a href="/status/" class="btn">Live Telemetry</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" style="margin-bottom:1rem;padding:0.75rem 1rem;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.45rem;">
+      <div id="global-progress-text" class="mono" style="font-size:0.84rem;color:var(--subtext1);">
+        0 / {totalModules} Modules mastered · 0 / {totalLabs} Labs done · {totalUrls} verified primary URLs
+      </div>
+      <div class="mono" style="font-size:0.76rem;color:var(--teal);">
+        CI-Verified Acyclic DAG
+      </div>
+    </div>
+    <div class="progress-track">
+      <div id="global-progress-fill" class="progress-fill"></div>
+    </div>
+  </section>
+
+  <section class="grid-3">
+    {disciplines.map((d) => {
+      const modIds = d.stages.flatMap((st) => st.modules.map((m) => m.id));
+      const labCount = d.stages.reduce(
+        (acc, st) => acc + st.modules.reduce((s, m) => s + m.labs.length, 0),
+        0
+      );
+      return (
+        <a
+          href={`/disciplines/${d.id}/`}
+          class="card discipline-card"
+          data-discipline-modules={JSON.stringify(modIds)}
+          style="display:flex;flex-direction:column;justify-content:space-between;gap:0.75rem;color:inherit;text-decoration:none;"
+        >
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.45rem;">
+              <span class={`badge badge-${d.status}`}>{d.status}</span>
+              <span class="mono" style="font-size:0.74rem;color:var(--subtext0);">
+                {d.stages.length} stages · {modIds.length} mod · {labCount} labs
+              </span>
+            </div>
+            <h2 style="margin:0 0 0.2rem;font-size:1.12rem;color:var(--text);">{d.title}</h2>
+            {d.subtitle && (
+              <div style="font-size:0.8rem;color:var(--mauve);margin-bottom:0.4rem;font-weight:500;">
+                {d.subtitle}
+              </div>
+            )}
+            <p style="margin:0;font-size:0.84rem;color:var(--subtext1);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+              {d.summary}
+            </p>
+          </div>
+
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--subtext0);margin-bottom:0.25rem;" class="mono">
+              <span class="disc-progress-label">0 / {modIds.length} mastered</span>
+              <span style="color:var(--blue);">Open DAG →</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill disc-progress-fill"></div>
+            </div>
+          </div>
+        </a>
+      );
+    })}
+  </section>
+
+  <script is:inline define:vars={{ totalModules, totalLabs, totalUrls }}>
+    (() => {
+      const renderProgress = () => {
+        const state = window.polymathProgress?.read?.() || { modules: {}, labs: {} };
+        const doneMods = Object.keys(state.modules || {}).length;
+        const doneLabs = Object.keys(state.labs || {}).length;
+        const pct = totalModules > 0 ? Math.round((doneMods / totalModules) * 100) : 0;
+
+        const textEl = document.getElementById("global-progress-text");
+        const fillEl = document.getElementById("global-progress-fill");
+        if (textEl) {
+          textEl.textContent = `${doneMods} / ${totalModules} Modules mastered (${pct}%) · ${doneLabs} / ${totalLabs} Labs done · ${totalUrls} verified primary URLs`;
+        }
+        if (fillEl) fillEl.style.width = `${pct}%`;
+
+        document.querySelectorAll(".discipline-card").forEach((card) => {
+          const ids = JSON.parse(card.getAttribute("data-discipline-modules") || "[]");
+          const count = ids.filter((id) => state.modules?.[id]).length;
+          const dPct = ids.length > 0 ? Math.round((count / ids.length) * 100) : 0;
+          const label = card.querySelector(".disc-progress-label");
+          const fill = card.querySelector(".disc-progress-fill");
+          if (label) label.textContent = `${count} / ${ids.length} mastered (${dPct}%)`;
+          if (fill) fill.style.width = `${dPct}%`;
+        });
+      };
+
+      renderProgress();
+      window.addEventListener("polymath:progress-changed", renderProgress);
+    })();
+  </script>
+</BaseLayout>

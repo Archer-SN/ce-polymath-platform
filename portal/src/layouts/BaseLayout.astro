@@ -1,0 +1,167 @@
+---
+import "katex/dist/katex.min.css";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+  activeNav?: string;
+}
+
+const { title, description = "Advanced Computer Engineering, Physics, Infrastructure Internals, and Polymath Curriculum Portal.", activeNav = "" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | CE Polymath Platform</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      (() => {
+        const stored = localStorage.getItem("polymath-theme");
+        if (stored === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="/" class="brand">
+          <span class="brand-dot"></span>
+          <span>CE Polymath</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="/" class={activeNav === "home" ? "active" : ""}>All 6</a>
+          <a href="/disciplines/physics/" class={activeNav === "physics" ? "active" : ""}>Physics</a>
+          <a href="/disciplines/computer-engineering/" class={activeNav === "computer-engineering" ? "active" : ""}>CompEng</a>
+          <a href="/disciplines/infrastructure-internals/" class={activeNav === "infrastructure-internals" ? "active" : ""}>Infra</a>
+          <a href="/disciplines/philosophy/" class={activeNav === "philosophy" ? "active" : ""}>Philosophy</a>
+          <a href="/disciplines/economics/" class={activeNav === "economics" ? "active" : ""}>Economics</a>
+          <a href="/disciplines/international-relations/" class={activeNav === "international-relations" ? "active" : ""}>IR</a>
+          <a href="/architecture/" class={activeNav === "architecture" ? "active" : ""}>Architecture</a>
+          <a href="/status/" class={activeNav === "status" ? "active" : ""}>Status</a>
+        </nav>
+
+        <div class="nav-actions no-print">
+          <button id="theme-toggle" class="btn" type="button" title="Toggle Dark / Light Theme">
+            Theme
+          </button>
+          <button id="export-progress" class="btn" type="button" title="Export progress JSON">
+            Export
+          </button>
+          <button id="import-progress" class="btn" type="button" title="Import progress JSON">
+            Import
+          </button>
+          <input id="import-progress-file" type="file" accept="application/json" style="display:none" />
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;">
+        <span>CE Polymath Platform — Content-as-Code Curriculum & Two-Tier Hybrid Delivery Platform</span>
+        <span class="mono">CloudStack k3s · GCP Build Plane · GitLab · Harbor · Argo CD · Prometheus</span>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (() => {
+        const PROGRESS_KEY = "polymath-progress-v1";
+
+        window.polymathProgress = {
+          read() {
+            try {
+              const raw = localStorage.getItem(PROGRESS_KEY);
+              return raw ? JSON.parse(raw) : { modules: {}, labs: {} };
+            } catch {
+              return { modules: {}, labs: {} };
+            }
+          },
+          write(state) {
+            localStorage.setItem(PROGRESS_KEY, JSON.stringify(state));
+            window.dispatchEvent(new CustomEvent("polymath:progress-changed", { detail: state }));
+          },
+          toggleModule(id, checked) {
+            const st = this.read();
+            if (checked) st.modules[id] = true;
+            else delete st.modules[id];
+            this.write(st);
+          },
+          toggleLab(id, checked) {
+            const st = this.read();
+            if (checked) st.labs[id] = true;
+            else delete st.labs[id];
+            this.write(st);
+          }
+        };
+
+        const themeBtn = document.getElementById("theme-toggle");
+        const syncThemeLabel = () => {
+          const isLight = document.documentElement.getAttribute("data-theme") === "light";
+          if (themeBtn) themeBtn.textContent = isLight ? "Mocha" : "Latte";
+        };
+        syncThemeLabel();
+        themeBtn?.addEventListener("click", () => {
+          const isLight = document.documentElement.getAttribute("data-theme") === "light";
+          if (isLight) {
+            document.documentElement.removeAttribute("data-theme");
+            localStorage.setItem("polymath-theme", "dark");
+          } else {
+            document.documentElement.setAttribute("data-theme", "light");
+            localStorage.setItem("polymath-theme", "light");
+          }
+          syncThemeLabel();
+          window.dispatchEvent(new CustomEvent("polymath:theme-changed"));
+        });
+
+        document.getElementById("export-progress")?.addEventListener("click", () => {
+          const blob = new Blob([JSON.stringify(window.polymathProgress.read(), null, 2)], {
+            type: "application/json",
+          });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "ce-polymath-progress.json";
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+
+        const fileInput = document.getElementById("import-progress-file");
+        document.getElementById("import-progress")?.addEventListener("click", () => {
+          fileInput?.click();
+        });
+        fileInput?.addEventListener("change", async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          try {
+            const parsed = JSON.parse(await file.text());
+            if (parsed && typeof parsed.modules === "object") {
+              window.polymathProgress.write({
+                modules: parsed.modules || {},
+                labs: parsed.labs || {},
+              });
+              location.reload();
+            }
+          } catch {
+            alert("Invalid progress JSON file.");
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

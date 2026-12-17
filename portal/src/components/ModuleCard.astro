@@ -1,0 +1,305 @@
+---
+import type { CurriculumModule } from "../lib/curriculum";
+import { getModuleIndex } from "../lib/curriculum";
+import { renderInlineMath } from "../lib/math";
+
+interface Props {
+  module: CurriculumModule;
+  disciplineId: string;
+  mode?: "accordion" | "panel";
+  open?: boolean;
+}
+
+const { module: mod, disciplineId, mode = "accordion", open = false } = Astro.props;
+const globalIndex = getModuleIndex();
+---
+
+{mode === "panel" ? (
+  <article class="module-panel-item" data-panel-module-id={mod.id} data-module-id={mod.id} style="display:none;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;flex-wrap:wrap;">
+      <div>
+        <div class="module-code">{mod.code}</div>
+        <h3 class="module-title" set:html={renderInlineMath(mod.title)} />
+      </div>
+      <label class="check-toggle no-print">
+        <input type="checkbox" class="module-complete-checkbox" data-module-id={mod.id} />
+        <span>Mastered</span>
+      </label>
+    </div>
+
+    <p style="margin:0.45rem 0 0.7rem;color:var(--subtext1);font-size:0.9rem;" set:html={renderInlineMath(mod.why_it_matters)} />
+
+    {mod.prerequisites.length > 0 && (
+      <div>
+        <div class="section-label">Prerequisites</div>
+        <div class="prereq-chips">
+          {mod.prerequisites.map((preId) => {
+            const target = globalIndex.get(preId);
+            if (!target) return <span class="prereq-chip">{preId}</span>;
+            if (target.discipline.id === disciplineId) {
+              return (
+                <button type="button" class="prereq-chip inspect-module-trigger" data-target-module={preId}>
+                  {target.module.code} · {target.module.title}
+                </button>
+              );
+            }
+            return (
+              <a href={`/disciplines/${target.discipline.id}/#${preId}`} class="prereq-chip">
+                {target.module.code} ({target.discipline.id}) ↗
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    )}
+
+    <div class="section-label">Top University Courses ({mod.courses.length})</div>
+    <ul class="resource-list">
+      {mod.courses.map((c) => (
+        <li>
+          <a href={c.url} target="_blank" rel="noopener noreferrer" style="font-weight:600;" set:html={renderInlineMath(c.title)} />
+          <div style="font-size:0.79rem;color:var(--subtext0);margin-top:0.1rem;">
+            {c.institution}{c.instructor ? ` · ${c.instructor}` : ""}
+          </div>
+          {c.note && <div style="font-size:0.81rem;color:var(--subtext1);margin-top:0.15rem;" set:html={renderInlineMath(c.note)} />}
+        </li>
+      ))}
+    </ul>
+
+    <div class="section-label">Definitive Textbooks & Primary Texts</div>
+    <ul class="resource-list">
+      {mod.books.map((b) => (
+        <li>
+          <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;">
+            <span class={`badge badge-tier-${b.tier}`}>{b.tier}</span>
+            {b.url ? (
+              <a href={b.url} target="_blank" rel="noopener noreferrer" style="font-weight:600;" set:html={renderInlineMath(b.title)} />
+            ) : (
+              <span style="font-weight:600;" set:html={renderInlineMath(b.title)} />
+            )}
+          </div>
+          <div style="font-size:0.79rem;color:var(--subtext0);margin-top:0.1rem;">
+            {b.author}{b.edition_or_year ? ` (${b.edition_or_year})` : ""}
+          </div>
+          {b.note && <div style="font-size:0.81rem;color:var(--subtext1);margin-top:0.15rem;" set:html={renderInlineMath(b.note)} />}
+        </li>
+      ))}
+    </ul>
+
+    {mod.papers && mod.papers.length > 0 && (
+      <>
+        <div class="section-label">Foundational Papers</div>
+        <ul class="resource-list">
+          {mod.papers.map((p) => (
+            <li>
+              <a href={p.url} target="_blank" rel="noopener noreferrer" style="font-weight:600;" set:html={renderInlineMath(p.title)} />
+              <div style="font-size:0.79rem;color:var(--subtext0);margin-top:0.1rem;">
+                {p.authors} ({p.year}{p.venue ? `, ${p.venue}` : ""})
+              </div>
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+
+    {mod.competing_schools && mod.competing_schools.length > 0 && (
+      <>
+        <div class="section-label">Competing Schools & Debates</div>
+        <ul class="resource-list">
+          {mod.competing_schools.map((school) => (
+            <li set:html={renderInlineMath(school)} />
+          ))}
+        </ul>
+      </>
+    )}
+
+    <div class="section-label">Hands-On Labs & Deliverables</div>
+    <ul class="resource-list">
+      {mod.labs.map((lab, idx) => {
+        const labKey = `${mod.id}::lab-${idx}`;
+        return (
+          <li>
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.5rem;flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;">
+                <span class="badge badge-lab">{lab.kind}</span>
+                {lab.url ? (
+                  <a href={lab.url} target="_blank" rel="noopener noreferrer" style="font-weight:600;" set:html={renderInlineMath(lab.title)} />
+                ) : (
+                  <span style="font-weight:600;" set:html={renderInlineMath(lab.title)} />
+                )}
+              </div>
+              <label class="check-toggle no-print" style="padding:0.16rem 0.45rem;font-size:0.74rem;">
+                <input type="checkbox" class="lab-complete-checkbox" data-lab-id={labKey} />
+                <span>Done</span>
+              </label>
+            </div>
+            {lab.stack && (
+              <div class="mono" style="font-size:0.75rem;color:var(--teal);margin-top:0.22rem;">
+                Stack: {lab.stack}
+              </div>
+            )}
+            <p style="margin:0.3rem 0 0.2rem;color:var(--subtext1);font-size:0.85rem;" set:html={renderInlineMath(lab.description)} />
+            {lab.deliverable && (
+              <div style="font-size:0.8rem;color:var(--subtext0);">
+                <strong>Deliverable:</strong>{" "}<span set:html={renderInlineMath(lab.deliverable)} />
+              </div>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+
+    {mod.cross_domain_bridge && (
+      <div class="bridge-box">
+        <strong style="color:var(--mauve);">Cross-Domain Bridge:</strong>{" "}
+        <span set:html={renderInlineMath(mod.cross_domain_bridge)} />
+      </div>
+    )}
+  </article>
+) : (
+  <details id={mod.id} class="module-accordion" data-module-id={mod.id} open={open}>
+    <summary>
+      <div style="min-width:0;">
+        <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+          <span class="module-code">{mod.code}</span>
+          <span class="mono" style="font-size:0.72rem;color:var(--subtext0);">
+            {mod.courses.length}c · {mod.books.length}b · {mod.labs.length} lab
+          </span>
+        </div>
+        <h3 class="module-title" set:html={renderInlineMath(mod.title)} />
+      </div>
+      <label class="check-toggle no-print" onclick="event.stopPropagation()">
+        <input type="checkbox" class="module-complete-checkbox" data-module-id={mod.id} />
+        <span>Mastered</span>
+      </label>
+    </summary>
+
+    <div class="module-accordion-body">
+      <p style="margin:0.65rem 0 0.65rem;color:var(--subtext1);font-size:0.9rem;" set:html={renderInlineMath(mod.why_it_matters)} />
+
+      {mod.prerequisites.length > 0 && (
+        <div>
+          <div class="section-label">Prerequisites</div>
+          <div class="prereq-chips">
+            {mod.prerequisites.map((preId) => {
+              const target = globalIndex.get(preId);
+              if (!target) return <span class="prereq-chip">{preId}</span>;
+              const href =
+                target.discipline.id === disciplineId
+                  ? `#${preId}`
+                  : `/disciplines/${target.discipline.id}/#${preId}`;
+              return (
+                <a href={href} class="prereq-chip">
+                  {target.module.code} · {target.module.title}
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      <div class="section-label">Top University Courses ({mod.courses.length})</div>
+      <ul class="resource-list">
+        {mod.courses.map((c) => (
+          <li>
+            <a href={c.url} target="_blank" rel="noopener noreferrer" style="font-weight:600;" set:html={renderInlineMath(c.title)} />
+            <div style="font-size:0.79rem;color:var(--subtext0);margin-top:0.1rem;">
+              {c.institution}{c.instructor ? ` · ${c.instructor}` : ""}
+            </div>
+            {c.note && <div style="font-size:0.81rem;color:var(--subtext1);margin-top:0.15rem;" set:html={renderInlineMath(c.note)} />}
+          </li>
+        ))}
+      </ul>
+
+      <div class="section-label">Definitive Textbooks & Primary Texts</div>
+      <ul class="resource-list">
+        {mod.books.map((b) => (
+          <li>
+            <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;">
+              <span class={`badge badge-tier-${b.tier}`}>{b.tier}</span>
+              {b.url ? (
+                <a href={b.url} target="_blank" rel="noopener noreferrer" style="font-weight:600;" set:html={renderInlineMath(b.title)} />
+              ) : (
+                <span style="font-weight:600;" set:html={renderInlineMath(b.title)} />
+              )}
+            </div>
+            <div style="font-size:0.79rem;color:var(--subtext0);margin-top:0.1rem;">
+              {b.author}{b.edition_or_year ? ` (${b.edition_or_year})` : ""}
+            </div>
+            {b.note && <div style="font-size:0.81rem;color:var(--subtext1);margin-top:0.15rem;" set:html={renderInlineMath(b.note)} />}
+          </li>
+        ))}
+      </ul>
+
+      {mod.papers && mod.papers.length > 0 && (
+        <>
+          <div class="section-label">Foundational Papers</div>
+          <ul class="resource-list">
+            {mod.papers.map((p) => (
+              <li>
+                <a href={p.url} target="_blank" rel="noopener noreferrer" style="font-weight:600;" set:html={renderInlineMath(p.title)} />
+                <div style="font-size:0.79rem;color:var(--subtext0);margin-top:0.1rem;">
+                  {p.authors} ({p.year}{p.venue ? `, ${p.venue}` : ""})
+                </div>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+
+      {mod.competing_schools && mod.competing_schools.length > 0 && (
+        <>
+          <div class="section-label">Competing Schools & Debates</div>
+          <ul class="resource-list">
+            {mod.competing_schools.map((school) => (
+              <li set:html={renderInlineMath(school)} />
+            ))}
+          </ul>
+        </>
+      )}
+
+      <div class="section-label">Hands-On Labs & Deliverables</div>
+      <ul class="resource-list">
+        {mod.labs.map((lab, idx) => {
+          const labKey = `${mod.id}::lab-${idx}`;
+          return (
+            <li>
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.5rem;flex-wrap:wrap;">
+                <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;">
+                  <span class="badge badge-lab">{lab.kind}</span>
+                  {lab.url ? (
+                    <a href={lab.url} target="_blank" rel="noopener noreferrer" style="font-weight:600;" set:html={renderInlineMath(lab.title)} />
+                  ) : (
+                    <span style="font-weight:600;" set:html={renderInlineMath(lab.title)} />
+                  )}
+                </div>
+                <label class="check-toggle no-print" style="padding:0.16rem 0.45rem;font-size:0.74rem;">
+                  <input type="checkbox" class="lab-complete-checkbox" data-lab-id={labKey} />
+                  <span>Done</span>
+                </label>
+              </div>
+              {lab.stack && (
+                <div class="mono" style="font-size:0.75rem;color:var(--teal);margin-top:0.22rem;">
+                  Stack: {lab.stack}
+                </div>
+              )}
+              <p style="margin:0.3rem 0 0.2rem;color:var(--subtext1);font-size:0.85rem;" set:html={renderInlineMath(lab.description)} />
+              {lab.deliverable && (
+                <div style="font-size:0.8rem;color:var(--subtext0);">
+                  <strong>Deliverable:</strong>{" "}<span set:html={renderInlineMath(lab.deliverable)} />
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+
+      {mod.cross_domain_bridge && (
+        <div class="bridge-box">
+          <strong style="color:var(--mauve);">Cross-Domain Bridge:</strong>{" "}
+          <span set:html={renderInlineMath(mod.cross_domain_bridge)} />
+        </div>
+      )}
+    </div>
+  </details>
+)}

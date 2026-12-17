@@ -1,0 +1,10 @@
+# Mozilla SOPS + age configuration (see ADR-0006)
+# Replace the placeholder public key after running infra/scripts/bootstrap-secrets.sh
+creation_rules:
+  - path_regex: gitops/secrets/.*\.enc\.yaml$
+    encrypted_regex: ^(data|stringData)$
+    age: >-
+      age1replacewithyouractualpublickeygeneratedbyagekeygen000000000000
+  - path_regex: infra/terraform/.*\.enc\.yaml$
+    age: >-
+      age1replacewithyouractualpublickeygeneratedbyagekeygen000000000000

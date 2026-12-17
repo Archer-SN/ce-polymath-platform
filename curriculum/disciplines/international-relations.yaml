@@ -1,0 +1,199 @@
+id: international-relations
+title: International Relations & Geopolitics
+subtitle: Grand Strategy, International Political Economy, Technology Statecraft & Security Studies
+category: humanities
+status: flagship
+accent: yellow
+summary: >-
+  A 4-stage graduate-level curriculum in International Relations—mastering competing theoretical paradigms (Realism, Liberal Institutionalism, Constructivism), diplomatic history, international political economy, nuclear/cyber deterrence, and the geopolitics of energy and semiconductors.
+target_audience: >-
+  Technically trained students who want disciplined, multi-perspective frameworks for interpreting great-power competition, trade corridors, export controls, and global scientific governance.
+
+stages:
+  - id: ir-stage-0
+    number: 0
+    title: Stage 0 — Core IR Theory & Competing Analytical Lenses
+    summary: >-
+      Builds disciplined multi-paradigm analysis so every geopolitical event is tested across Realism, Liberalism, and Constructivism rather than partisan narratives.
+    modules:
+      - id: ir-s0-theories
+        code: IR-0.1
+        title: Realism, Liberal Institutionalism & Social Constructivism
+        why_it_matters: >-
+          Every foreign-policy argument over alliances, deterrence, sanctions, and trade implicitly invokes one of these three structural paradigms—knowing all three exposes hidden assumptions.
+        prerequisites: []
+        courses:
+          - title: MIT OCW 17.41 — Introduction to International Relations
+            institution: MIT
+            instructor: Kenneth Oye
+            url: https://ocw.mit.edu/courses/17-41-introduction-to-international-relations-spring-2023/
+          - title: Yale Open Courses PLSC — Global Politics & Political Philosophy
+            institution: Yale University
+            url: https://oyc.yale.edu/political-science
+        books:
+          - tier: primary
+            title: History of the Peloponnesian War
+            author: Thucydides (trans. Robert B. Strassler)
+          - tier: standard
+            title: The Tragedy of Great Power Politics
+            author: John J. Mearsheimer
+          - tier: standard
+            title: "After Hegemony: Cooperation and Discord in the World Political Economy"
+            author: Robert O. Keohane
+          - tier: advanced
+            title: Social Theory of International Politics
+            author: Alexander Wendt
+        competing_schools:
+          - Structural / Offensive Realism (Waltz, Mearsheimer)
+          - Neoliberal Institutionalism (Keohane, Nye)
+          - Social Constructivism (Wendt)
+        labs:
+          - title: Three-Lens Falsifiable Case Study of a Contemporary Flashpoint
+            kind: applied-inquiry
+            stack: Markdown / Structured Policy Memo
+            description: >-
+              Select one strategic flashpoint (e.g., Taiwan Strait deterrence or South China Sea maritime disputes) and write three steelmanned 500-word explanations—strictly Realist, Liberal Institutionalist, and Constructivist—with distinct falsifiable predictions.
+            deliverable: Comparative 3-lens policy brief.
+
+  - id: ir-stage-1
+    number: 1
+    title: Stage 1 — Diplomatic History & Strategic Geography
+    summary: >-
+      Grounds abstract IR theory in the historical construction of the modern international order from Westphalia through the Cold War and Eurasian trade corridors.
+    modules:
+      - id: ir-s1-diplomatic-history
+        code: IR-1.1
+        title: Modern Diplomatic History, Order Building & Eurasian Corridors
+        why_it_matters: >-
+          Great-power behavior repeats structural patterns—alliance entrapment in 1914, Bretton Woods order-building in 1945, and maritime vs. continental trade competition across Eurasia.
+        prerequisites:
+          - ir-s0-theories
+        courses:
+          - title: "MIT OCW 17.40 — American Foreign Policy: Past, Present, Future"
+            institution: MIT
+            instructor: Stephen Van Evera
+            url: https://ocw.mit.edu/courses/17-40-american-foreign-policy-past-present-and-future-fall-2017/
+          - title: Columbia University — History of the World Since 1300 / Global Order
+            institution: Columbia / Princeton Open Lectures
+            url: https://ocw.mit.edu/courses/17-42-causes-and-prevention-of-war-spring-2009/
+        books:
+          - tier: standard
+            title: Diplomacy
+            author: Henry Kissinger
+          - tier: standard
+            title: "The New Silk Roads: The Present and Future of the World"
+            author: Peter Frankopan
+          - tier: advanced
+            title: "The Origins of Political Order & Political Order and Political Decay"
+            author: Francis Fukuyama
+        competing_schools:
+          - Balance-of-Power Concert Systems vs. Hegemonic Stability Theory
+          - Maritime Sea-Lane Strategy (Mahan) vs. Heartland Continental Integration (Mackinder)
+        labs:
+          - title: Historical Analogy Stress-Test (1914 vs. Cold War vs. Today)
+            kind: applied-inquiry
+            stack: Markdown / Primary Diplomatic Archives
+            description: >-
+              Audit two popular historical analogies used in current foreign-policy commentary (e.g., "New Cold War" or "Thucydides Trap"), listing exact structural similarities and disanalogies using primary diplomatic timelines.
+            deliverable: 1,500-word structural history critique.
+
+  - id: ir-stage-2
+    number: 2
+    title: Stage 2 — International Political Economy & Weaponized Interdependence
+    summary: >-
+      Dissects how financial networks, trade chokepoints, energy flows, and semiconductor export controls function as instruments of coercion and resilience.
+    modules:
+      - id: ir-s2-ipe-chokepoints
+        code: IR-2.1
+        title: International Political Economy, Energy & Weaponized Interdependence
+        why_it_matters: >-
+          Modern statecraft operates through SWIFT, dollar clearing, LNG/oil chokepoints, submarine fiber cables, and EUV lithography export controls just as powerfully as kinetic forces.
+        prerequisites:
+          - ir-s0-theories
+          - econ-s2-debt-history
+          - econ-s3-compute-energy
+        courses:
+          - title: MIT OCW 17.433 — International Relations of East Asia & Political Economy
+            institution: MIT
+            url: https://ocw.mit.edu/courses/17-433-international-relations-of-east-asia-fall-2019/
+        books:
+          - tier: standard
+            title: "The Prize: The Epic Quest for Oil, Money & Power"
+            author: Daniel Yergin
+          - tier: standard
+            title: "Chip War: The Fight for the World's Most Critical Technology"
+            author: Chris Miller
+          - tier: advanced
+            title: "Underground Empire: How America Weaponized the World Economy"
+            author: Henry Farrell & Abraham Newman
+        papers:
+          - title: "Weaponized Interdependence: How Global Economic Networks Shape State Coercion"
+            authors: Henry Farrell & Abraham L. Newman
+            year: 2019
+            venue: International Security
+            url: https://direct.mit.edu/isec/article/44/1/42/12237/Weaponized-Interdependence-How-Global-Economic
+        competing_schools:
+          - Commercial Liberalism (trade deters conflict) vs. Asymmetric Network Coercion (Farrell & Newman)
+        labs:
+          - title: Global Energy & Semiconductor Chokepoint Network Centrality Graph
+            kind: applied-inquiry
+            stack: Python, NetworkX, UN Comtrade / Energy Institute Open Data
+            description: >-
+              Build a directed weighted trade graph for HS-8542 (integrated circuits) or LNG shipping corridors and compute node betweenness centrality to quantify asymmetric panopticon and chokepoint leverage.
+            deliverable: NetworkX centrality notebook + geopolitical vulnerability brief.
+
+  - id: ir-stage-3
+    number: 3
+    title: Stage 3 — Security Studies, Deterrence & Technology Governance
+    summary: >-
+      Applies game-theoretic deterrence and systems thinking to nuclear stability, cyber conflict, AI/compute governance, and multilateral science diplomacy (like CERN).
+    modules:
+      - id: ir-s3-security-tech-gov
+        code: IR-3.1
+        title: Deterrence Theory, Cyber Conflict & Multilateral Science Governance
+        why_it_matters: >-
+          Schelling's bargaining theory, escalation ladders, cyber attribution limits, and international treaty organizations (CERN, IAEA, ITU) govern frontier engineering collaborations.
+        prerequisites:
+          - ir-s1-diplomatic-history
+          - ir-s2-ipe-chokepoints
+          - econ-s0-micro-game
+        courses:
+          - title: MIT OCW 17.42 — Causes and Prevention of War
+            institution: MIT
+            instructor: Stephen Van Evera
+            url: https://ocw.mit.edu/courses/17-42-causes-and-prevention-of-war-spring-2009/
+          - title: Stanford — International Security & Technology Policy (CISAC Seminars)
+            institution: Stanford University
+            url: https://cisac.fsi.stanford.edu/
+        books:
+          - tier: primary
+            title: Arms and Influence & The Strategy of Conflict
+            author: Thomas C. Schelling
+          - tier: standard
+            title: "Cyber Persistence Theory: Redefining National Security in Cyberspace"
+            author: Michael P. Fischerkeller, Emily O. Goldman & Richard J. Harknett
+        competing_schools:
+          - Nuclear-Style Cyber Deterrence vs. Persistent Engagement / Defend Forward
+          - Techno-Nationalist Decoupling vs. Open Multilateral Science Diplomacy (CERN Model)
+        labs:
+          - title: Compute Export-Control & Science-Diplomacy Governance Simulation
+            kind: applied-inquiry
+            stack: Python / Structured Game-Theoretic Memo
+            description: >-
+              Model an asymmetric 2-player escalation/cooperation game over frontier AI hardware export controls vs. open scientific collaboration (comparing CERN's Cold War neutrality with modern AI treaties).
+            deliverable: Game-theoretic payoff analysis + 2,000-word governance policy memo.
+        cross_domain_bridge: >-
+          Explains the real-world regulatory and diplomatic environment governing CERN international memberships, NVIDIA/AMD export compliance, and sovereign cloud procurement.
+
+capstones:
+  - id: cap-ir-grand-strategy
+    title: Multi-Paradigm Strategic Net Assessment — ASEAN Hedging in the Semiconductor & AI Era
+    stack: Python (NetworkX/Trade Data), Primary Treaties, Multi-Lens IR Analysis
+    goal: >-
+      Produce a quantitative and theoretical net assessment evaluating how middle powers in Southeast Asia hedge between US/allied semiconductor export regimes and Chinese industrial supply chains over a 10-year horizon.
+    resume_signal: Demonstrates elite strategic reasoning, empirical network analysis, and multi-perspective judgment.
+    modules_synthesized:
+      - ir-s0-theories
+      - ir-s1-diplomatic-history
+      - ir-s2-ipe-chokepoints
+      - ir-s3-security-tech-gov

@@ -1,0 +1,323 @@
+id: philosophy
+title: Philosophy & Primary Texts
+subtitle: Logic, Ancient Virtue, Early Modern Rationalism, Genealogy & Epistemology of Science
+category: humanities
+status: flagship
+accent: flamingo
+summary: >-
+  A 4-stage primary-text philosophical curriculum built for technically trained thinkers—moving from formal logic and Greek virtue ethics (Plato, Aristotle, Stoics) through Spinoza's geometric rationalism and Kant, into Nietzsche, Schopenhauer, Kierkegaard, Heidegger, and philosophy of physics/science.
+target_audience: >-
+  Engineers, physicists, and lifelong learners who refuse simplified pop-philosophy summaries and want direct engagement with primary canons and competing schools.
+
+stages:
+  - id: phil-stage-0
+    number: 0
+    title: Stage 0 — Formal Logic, Rhetoric & Ancient Foundations
+    summary: >-
+      Builds formal deductive rigor and engages directly with Greek metaphysics, dialectic, virtue ethics, and Stoic discipline.
+    modules:
+      - id: phil-s0-logic
+        code: PHIL-0.1
+        title: Formal Logic, Argumentation & Epistemic Hygiene
+        why_it_matters: >-
+          First-order logic, modal reasoning, validity vs. soundness, and classical rhetoric let you dissect complex philosophical and political claims without falling for equivocation.
+        prerequisites: []
+        courses:
+          - title: MIT OCW 24.241 — Logic I
+            institution: MIT
+            instructor: Vann McGee
+            url: https://ocw.mit.edu/courses/24-241-logic-i-fall-2009/
+          - title: Stanford — Introduction to Logic (CS 157 / Philosophy)
+            institution: Stanford University
+            instructor: Michael Genesereth
+            url: https://intrologic.stanford.edu/homepage/index.html
+        books:
+          - tier: intuitive
+            title: "Logic: An Introduction to Elementary Logic"
+            author: Wilfrid Hodges
+          - tier: standard
+            title: "Logic Primer (2nd Ed.)"
+            author: Colin Allen & Michael Hand
+          - tier: standard
+            title: Classical Rhetoric for the Modern Student
+            author: Edward P. J. Corbett & Robert J. Connors
+        competing_schools:
+          - Classical Deductive Logic vs. Informal / Pragmatic Argumentation Theory
+          - Bayesian Epistemology vs. Falsificationist Demarcation
+        labs:
+          - title: Natural Deduction & Fallacy Audit of Public Policy Arguments
+            kind: applied-inquiry
+            stack: Markdown / Fitch-Style Formal Proofs
+            description: >-
+              Translate three major contemporary technology-policy or ethical claims into first-order predicate logic, identify suppressed premises, and test whether the conclusions follow deductively.
+            deliverable: Formal proof audit & reconstructed valid syllogisms.
+
+      - id: phil-s0-ancient
+        code: PHIL-0.2
+        title: Ancient Philosophy — Plato, Aristotle & Hellenistic Stoicism
+        why_it_matters: >-
+          Eudaimonia, virtue ethics, teleology, and dialectical inquiry establish the life-affirming baseline against which all subsequent Western philosophy reacts.
+        prerequisites:
+          - phil-s0-logic
+        courses:
+          - title: MIT OCW 24.200 — Ancient Philosophy
+            institution: MIT
+            url: https://ocw.mit.edu/courses/24-200-ancient-philosophy-fall-2004/
+          - title: Yale Open Courses PHIL 176 — Philosophy of Human Nature & Classics
+            institution: Yale University
+            url: https://oyc.yale.edu/philosophy
+        books:
+          - tier: primary
+            title: Republic
+            author: Plato (trans. G. M. A. Grube / C. D. C. Reeve)
+          - tier: primary
+            title: Nicomachean Ethics & Politics (Complete Works of Aristotle)
+            author: Aristotle (ed. Jonathan Barnes)
+          - tier: primary
+            title: Meditations, Letters from a Stoic & On the Shortness of Life
+            author: Marcus Aurelius & Seneca
+        competing_schools:
+          - Platonic Idealism (Forms) vs. Aristotelian Hylomorphism & Empiricism
+          - Aristotelian Eudaimonia (external goods matter) vs. Stoic Virtue-Sufficiency
+        labs:
+          - title: Formal Dialectical Reconstruction — Plato's Republic vs. Aristotle's Politics
+            kind: applied-inquiry
+            stack: Markdown / Structured Argument Graph
+            description: >-
+              Reconstruct Aristotle's critique of Plato's ideal polis (Politics Book II) into numbered premises and counter-premises, steelmanning both Plato's unity thesis and Aristotle's pluralism defense.
+            deliverable: 1,500-word formal argument critique with Stephanus/Bekker citations.
+
+  - id: phil-stage-1
+    number: 1
+    title: Stage 1 — Early Modern Rationalism, Empiricism & Critique
+    summary: >-
+      Traces the scientific-revolution collision between geometric rationalism (Spinoza), radical empiricism (Hume), and Kant's Copernican revolution.
+    modules:
+      - id: phil-s1-spinoza
+        code: PHIL-1.1
+        title: Spinoza, Substance Monism & Life-Affirming Naturalism
+        why_it_matters: >-
+          Spinoza's Ethics derives psychology, conatus, freedom, and active joy from deterministic necessity—serving as a direct precursor to Einstein's naturalism and Nietzsche.
+        prerequisites:
+          - phil-s0-ancient
+        courses:
+          - title: MIT OCW 24.201 — Topics in the History of Philosophy (Early Modern)
+            institution: MIT
+            url: https://ocw.mit.edu/courses/24-201-topics-in-the-history-of-philosophy-fall-2005/
+          - title: Stanford Encyclopedia of Philosophy — Baruch Spinoza
+            institution: Stanford University
+            url: https://plato.stanford.edu/entries/spinoza/
+        books:
+          - tier: primary
+            title: "The Collected Works of Spinoza, Vols. I & II (Ethics)"
+            author: Benedictus de Spinoza (trans. Edwin M. Curley)
+          - tier: standard
+            title: "Spinoza's Ethics: An Introduction"
+            author: Steven Nadler
+        competing_schools:
+          - Cartesian Mind-Body Dualism vs. Spinozan Substance Monism
+          - Libertarian Free Will vs. Spinozan Freedom Through Understanding Necessity
+        labs:
+          - title: Geometric Dependency Audit of Spinoza's Ethics (Part I & Part IV)
+            kind: applied-inquiry
+            stack: Markdown / Directed Proof Graph
+            description: >-
+              Map the dependency graph of definitions, axioms, and propositions in Ethics Part I leading to Substance Monism (1P14), pinpointing the exact axiom a critic must reject to escape Spinoza's conclusion.
+            deliverable: Logical dependency graph + critical evaluation memo.
+
+      - id: phil-s1-hume-kant
+        code: PHIL-1.2
+        title: Humean Skepticism & Kant's Critical Philosophy
+        why_it_matters: >-
+          Hume's problem of induction and is-ought gap alongside Kant's synthetic a priori and deontology frame the entire modern debate over scientific knowledge and moral duty.
+        prerequisites:
+          - phil-s1-spinoza
+        courses:
+          - title: MIT OCW 24.201 — Kant & Early Modern Epistemology
+            institution: MIT
+            url: https://ocw.mit.edu/courses/24-201-topics-in-the-history-of-philosophy-fall-2005/
+          - title: Oxford Podcasts — Kant's Critique of Pure Reason
+            institution: University of Oxford
+            instructor: Dan Robinson
+            url: https://podcasts.ox.ac.uk/series/kants-critique-pure-reason
+        books:
+          - tier: primary
+            title: An Enquiry Concerning Human Understanding
+            author: David Hume
+          - tier: primary
+            title: Critique of Pure Reason & Groundwork of the Metaphysics of Morals
+            author: Immanuel Kant (trans. Paul Guyer & Allen Wood)
+        competing_schools:
+          - Humean Empiricism & Sentimentalist Ethics vs. Kantian Transcendental Idealism & Deontology
+        labs:
+          - title: Problem of Induction vs. Bayesian & Transcendental Responses
+            kind: applied-inquiry
+            stack: Markdown / Primary-Text Critique
+            description: >-
+              Formalize Hume's circularity argument against inductive justification and test how Kant's causal necessity and modern statistical learning bounds attempt to resolve it.
+            deliverable: 1,500-word structured epistemological synthesis.
+
+  - id: phil-stage-2
+    number: 2
+    title: Stage 2 — Genealogy, Existentialism & Phenomenology
+    summary: >-
+      Confronts pessimism, nihilism, value creation, amor fati, and lived being across Schopenhauer, Kierkegaard, Nietzsche, Heidegger, and Buddhist parallels.
+    modules:
+      - id: phil-s2-schopenhauer-kierkegaard
+        code: PHIL-2.1
+        title: Schopenhauer's Pessimism & Kierkegaard's Existential Choice
+        why_it_matters: >-
+          Schopenhauer's metaphysics of blind Will and Kierkegaard's critique of Hegelian abstraction set up the exact existential crisis Nietzsche attempts to overcome.
+        prerequisites:
+          - phil-s1-hume-kant
+        courses:
+          - title: Stanford Encyclopedia of Philosophy — Arthur Schopenhauer
+            institution: Stanford University
+            url: https://plato.stanford.edu/entries/schopenhauer/
+          - title: Stanford Encyclopedia of Philosophy — Søren Kierkegaard
+            institution: Stanford University
+            url: https://plato.stanford.edu/entries/kierkegaard/
+        books:
+          - tier: primary
+            title: The World as Will and Representation (Vol. 1)
+            author: Arthur Schopenhauer (trans. E. F. J. Payne)
+          - tier: primary
+            title: Fear and Trembling, Either/Or & The Sickness Unto Death
+            author: Søren Kierkegaard
+        competing_schools:
+          - Schopenhauerian Ascetic Renunciation vs. Kierkegaardian Leap of Faith
+        labs:
+          - title: Aesthetic, Ethical, and Religious Spheres Diagnostic
+            kind: applied-inquiry
+            stack: Markdown / Comparative Exegesis
+            description: >-
+              Contrast Schopenhauer's denial of the Will with Kierkegaard's diagnosis of despair in The Sickness Unto Death, mapping how each critiques modern instrumental rationality.
+            deliverable: Comparative primary-source brief with textual citations.
+
+      - id: phil-s2-nietzsche
+        code: PHIL-2.2
+        title: Nietzsche — Genealogy, Amor Fati & Eternal Recurrence
+        why_it_matters: >-
+          Genealogy of morality, perspectivism, self-overcoming, and affirming existence without transcendent crutches form one of modern philosophy's sharpest challenges.
+        prerequisites:
+          - phil-s1-spinoza
+          - phil-s2-schopenhauer-kierkegaard
+        courses:
+          - title: Stanford Encyclopedia of Philosophy — Friedrich Nietzsche
+            institution: Stanford University
+            url: https://plato.stanford.edu/entries/nietzsche/
+          - title: MIT OCW 24.00 — Problems of Philosophy (Value & Meaning Units)
+            institution: MIT
+            url: https://ocw.mit.edu/courses/24-00-problems-of-philosophy-fall-2019/
+        books:
+          - tier: primary
+            title: The Gay Science, Beyond Good and Evil & On the Genealogy of Morality
+            author: Friedrich Nietzsche (trans. Walter Kaufmann)
+          - tier: standard
+            title: "Nietzsche: Philosopher, Psychologist, Antichrist"
+            author: Walter Kaufmann
+          - tier: advanced
+            title: Nietzsche and Philosophy
+            author: Gilles Deleuze
+          - tier: advanced
+            title: Nietzsche and Buddhist Philosophy
+            author: Antoine Panaioti
+        competing_schools:
+          - Schopenhauerian / Early-Buddhist Suffering-Elimination vs. Nietzschean Amor Fati
+          - Naturalist Readings (Leiter) vs. Post-Structuralist Readings (Deleuze)
+        labs:
+          - title: Comparative Synthesis — Spinoza's Conatus vs. Nietzsche's Will to Power
+            kind: applied-inquiry
+            stack: Markdown / Primary-Source Exegesis
+            description: >-
+              Trace Nietzsche's explicit remarks on Spinoza in The Gay Science and Beyond Good and Evil, showing where Nietzsche embraces Spinozan naturalism and where he rejects self-preservation for self-overcoming.
+            deliverable: 2,000-word structured synthesis citing primary aphorisms and propositions.
+
+      - id: phil-s2-heidegger
+        code: PHIL-2.3
+        title: Heidegger, Phenomenology & Critique of Technology
+        why_it_matters: >-
+          Being-in-the-world (Dasein), ready-to-hand tools vs. theoretical objects, and The Question Concerning Technology examine how engineering frameworks reshape human meaning.
+        prerequisites:
+          - phil-s2-nietzsche
+        courses:
+          - title: UC Berkeley Philosophy 185 — Heidegger's Being and Time
+            institution: UC Berkeley
+            instructor: Hubert Dreyfus
+            url: https://archive.org/details/Philosophy_185_Fall_2007_UC_Berkeley
+          - title: Stanford Encyclopedia of Philosophy — Martin Heidegger
+            institution: Stanford University
+            url: https://plato.stanford.edu/entries/heidegger/
+        books:
+          - tier: primary
+            title: Being and Time
+            author: Martin Heidegger (trans. Macquarrie & Robinson)
+          - tier: primary
+            title: The Question Concerning Technology and Other Essays
+            author: Martin Heidegger
+        competing_schools:
+          - Cartesian Subject-Object Epistemology vs. Heideggerian Engaged Coping (Dasein)
+        labs:
+          - title: Enframing (Gestell) Critique Applied to Modern AI & Cloud Compute
+            kind: applied-inquiry
+            stack: Markdown / Philosophical Essay
+            description: >-
+              Apply Heidegger's distinction between technē and modern Gestell ("standing-reserve") to hyperscale AI infrastructure, arguing both for and against its validity as an engineering ethic.
+            deliverable: 1,500-word critical reflection grounded in Heidegger's essay.
+
+  - id: phil-stage-3
+    number: 3
+    title: Stage 3 — Philosophy of Science, Physics & Political Theory
+    summary: >-
+      Bridges philosophy directly back to foundational physics (interpretations of QM, spacetime ontology) and political legitimacy.
+    modules:
+      - id: phil-s3-phil-physics
+        code: PHIL-3.1
+        title: Philosophy of Science, Quantum Foundations & Spacetime Ontology
+        why_it_matters: >-
+          Addresses the deepest open questions in physics: scientific realism vs. instrumentalism, Bell's theorem, Everett/Bohm/Copenhagen interpretations, and substantival vs. relational spacetime in GR.
+        prerequisites:
+          - phil-s1-hume-kant
+          - phys-s1-qm
+        courses:
+          - title: Oxford Philosophy of Physics Lectures & Reading List
+            institution: University of Oxford
+            url: https://www.philosophy-of-physics.ox.ac.uk/
+          - title: MIT OCW 24.111 — Philosophy of Quantum Mechanics
+            institution: MIT
+            url: https://ocw.mit.edu/courses/24-111-philosophy-of-quantum-mechanics-spring-2016/
+        books:
+          - tier: intuitive
+            title: The Structure of Scientific Revolutions
+            author: Thomas S. Kuhn
+          - tier: standard
+            title: Philosophy of Physics (Space and Time; Quantum Theory)
+            author: Tim Maudlin
+          - tier: advanced
+            title: "Speakable and Unspeakable in Quantum Mechanics"
+            author: John S. Bell
+        competing_schools:
+          - Scientific Realism vs. Constructive Empiricism (van Fraassen)
+          - Many-Worlds (Everett) vs. Pilot-Wave (Bohm) vs. Operationalist/QBist Interpretations
+        labs:
+          - title: Bell-CHSH Inequality Simulation & Ontological Assumptions Matrix
+            kind: applied-inquiry
+            stack: Python / Markdown
+            description: >-
+              Simulate CHSH spin correlation measurements numerically to violate the classical bound $S \le 2$ up to Tsirelson's bound $2\sqrt{2}$, then map which assumption (locality, realism, statistical independence) each interpretation sacrifices.
+            deliverable: Simulation notebook + comparative foundations matrix.
+        cross_domain_bridge: >-
+          Directly connects Physics Stage 1–2 (Quantum Mechanics & General Relativity) with rigorous epistemology and metaphysics.
+
+capstones:
+  - id: cap-phil-treatise
+    title: Polymath Philosophical Synthesis Monograph (Naturalism, Physics & Human Flourishing)
+    stack: Primary Texts, Formal Logic, Markdown / LaTeX
+    goal: >-
+      Author an original 5,000-word scholarly monograph reconciling Spinozan/Nietzschean life-affirming naturalism with modern physical determinism, quantum indeterminacy, and technological civilization.
+    resume_signal: Demonstrates rare written clarity, rigorous argumentation, and intellectual breadth for top graduate fellowships and leadership tracks.
+    modules_synthesized:
+      - phil-s0-ancient
+      - phil-s1-spinoza
+      - phil-s2-nietzsche
+      - phil-s3-phil-physics

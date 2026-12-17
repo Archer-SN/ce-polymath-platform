@@ -1,0 +1,253 @@
+id: economics
+title: Economics & Economic History
+subtitle: Quantitative Micro/Macro, Econometrics, Monetary History & Political Economy of Compute
+category: humanities
+status: flagship
+accent: peach
+summary: >-
+  A 4-stage analytical curriculum combining MIT/Yale/Stanford microeconomics, macroeconomics, game theory, and causal econometrics with deep economic history—putting Graeber's anthropological critique in direct dialogue with orthodox monetary historians, institutionalists, and semiconductor industrial economics.
+target_audience: >-
+  Engineers who want quantitative literacy in incentives, causal inference, monetary plumbing, sovereign debt, and the economics of semiconductors, energy, and AI infrastructure.
+
+stages:
+  - id: econ-stage-0
+    number: 0
+    title: Stage 0 — Quantitative Micro, Game Theory & Causal Econometrics
+    summary: >-
+      Builds mathematical foundations in constrained optimization, strategic equilibrium, and statistical causal identification before debating historical or policy claims.
+    modules:
+      - id: econ-s0-micro-game
+        code: ECON-0.1
+        title: Microeconomics, Incentives & Game Theory
+        why_it_matters: >-
+          Equilibrium analysis, mechanism design, Nash/Bayesian equilibria, and principal-agent problems govern both cloud compute spot markets and public policy.
+        prerequisites: []
+        courses:
+          - title: MIT OCW 14.01 — Principles of Microeconomics
+            institution: MIT
+            instructor: Jonathan Gruber
+            url: https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2018/
+          - title: Yale Open Courses ECON 159 — Game Theory
+            institution: Yale University
+            instructor: Ben Polak
+            url: https://oyc.yale.edu/economics/econ-159
+        books:
+          - tier: standard
+            title: "Intermediate Microeconomics: A Modern Approach"
+            author: Hal R. Varian
+          - tier: advanced
+            title: Microeconomic Theory
+            author: Andreu Mas-Colell, Michael D. Whinston & Jerry R. Green
+        competing_schools:
+          - Neoclassical Rational Choice vs. Behavioral / Bounded-Rationality Economics
+          - Coasian Property-Rights Bargaining vs. Pigouvian Taxation for Externalities
+        labs:
+          - title: Cloud GPU Spot-Auction Mechanism Simulator (First-Price vs. Vickrey)
+            kind: applied-inquiry
+            stack: Python, NumPy, Matplotlib
+            description: >-
+              Simulate multi-agent first-price vs. second-price (Vickrey) GPU-cluster spot auctions with asymmetric valuations to verify truthful bidding dominance and revenue equivalence empirically.
+            deliverable: Reproducible Python notebook with bidder strategy payoff curves.
+
+      - id: econ-s0-econometrics
+        code: ECON-0.2
+        title: Econometrics & Causal Inference
+        why_it_matters: >-
+          Correlation proves nothing in macroeconomics or policy—instrumental variables, difference-in-differences, regression discontinuity, and synthetic controls separate real causal effects from noise.
+        prerequisites:
+          - econ-s0-micro-game
+          - phys-s0-hep-stats
+        courses:
+          - title: MIT OCW 14.32 — Econometric Data Science
+            institution: MIT
+            instructor: Joshua Angrist
+            url: https://ocw.mit.edu/courses/14-32-econometric-data-science-spring-2020/
+          - title: "Causal Inference: The Mixtape (Open Online Text & Labs)"
+            institution: Baylor University
+            instructor: Scott Cunningham
+            url: https://mixtape.scunning.com/
+        books:
+          - tier: intuitive
+            title: "Mastering 'Metrics: The Path from Cause to Effect"
+            author: Joshua D. Angrist & Jörn-Steffen Pischke
+          - tier: standard
+            title: Mostly Harmless Econometrics
+            author: Joshua D. Angrist & Jörn-Steffen Pischke
+        competing_schools:
+          - Reduced-Form Quasi-Experimental Credibility Revolution vs. Structural Macro Modeling
+        labs:
+          - title: Difference-in-Differences Policy Shock Audit in Python
+            kind: applied-inquiry
+            stack: Python, Statsmodels, Pandas, World Bank API
+            description: >-
+              Estimate a synthetic-control or difference-in-differences causal impact on regional GDP/exports following an actual trade or tariff shock, including parallel-trends placebo checks.
+            deliverable: Clean econometrics notebook with robustness checks and confidence bands.
+
+  - id: econ-stage-1
+    number: 1
+    title: Stage 1 — Macroeconomics, Money & Banking Plumbing
+    summary: >-
+      Dissects central bank balance sheets, money creation, credit cycles, exchange-rate trilemmas, and inflation mechanics.
+    modules:
+      - id: econ-s1-macro-banking
+        code: ECON-1.1
+        title: Macroeconomics, Central Banking & Balance-Sheet Money View
+        why_it_matters: >-
+          Understanding how commercial banks create credit, how central banks set liquidity floors, and how global Eurodollar/FX swap lines operate turns opaque financial headlines into legible systems.
+        prerequisites:
+          - econ-s0-micro-game
+        courses:
+          - title: MIT OCW 14.02 — Principles of Macroeconomics
+            institution: MIT
+            url: https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/
+          - title: Economics of Money and Banking (The Money View)
+            institution: Columbia University / INET
+            instructor: Perry Mehrling
+            url: https://www.ineteconomics.org/education/courses/economics-of-money-and-banking
+        books:
+          - tier: standard
+            title: Macroeconomics (8th Ed.)
+            author: Olivier Blanchard
+          - tier: advanced
+            title: The New Lombard Street
+            author: Perry Mehrling
+        competing_schools:
+          - New Keynesian DSGE Models vs. Post-Keynesian Endogenous Money / Minsky Financial Instability
+          - Monetarism (Friedman) vs. Fiscal Theory of the Price Level
+        labs:
+          - title: Central Bank Balance Sheet & Mundell-Fleming FX Trilemma Audit
+            kind: applied-inquiry
+            stack: Python, FRED API, IMF Data
+            description: >-
+              Track M2, Fed/BoT/ECB balance-sheet expansion, policy rates, and CPI across 2008–2025 to empirically test quantity-theory velocity breakdowns and exchange-rate pass-through.
+            deliverable: Quantitative macro notebook with annotated regime-shift charts.
+
+  - id: econ-stage-2
+    number: 2
+    title: Stage 2 — Economic History, Debt & Competing Grand Narratives
+    summary: >-
+      Places David Graeber's anthropological history of debt in direct dialogue with orthodox economic history, cliometrics, and comparative institutionalism.
+    modules:
+      - id: econ-s2-debt-history
+        code: ECON-2.1
+        title: Monetary History, Sovereign Debt & Challenging Graeber
+        why_it_matters: >-
+          Reading Graeber's Debt alone gives only one powerful thesis; pairing it with Reinhart-Rogoff, Friedman-Schwartz, and Eichengreen reveals where credit anthropology holds and where economic history pushes back.
+        prerequisites:
+          - econ-s1-macro-banking
+        courses:
+          - title: UC Berkeley ECON 113 — American & Comparative Economic History
+            institution: UC Berkeley
+            instructor: J. Bradford DeLong / Barry Eichengreen
+            url: https://www.econ.berkeley.edu/
+          - title: LSE Economic History Public Lecture Series
+            institution: London School of Economics
+            url: https://www.lse.ac.uk/Economic-History
+        books:
+          - tier: intuitive
+            title: "Debt: The First 5,000 Years"
+            author: David Graeber
+            note: Anthropological credit-first challenge to the barter myth; read alongside orthodox critiques.
+          - tier: standard
+            title: "Globalizing Capital: A History of the International Monetary System"
+            author: Barry Eichengreen
+          - tier: standard
+            title: "This Time Is Different: Eight Centuries of Financial Folly"
+            author: Carmen M. Reinhart & Kenneth S. Rogoff
+          - tier: advanced
+            title: A Monetary History of the United States, 1867–1960
+            author: Milton Friedman & Anna J. Schwartz
+        competing_schools:
+          - Credit / Chartalist Anthropology (Graeber, Knapp) vs. Commodity / Market-Emergence Models (Menger, Friedman)
+          - Sovereign Debt Intolerance & Default Cycles (Reinhart-Rogoff) vs. Moral Economy of Jubilee
+        labs:
+          - title: Sovereign Debt Crises Empirical Dataset Audit (1997 Asian Crisis, Japan, US)
+            kind: applied-inquiry
+            stack: Python, Pandas, IMF Global Debt Database
+            description: >-
+              Analyze debt-to-GDP, foreign-currency vs. domestic-currency debt share, real yields, and post-crisis recovery across Thailand (1997), Argentina, Japan, and the US to evaluate Graeber vs. orthodox sovereign risk models.
+            deliverable: Reproducible dataset audit + 1,500-word critical comparison memo.
+
+      - id: econ-s2-institutions
+        code: ECON-2.2
+        title: Comparative Development, Institutions & State Capacity
+        why_it_matters: >-
+          Why did East Asian economies (Singapore, South Korea, Taiwan) converge into frontier semiconductor hubs while resource-rich states stagnated?
+        prerequisites:
+          - econ-s0-econometrics
+          - econ-s2-debt-history
+        courses:
+          - title: MIT OCW 14.73 — The Challenge of World Poverty & Development Economics
+            institution: MIT
+            instructor: Esther Duflo & Abhijit Banerjee
+            url: https://ocw.mit.edu/courses/14-73-the-challenge-of-world-poverty-spring-2011/
+        books:
+          - tier: intuitive
+            title: "Why Nations Fail: The Origins of Power, Prosperity, and Poverty"
+            author: Daron Acemoglu & James A. Robinson
+          - tier: standard
+            title: "How Asia Works: Success and Failure in the World's Most Dynamic Region"
+            author: Joe Studwell
+          - tier: primary
+            title: "From Third World to First: The Singapore Story (1965–2000)"
+            author: Lee Kuan Yew
+        competing_schools:
+          - Inclusive Institutions & Property Rights (Acemoglu & Robinson) vs. Export-Disciplined Developmental State (Studwell, Ha-Joon Chang)
+          - Randomized Controlled Trials (Duflo/Banerjee) vs. Structural Industrial Transformation
+        labs:
+          - title: East vs. Southeast Asia Export Complexity & R&D Convergence Study
+            kind: applied-inquiry
+            stack: Python, Harvard Atlas of Economic Complexity Data
+            description: >-
+              Compare Economic Complexity Index (ECI), manufacturing value-add, and R&D % of GDP trajectories for Taiwan, South Korea, Singapore, Thailand, and Malaysia from 1980–2024.
+            deliverable: Quantitative comparative development report with reproducible charts.
+
+  - id: econ-stage-3
+    number: 3
+    title: Stage 3 — Industrial Policy & The Economics of Silicon, Energy & AI
+    summary: >-
+      Synthesizes micro/macro economics directly onto the capital-intensive industries shaping Computer Engineering: foundries, GPUs, data centers, and grid energy.
+    modules:
+      - id: econ-s3-compute-energy
+        code: ECON-3.1
+        title: Semiconductor Supply Chains, Data-Center Capex & Energy Economics
+        why_it_matters: >-
+          ASML EUV monopolies, \$20B+ leading-edge fab economics, HBM bottlenecks, and gigawatt power constraints directly dictate NVIDIA/AMD margins and regional Neocloud viability.
+        prerequisites:
+          - econ-s0-micro-game
+          - econ-s2-institutions
+        courses:
+          - title: MIT OCW 15.031J — Energy Decisions, Markets, and Policies
+            institution: MIT
+            url: https://ocw.mit.edu/courses/15-031j-energy-decisions-markets-and-policies-spring-2012/
+        books:
+          - tier: standard
+            title: "Chip War: The Fight for the World's Most Critical Technology"
+            author: Chris Miller
+          - tier: standard
+            title: "The Prize: The Epic Quest for Oil, Money & Power"
+            author: Daniel Yergin
+        competing_schools:
+          - Free-Trade Ricardian Comparative Advantage vs. National-Security Industrial Policy (CHIPS Act, Export Controls)
+        labs:
+          - title: Leading-Edge Fab Capex & AI Compute TCO Financial Model
+            kind: applied-inquiry
+            stack: Python, Public SEC 10-K Filings (NVIDIA, TSMC, ASML, AMD)
+            description: >-
+              Extract 10-year R&D intensity, gross margins, and capex-to-revenue ratios from public filings and build a total-cost-of-ownership (TCO) model comparing regional Neocloud GPU depreciation vs. power pricing.
+            deliverable: Interactive Python financial model & industry economics brief.
+        cross_domain_bridge: >-
+          Directly informs Computer Engineering hardware/cloud economics and International Relations semiconductor geopolitics.
+
+capstones:
+  - id: cap-econ-compute-ipe
+    title: Quantitative Political Economy Report — Sovereign AI Compute, Debt & Grid Capacity
+    stack: Python, Pandas, Statsmodels, IMF/FRED/SEC Open Datasets
+    goal: >-
+      Combine econometric trend modeling, sovereign macro constraints, and GPU/fab TCO economics into a reproducible 4,000-word empirical report evaluating ASEAN's position in global AI data-center infrastructure.
+    resume_signal: Showcases rare technical-plus-economic strategic fluency valued in technical leadership, policy labs, and AI infrastructure strategy.
+    modules_synthesized:
+      - econ-s0-econometrics
+      - econ-s1-macro-banking
+      - econ-s2-institutions
+      - econ-s3-compute-energy

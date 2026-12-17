@@ -1,0 +1,64 @@
+#cloud-config
+hostname: ${hostname}
+package_update: true
+packages:
+  - curl
+  - ca-certificates
+  - gnupg
+  - ufw
+  - jq
+
+write_files:
+  - path: /opt/build-plane/docker-compose.gitlab.yaml
+    permissions: "0644"
+    content: |
+      services:
+        gitlab:
+          image: gitlab/gitlab-ce:17.8.1-ce.0
+          container_name: gitlab-ce
+          restart: unless-stopped
+          hostname: "${gitlab_hostname}"
+          environment:
+            GITLAB_OMNIBUS_CONFIG: |
+              external_url 'http://${gitlab_hostname}'
+              # Memory tuning so GitLab CE + Harbor coexist cleanly inside 16 GB RAM
+              puma['worker_processes'] = 2
+              sidekiq['max_concurrency'] = 5
+              prometheus_monitoring['enable'] = false
+              gitlab_rails['gitlab_shell_ssh_port'] = 2222
+          ports:
+            - "80:80"
+            - "2222:22"
+          volumes:
+            - /srv/gitlab/config:/etc/gitlab
+            - /srv/gitlab/logs:/var/log/gitlab
+            - /srv/gitlab/data:/var/opt/gitlab
+          shm_size: "256m"
+
+        gitlab-runner:
+          image: gitlab/gitlab-runner:alpine-v17.8.0
+          container_name: gitlab-runner
+          restart: unless-stopped
+          volumes:
+            - /srv/gitlab-runner/config:/etc/gitlab-runner
+            - /var/run/docker.sock:/var/run/docker.sock
+
+runcmd:
+  # Zero public inbound ports; all access via Tailscale VPN (ADR-0004)
+  - ufw default deny incoming
+  - ufw default allow outgoing
+  - ufw allow in on tailscale0
+  - ufw --force enable
+
+  # Install Docker Engine + Compose plugin
+  - curl -fsSL https://get.docker.com | sh
+
+  # Install Tailscale
+  - curl -fsSL https://tailscale.com/install.sh | sh
+  - tailscale up --authkey="${tailscale_auth_key}" --hostname="${hostname}" --ssh
+
+  # Install cosign & crane for supply-chain signing and GHCR Release Mirror replication
+  - curl -sSLo /usr/local/bin/cosign https://github.com/sigstore/cosign/releases/latest/download/cosign-linux-amd64 && chmod +x /usr/local/bin/cosign
+
+  # Start GitLab CE + Runner (Harbor installer is run interactively once via Harbor offline/online bundle to configure Trivy & GHCR replication)
+  - docker compose -f /opt/build-plane/docker-compose.gitlab.yaml up -d

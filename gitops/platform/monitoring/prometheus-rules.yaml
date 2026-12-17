@@ -1,0 +1,38 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: polymath-slo-alerts
+  namespace: polymath
+  labels:
+    release: kube-prometheus-stack
+spec:
+  groups:
+    - name: polymath.slo
+      interval: 30s
+      rules:
+        - alert: PolymathProberDown
+          expr: up{job="prober"} == 0
+          for: 3m
+          labels:
+            severity: critical
+          annotations:
+            summary: "CE Polymath operational prober microservice is unreachable"
+            description: "Prometheus failed to scrape services/prober in namespace polymath for 3 minutes."
+
+        - alert: PolymathCuratedLinkRotSLO
+          expr: polymath_link_availability_ratio < 0.95
+          for: 30m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Curated university/CERN link availability fell below 95% SLO"
+            description: "More than 5% of curated curriculum URLs failed health probes over 30 minutes (current ratio: {{ $value | humanizePercentage }})."
+
+        - alert: PolymathHighApiLatencyP99
+          expr: histogram_quantile(0.99, sum(rate(polymath_http_request_duration_seconds_bucket[5m])) by (le)) > 0.25
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Go prober API p99 latency exceeds 250ms SLO"
+            description: "p99 latency on services/prober exceeded 250ms for 10 minutes."

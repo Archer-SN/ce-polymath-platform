@@ -1,0 +1,308 @@
+id: infrastructure-internals
+title: Infrastructure & Platform Engineering Internals
+subtitle: Real-World Production Cloud-Native Tools Under the Hood (Not Surface YAML Syntax)
+category: infrastructure
+status: flagship
+accent: teal
+summary: >-
+  An industry-focused, internals-first curriculum dissecting Linux containers, Kubernetes control planes, Terraform state graphs, Prometheus TSDB, OCI registries, supply-chain security, and GitOps reconciliation—culminating in this repository's live two-tier Hybrid Delivery Platform.
+target_audience: >-
+  Advanced Computer Engineering students building undeniable DevOps, SRE, and Platform Engineering credentials for CERN IT, cloud providers, and AI infrastructure teams.
+
+stages:
+  - id: infra-stage-0
+    number: 0
+    title: Stage 0 — Linux Kernel Primitives for Cloud Infrastructure
+    summary: >-
+      Strips away the magic of "containers" and "service meshes" by going straight to Linux namespaces, cgroups v2, overlayfs, netfilter/nftables, and eBPF.
+    modules:
+      - id: infra-s0-kernel-primitives
+        code: INFRA-0.1
+        title: Linux Namespaces, cgroups v2, OverlayFS & eBPF Foundations
+        why_it_matters: >-
+          A container is not a lightweight VM—it is a regular Linux process constrained by kernel namespaces, cgroups v2 resource controllers, pivot_root/overlayfs mounts, and seccomp/capabilities.
+        prerequisites:
+          - ce-s0-systems-c
+        courses:
+          - title: MIT Missing Semester & Kernel Tooling + Linux Foundation eBPF Intro
+            institution: Linux Foundation / CNCF
+            url: https://ebpf.io/what-is-ebpf/
+          - title: University of Helsinki — DevOps with Docker (Concepts + Kernel Mechanics)
+            institution: University of Helsinki
+            url: https://devopswithdocker.com/
+        books:
+          - tier: standard
+            title: UNIX and Linux System Administration Handbook (5th Ed.)
+            author: Evi Nemeth, Garth Snyder, Trent R. Hein, Ben Whaley & Dan Mackin
+          - tier: advanced
+            title: "Learning eBPF: Programming the Linux Kernel for Enhanced Observability, Networking, and Security"
+            author: Liz Rice
+            url: https://isovalent.com/books/learning-ebpf/
+          - tier: advanced
+            title: The Linux Programming Interface
+            author: Michael Kerrisk
+        labs:
+          - title: Raw Kernel Isolation Without Docker (unshare + cgroups v2 + overlayfs)
+            kind: infrastructure
+            stack: Linux, C/Bash, ip netns, cgroupfs
+            description: >-
+              Manually isolate a shell process using clone/unshare (PID, NET, MNT, UTS), assemble a merged OverlayFS rootfs, enforce a 64 MB memory.max via cgroups v2, and wire a veth pair into a private network namespace with NAT.
+            deliverable: Reproducible isolation script + kernel /proc/<pid>/ns and cgroup verification log.
+        cross_domain_bridge: >-
+          Directly applies Operating Systems process isolation and virtual filesystem concepts from CE Stage 1 to production cloud runtime security.
+
+  - id: infra-stage-1
+    number: 1
+    title: Stage 1 — Containers & Production Networking Under the Hood
+    summary: >-
+      Master the OCI runtime/image specifications, containerd/runc architecture, Linux packet routing, DNS resolution, TLS/ACME, and zero-trust WireGuard tunnels.
+    modules:
+      - id: infra-s1-containers
+        code: INFRA-1.1
+        title: OCI Container Runtimes (runc, containerd & Image Layer Mechanics)
+        why_it_matters: >-
+          Understanding OCI manifest Merkle DAGs, layer caching, multi-stage distroless builds, rootless user namespaces, and CRI shims eliminates cargo-cult Dockerfiles and bloated vulnerable images.
+        prerequisites:
+          - infra-s0-kernel-primitives
+        courses:
+          - title: OCI Runtime & Image Specification Primary Docs
+            institution: Open Container Initiative (Linux Foundation)
+            url: https://opencontainers.org/
+          - title: containerd Architecture & CRI Plugin Deep Dive
+            institution: CNCF / containerd
+            url: https://containerd.io/docs/
+        books:
+          - tier: intuitive
+            title: "Docker: Up & Running (3rd Ed.)"
+            author: Sean P. Kane & Karl Matthias
+          - tier: standard
+            title: Container Security
+            author: Liz Rice
+        labs:
+          - title: Build a Minimal OCI-Style Container Runtime in Go from Scratch
+            kind: coding
+            stack: Go, Linux syscalls (CLONE_NEW*, pivot_root, cgroups v2)
+            description: >-
+              Write a ~300-line Go binary (`minirun`) that unpacks a rootfs tarball, configures PID/UTS/MNT/NET namespaces, applies cgroup v2 CPU/RAM caps, drops Linux capabilities, and execs an isolated command.
+            deliverable: Tested Go runtime repo with rootless/capability-drop verification tests.
+
+      - id: infra-s1-prod-net
+        code: INFRA-1.2
+        title: Production Linux Networking, TLS/PKI & WireGuard Mesh VPNs
+        why_it_matters: >-
+          Real outages happen in DNS, TLS chains, NAT traversal, conntrack table exhaustion, and iptables/eBPF packet drops—mastering packet flows lets you debug any cluster in minutes.
+        prerequisites:
+          - ce-s1-networking
+          - infra-s0-kernel-primitives
+        courses:
+          - title: Cloudflare Learning Center — TLS 1.3, BGP, Anycast & QUIC Internals
+            institution: Cloudflare
+            url: https://www.cloudflare.com/learning/ssl/what-happens-in-a-tls-handshake/
+          - title: Tailscale Engineering Blog — How NAT Traversal & WireGuard Work
+            institution: Tailscale
+            url: https://tailscale.com/blog/how-nat-traversal-works
+        books:
+          - tier: standard
+            title: "High Performance Browser Networking"
+            author: Ilya Grigorik
+            url: https://hpbn.co/
+        papers:
+          - title: "WireGuard: Next Generation Kernel Network Tunnel"
+            authors: Jason A. Donenfeld
+            year: 2017
+            venue: NDSS
+            url: https://www.wireguard.com/papers/wireguard.pdf
+        labs:
+          - title: Private Mesh VPN + Zero-Inbound Cloudflare Tunnel & ACME TLS Lab
+            kind: infrastructure
+            stack: WireGuard/Tailscale, cloudflared, cert-manager, tcpdump, openssl
+            description: >-
+              Stand up a zero-inbound-port web service behind Cloudflare Tunnel, lock SSH/admin interfaces strictly to Tailscale WireGuard interfaces with ufw/nftables, and inspect TLS 1.3 handshakes and WireGuard Noise packets with tcpdump.
+            deliverable: Hardened firewall/ingress runbook with verified nmap zero-open-port scan.
+
+  - id: infra-stage-2
+    number: 2
+    title: Stage 2 — Kubernetes, IaC & Observability Internals
+    summary: >-
+      Dissects the three pillars of modern Platform Engineering: Kubernetes control-plane/operator mechanics, Terraform DAG state engines, and Prometheus/Grafana/Loki observability internals.
+    modules:
+      - id: infra-s2-k8s-internals
+        code: INFRA-2.1
+        title: Kubernetes Control Plane, Operators & eBPF CNI Internals
+        why_it_matters: >-
+          Moving past `kubectl apply` to understand etcd Raft consensus, apiserver watch/informer caches, kube-scheduler predicates, Cilium eBPF packet steering, and writing custom Go Operators.
+        prerequisites:
+          - infra-s1-containers
+          - infra-s1-prod-net
+          - ce-s2-distributed
+        courses:
+          - title: University of Helsinki — DevOps with Kubernetes
+            institution: University of Helsinki
+            url: https://devopswithkubernetes.com/
+          - title: Kelsey Hightower — Kubernetes the Hard Way
+            institution: Independent / CNCF Canonical Lab
+            url: https://github.com/kelseyhightower/kubernetes-the-hard-way
+          - title: Cilium eBPF Networking & Hubble Architecture
+            institution: CNCF / Cilium
+            url: https://docs.cilium.io/en/stable/overview/intro/
+        books:
+          - tier: standard
+            title: "Kubernetes: Up and Running (3rd Ed.)"
+            author: Brendan Burns, Joe Beda, Kelsey Hightower & Lachlan Evenson
+          - tier: advanced
+            title: "Programming Kubernetes: Developing Cloud-Native Applications"
+            author: Michael Hausenblas & Stefan Schimanski
+        papers:
+          - title: "Large-scale cluster management at Google with Borg"
+            authors: Abhishek Verma et al.
+            year: 2015
+            venue: EuroSys
+            url: https://research.google/pubs/large-scale-cluster-management-at-google-with-borg/
+        labs:
+          - title: Kubernetes the Hard Way + Custom Go Controller via controller-runtime
+            kind: coding
+            stack: Go, Kubebuilder/controller-runtime, k3s/kind, Cilium
+            description: >-
+              Bootstrap TLS PKI, etcd, apiserver, scheduler, and kubelet by hand once, then write a real Go Kubernetes Operator with a CustomResourceDefinition that reconciles status conditions idempotently using Informer caches.
+            deliverable: Tested Go Kubernetes Operator with unit tests (envtest) and reconciliation metrics.
+
+      - id: infra-s2-iac-terraform
+        code: INFRA-2.2
+        title: Infrastructure as Code & Terraform State-Graph Internals
+        why_it_matters: >-
+          Declarative resource DAG planning, gRPC provider plugins, remote state locking, drift detection, blast-radius isolation, and multi-cloud portability across CloudStack and GCP.
+        prerequisites:
+          - infra-s1-prod-net
+        courses:
+          - title: HashiCorp Terraform Core Architecture & Internals Documentation
+            institution: HashiCorp
+            url: https://developer.hashicorp.com/terraform/internals
+          - title: Google Cloud Terraform Blueprints & Best Practices
+            institution: Google Cloud
+            url: https://cloud.google.com/docs/terraform/best-practices-for-terraform
+        books:
+          - tier: standard
+            title: "Terraform: Up & Running (3rd Ed.)"
+            author: Yevgeniy Brikman
+        labs:
+          - title: Multi-Cloud Terraform Modules (CloudStack Runtime + Ephemeral GCP GKE)
+            kind: infrastructure
+            stack: Terraform, Apache CloudStack Provider, Google Provider, cloud-init
+            description: >-
+              Author modular, idempotent Terraform stacks provisioning an 8 GB CloudStack k3s Runtime Cluster, a stoppable 16 GB GCP Build VM, and an ephemeral GKE cluster with remote state locking and `terraform graph` DAG inspection.
+            deliverable: Clean `terraform validate` / `plan` IaC repository powering this platform.
+
+      - id: infra-s2-observability
+        code: INFRA-2.3
+        title: Observability Internals — Prometheus TSDB, PromQL, Grafana & SRE SLOs
+        why_it_matters: >-
+          Pull-based metrics scraping, Prometheus Head Block / WAL / Gorilla XOR compression, cardinality explosions, histogram quantile math (p95/p99), multi-burn-rate SLO alerting, and Loki label indexing.
+        prerequisites:
+          - infra-s2-k8s-internals
+        courses:
+          - title: Prometheus Official Documentation & Storage TSDB Internals
+            institution: CNCF / Prometheus
+            url: https://prometheus.io/docs/prometheus/latest/storage/
+          - title: Google SRE Book — Monitoring, Alerting & Error Budgets
+            institution: Google SRE
+            url: https://sre.google/sre-book/table-of-contents/
+        books:
+          - tier: standard
+            title: "Site Reliability Engineering: How Google Runs Production Systems"
+            author: Betsy Beyer, Chris Jones, Jennifer Petoff & Niall Richard Murphy
+            url: https://sre.google/sre-book/table-of-contents/
+          - tier: advanced
+            title: "Prometheus: Up & Running (2nd Ed.)"
+            author: Julien Pivotto & Brian Brazil
+        papers:
+          - title: "Gorilla: A Fast, Scalable, In-Memory Time Series Database"
+            authors: Tuomas Pelkonen et al.
+            year: 2015
+            venue: VLDB
+            url: https://www.vldb.org/pvldb/vol8/p1816-teller.pdf
+        labs:
+          - title: Instrument a Go Microservice with RED Metrics, SLO Burn-Rate Alerts & Grafana Dashboards
+            kind: coding
+            stack: Go, Prometheus client_golang, Grafana JSON Provisioning, Alertmanager
+            description: >-
+              Expose custom Prometheus histograms/gauges from `services/prober`, configure ServiceMonitor scraping within an 8 GB RAM budget, write multi-window SLO error-budget alerts, and version-control Grafana dashboards as code.
+            deliverable: Provisioned Grafana dashboard + firing alert test under synthetic latency injection.
+
+  - id: infra-stage-3
+    number: 3
+    title: Stage 3 — Supply-Chain Security, GitOps & Platform Delivery
+    summary: >-
+      Ties CI/CD, Harbor registries, Trivy vulnerability gating, Sigstore cosign signing, Kyverno admission verification, SOPS encryption, and Argo CD into an end-to-end production delivery platform.
+    modules:
+      - id: infra-s3-supply-chain-gitops
+        code: INFRA-3.1
+        title: CI/CD, Harbor Supply-Chain Security, SOPS & Argo CD GitOps
+        why_it_matters: >-
+          Modern platform engineering guarantees cryptographic provenance from Git commit to running Pod: reproducible builds, CVE gates, signed OCI digests, encrypted secrets in Git, and pull-based reconciliation.
+        prerequisites:
+          - infra-s2-k8s-internals
+          - infra-s2-iac-terraform
+          - infra-s2-observability
+        courses:
+          - title: Argo CD Architecture & OpenGitOps Specification
+            institution: CNCF / Argo Project
+            url: https://argo-cd.readthedocs.io/en/stable/operator-manual/architecture/
+          - title: Harbor Docs (Trivy Scanning & OCI Replication) + Sigstore Cosign
+            institution: CNCF / Harbor & Sigstore
+            url: https://goharbor.io/docs/
+          - title: GitLab Architecture & CI/CD Internals
+            institution: GitLab
+            url: https://docs.gitlab.com/ee/development/architecture.html
+        books:
+          - tier: standard
+            title: "GitOps and Kubernetes"
+            author: Billy Yuen, Alexander Matyushentsev, Todd Ekenstam & Jesse Suen
+          - tier: standard
+            title: "Team Topologies: Organizing Business and Technology Teams for Fast Flow"
+            author: Matthew Skelton & Manuel Pais
+        labs:
+          - title: End-to-End Signed Supply Chain (GitLab CI -> Harbor/Trivy -> Cosign -> Kyverno -> Argo CD)
+            kind: infrastructure
+            stack: GitLab CE, Harbor, Trivy, cosign, Kyverno, Argo CD, SOPS/age
+            description: >-
+              Wire a pipeline that rejects CRITICAL CVEs in Harbor, signs passing digests with cosign, replicates signed images to GHCR, verifies signatures at Kubernetes admission via Kyverno, and reconciles deployments via Argo CD.
+            deliverable: Verified rejection of an unsigned test Pod by Kyverno + green signed Argo CD rollout.
+        cross_domain_bridge: >-
+          Directly exercises distributed systems reconciliation (CE Stage 2) and mirrors CERN IT's real production infrastructure (GitLab + Harbor + Kubernetes + Prometheus/Grafana).
+
+capstones:
+  - id: cap-infra-this-platform
+    title: Two-Tier Hybrid DevOps Delivery Platform (This Repository's Live Architecture)
+    stack: Terraform, CloudStack k3s, GCP Build VM + Ephemeral GKE, GitLab CE, Harbor, Trivy, cosign, Kyverno, Argo CD, Prometheus, Grafana, Cloudflare Tunnel, Tailscale, SOPS/age
+    goal: >-
+      Operate the full Delivery Platform powering this Curriculum Portal within an 8 GB CloudStack RAM budget and 10,000 THB GCP credit envelope, with zero-downtime Release Mirror resilience when GCP is stopped and a public /architecture + /status engineering showcase.
+    resume_signal: Proves end-to-end production Platform/SRE ownership across private cloud, GCP, Kubernetes internals, supply-chain security, and observability.
+    modules_synthesized:
+      - infra-s0-kernel-primitives
+      - infra-s1-containers
+      - infra-s1-prod-net
+      - infra-s2-k8s-internals
+      - infra-s2-iac-terraform
+      - infra-s2-observability
+      - infra-s3-supply-chain-gitops
+
+  - id: cap-infra-minirun-operator
+    title: From-Scratch Go Container Runtime + Custom Kubernetes Canary Operator
+    stack: Go, Linux namespaces/cgroups v2, controller-runtime, Prometheus
+    goal: >-
+      Pair a from-scratch Linux container runtime (`minirun`) with a Go Kubernetes Operator that shifts traffic progressively while querying Prometheus error-rate SLOs for automated rollback.
+    resume_signal: Demonstrates kernel-level and Kubernetes control-plane mastery far beyond YAML configuration.
+    modules_synthesized:
+      - infra-s0-kernel-primitives
+      - infra-s1-containers
+      - infra-s2-k8s-internals
+      - infra-s2-observability
+
+career_bridges:
+  - specialty: Platform Engineering, SRE & Cloud-Native Infrastructure
+    key_prerequisites: Linux Kernel Primitives, Kubernetes Internals, Terraform, Prometheus/Grafana, Supply-Chain Security
+    target_orgs:
+      - CERN IT Department (Cloud Infrastructure, Kubernetes, GitLab, Harbor, Monitoring)
+      - AI Infrastructure & Neocloud SRE Teams (NVIDIA DGX Cloud, CoreWeave, Google Cloud, Cloudflare)
+      - High-Scale Distributed Systems & DevOps Teams in Thailand and Internationally
+    entry_pathways: CERN Technical Studentship / ORIGIN (IT), SRE/Platform Engineering Internships, CKA/CKS Certifications backed by real Go/K8s repos

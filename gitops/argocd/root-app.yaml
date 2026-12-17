@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: polymath-root
+  namespace: argocd
+spec:
+  project: default
+  source:
+    # Pulls from the public GitHub Release Mirror so CloudStack stays online when GCP is stopped (ADR-0005)
+    repoURL: https://github.com/your-org/ce-polymath-platform.git
+    targetRevision: main
+    path: gitops/argocd/applications
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

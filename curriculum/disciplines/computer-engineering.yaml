@@ -1,0 +1,504 @@
+id: computer-engineering
+title: Computer Engineering & Systems Architecture
+subtitle: From Silicon Microarchitecture & Kernels to GPU Systems and Distributed Consensus
+category: stem
+status: flagship
+accent: blue
+summary: >-
+  An uncompromising 4-stage Computer Engineering roadmap spanning low-level C/C++ memory models, OS kernels, superscalar CPU & RISC-V RTL design, distributed consensus, CUDA/GPU kernel engineering, compilers, ML inference systems, and systems security.
+target_audience: >-
+  4th-year Computer Engineering students targeting NVIDIA, AMD, CERN IT/openlab, systems/hardware startups, or top MS/PhD programs (MIT, Stanford, ETH Zürich, UC Berkeley, CMU).
+
+stages:
+  - id: ce-stage-0
+    number: 0
+    title: Stage 0 — Systems & Quantitative Foundations
+    summary: >-
+      Establishes ironclad fluency in C/C++20 memory models, Linux system programming, and quantitative hardware performance modeling before diving into kernels and silicon.
+    modules:
+      - id: ce-s0-systems-c
+        code: CE-0.1
+        title: Systems C/C++20, Memory Models & Linux Internals
+        why_it_matters: >-
+          Virtual address spaces, POSIX syscalls, cache-line alignment, lock-free atomics (C++ memory_order), ELF linking, and low-overhead profiling separate systems engineers from application programmers.
+        prerequisites: []
+        courses:
+          - title: CMU 15-213 / 18-213 — Introduction to Computer Systems (CS:APP)
+            institution: Carnegie Mellon University
+            instructor: Randal Bryant & David O'Hallaron
+            url: https://www.cs.cmu.edu/~213/
+          - title: MIT 6.172 — Performance Engineering of Software Systems
+            institution: MIT
+            instructor: Charles Leiserson & Julian Shun
+            url: https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/
+        books:
+          - tier: standard
+            title: "Computer Systems: A Programmer's Perspective (3rd Ed.)"
+            author: Randal E. Bryant & David R. O'Hallaron
+          - tier: advanced
+            title: The Linux Programming Interface
+            author: Michael Kerrisk
+            note: Definitive 1,500-page reference on Linux syscalls, signals, epoll, and IPC.
+          - tier: advanced
+            title: Advanced Programming in the UNIX Environment (3rd Ed.)
+            author: W. Richard Stevens & Stephen A. Rago
+        labs:
+          - title: Custom Slab/Arena Allocator & perf Cache-Miss Profiler
+            kind: coding
+            stack: C11 / C++20, Linux perf, Valgrind, Catch2
+            description: >-
+              Implement a thread-local segregated free-list allocator using mmap/madvise, then profile L1/LLC cache misses and TLB shootdowns with Linux perf stat/record against glibc malloc and jemalloc.
+            deliverable: Benchmark report demonstrating throughput and fragmentation across multi-threaded workloads.
+
+      - id: ce-s0-perf-modeling
+        code: CE-0.2
+        title: Quantitative Performance Modeling & HPC Fundamentals
+        why_it_matters: >-
+          Roofline modeling, operational intensity, Little's Law, Amdahl/Gustafson scaling, and NUMA memory bandwidth ceilings tell you whether a bottleneck is compute-, bandwidth-, or latency-bound before touching code.
+        prerequisites:
+          - ce-s0-systems-c
+        courses:
+          - title: ETH Zürich — Design of Parallel and High-Performance Computing (DPHPC)
+            institution: ETH Zürich
+            instructor: Torsten Hoefler
+            url: https://spcl.inf.ethz.ch/Teaching/
+          - title: MIT 6.042J — Mathematics for Computer Science
+            institution: MIT
+            url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/
+        books:
+          - tier: standard
+            title: Introduction to High Performance Computing for Scientists and Engineers
+            author: Georg Hager & Gerhard Wellein
+          - tier: advanced
+            title: "Systems Performance: Enterprise and the Cloud (2nd Ed.)"
+            author: Brendan Gregg
+        papers:
+          - title: "Roofline: An Insightful Visual Performance Model for Multicore Architectures"
+            authors: Samuel Williams, Andrew Waterman & David Patterson
+            year: 2009
+            venue: Communications of the ACM
+            url: https://dl.acm.org/doi/10.1145/1498765.1498785
+        labs:
+          - title: Empirical Roofline Microbenchmark Suite (STREAM + SIMD FMA)
+            kind: coding
+            stack: C++20, AVX2/OpenMP, Python
+            description: >-
+              Write microbenchmarks measuring L1/L2/L3/DRAM bandwidth and peak SIMD FLOP/s on your local CPU, plot the machine's empirical Roofline, and optimize a sparse matrix-vector kernel (SpMV) to hit the memory roof.
+            deliverable: Automated Roofline plotting tool and optimization breakdown.
+
+  - id: ce-stage-1
+    number: 1
+    title: Stage 1 — Core Systems, Hardware & Networking
+    summary: >-
+      First-principles mastery of OS kernels, superscalar microarchitecture, RTL/FPGA digital hardware design, and the TCP/IP network stack.
+    modules:
+      - id: ce-s1-os
+        code: CE-1.1
+        title: Operating Systems & Kernel Engineering
+        why_it_matters: >-
+          Virtual memory page tables, trap/interrupt handlers, context switching, preemptive scheduling, crash-consistent journaling filesystems, and kernel concurrency primitives.
+        prerequisites:
+          - ce-s0-systems-c
+        courses:
+          - title: MIT 6.1810 (formerly 6.828) — Operating System Engineering (xv6 RISC-V)
+            institution: MIT
+            instructor: Frans Kaashoek & Robert Morris
+            url: https://pdos.csail.mit.edu/6.828/
+          - title: UC Berkeley CS 162 — Operating Systems and System Programming
+            institution: UC Berkeley
+            url: https://cs162.org/
+        books:
+          - tier: intuitive
+            title: "Operating Systems: Three Easy Pieces (OSTEP)"
+            author: Remzi H. Arpaci-Dusseau & Andrea C. Arpaci-Dusseau
+            url: https://pages.cs.wisc.edu/~remzi/OSTEP/
+          - tier: standard
+            title: "Operating Systems: Principles and Practice (Vols. 1–4)"
+            author: Thomas Anderson & Michael Dahlin
+          - tier: advanced
+            title: Linux Kernel Development (3rd Ed.)
+            author: Robert Love
+        labs:
+          - title: MIT xv6 RISC-V Kernel Labs (Page Tables, Copy-on-Write Fork, Lock Scaling)
+            kind: coding
+            stack: C, RISC-V Assembly, QEMU, GDB
+            description: >-
+              Complete the full MIT 6.1810 lab sequence in xv6: implement copy-on-write fork via Sv39 page-fault traps, redesign kalloc/buffer-cache locks to eliminate multi-core contention, and add mmap support.
+            deliverable: Passing xv6 automated kernel test suite + lock-contention profiling metrics.
+            url: https://pdos.csail.mit.edu/6.828/
+
+      - id: ce-s1-arch
+        code: CE-1.2
+        title: Computer Architecture & Superscalar CPU Microarchitecture
+        why_it_matters: >-
+          Out-of-order execution (Tomasulo, ROB, register renaming), branch prediction (TAGE), cache coherence (MESI/MOESI), memory consistency models (TSO vs. Weak), and DRAM/HBM internals—mandatory for NVIDIA & AMD interviews.
+        prerequisites:
+          - ce-s0-perf-modeling
+        courses:
+          - title: ETH Zürich — Computer Architecture (Graduate Lectures)
+            institution: ETH Zürich
+            instructor: Onur Mutlu
+            url: https://safari.ethz.ch/architecture/
+          - title: UC Berkeley CS 152 / 252A — Computer Architecture and Engineering
+            institution: UC Berkeley
+            instructor: Krste Asanović
+            url: https://inst.eecs.berkeley.edu/~cs152/
+        books:
+          - tier: intuitive
+            title: "Computer Organization and Design: RISC-V Edition"
+            author: David A. Patterson & John L. Hennessy
+          - tier: standard
+            title: "Computer Architecture: A Quantitative Approach (6th Ed.)"
+            author: John L. Hennessy & David A. Patterson
+          - tier: advanced
+            title: "Modern Processor Design: Fundamentals of Superscalar Processors"
+            author: John Paul Shen & Mikko H. Lipasti
+        papers:
+          - title: "A Primer on Memory Consistency and Cache Coherence (2nd Ed.)"
+            authors: Vijay Nagarajan, Daniel J. Sorin, Mark D. Hill & David A. Wood
+            year: 2020
+            venue: Synthesis Lectures on Computer Architecture
+            url: https://pages.cs.wisc.edu/~markhill/papers/primer2020_2nd_edition.pdf
+        labs:
+          - title: Cycle-Accurate Out-of-Order Simulator & MESI Coherence Modeler
+            kind: simulation
+            stack: C++20 / gem5, Python
+            description: >-
+              Model a 4-wide OoO pipeline (ROB, issue queue, store buffer, TAGE branch predictor) and evaluate IPC sensitivity to L2 latency and cache-coherence invalidation traffic using gem5 or a custom C++ trace simulator.
+            deliverable: Quantitative microarchitecture design-space exploration report.
+
+      - id: ce-s1-rtl-fpga
+        code: CE-1.3
+        title: Digital Logic, RTL & FPGA Hardware Design
+        why_it_matters: >-
+          Translating microarchitecture into synthesizable SystemVerilog/VHDL: pipelining, forwarding, hazard units, AXI4 buses, clock-domain crossing (CDC), and static timing closure.
+        prerequisites:
+          - ce-s0-systems-c
+        courses:
+          - title: ETH Zürich — Digital Design and Computer Architecture
+            institution: ETH Zürich
+            instructor: Onur Mutlu
+            url: https://safari.ethz.ch/digitaltechnik/
+          - title: MIT 6.111 / 6.205 — Digital Systems Laboratory
+            institution: MIT
+            url: https://fpga.mit.edu/
+        books:
+          - tier: standard
+            title: Digital Design and Computer Architecture (RISC-V Edition)
+            author: Sarah L. Harris & David Harris
+          - tier: standard
+            title: Effective Coding with VHDL
+            author: Ricardo Jasinski
+          - tier: advanced
+            title: "RTL Modeling with SystemVerilog for Simulation and Synthesis"
+            author: Stuart Sutherland
+        labs:
+          - title: 5-Stage Pipelined RV32I Processor Verified in Verilator
+            kind: hardware
+            stack: SystemVerilog, Verilator, cocotb, GTKWave, RISC-V GCC
+            description: >-
+              Design, verify, and synthesize a 5-stage pipelined RV32I CPU with full data forwarding, load-use stalling, branch prediction, and a direct-mapped L1 cache; pass the official riscv-tests compliance suite.
+            deliverable: Open-source RTL repo passing riscv-tests with waveform & synthesis frequency report.
+        cross_domain_bridge: >-
+          Directly feeds into CERN EP-ESE front-end ASICs, Level-1 FPGA triggers (hls4ml), and AMD/NVIDIA RTL design & verification engineering.
+
+      - id: ce-s1-networking
+        code: CE-1.4
+        title: Computer Networking & Protocol Internals
+        why_it_matters: >-
+          Sliding-window reliable transport, congestion control (CUBIC, BBR, DCTCP), ARP/IP routing, RDMA/RoCEv2 in AI clusters, and kernel-bypass networking (DPDK/XDP).
+        prerequisites:
+          - ce-s0-systems-c
+        courses:
+          - title: Stanford CS 144 — Introduction to Computer Networking
+            institution: Stanford University
+            instructor: Keith Winstein & Nick McKeown
+            url: https://cs144.github.io/
+          - title: MIT 6.829 — Computer Networks
+            institution: MIT
+            url: https://ocw.mit.edu/courses/6-829-computer-networks-fall-2002/
+        books:
+          - tier: intuitive
+            title: "Computer Networking: A Top-Down Approach (8th Ed.)"
+            author: James F. Kurose & Keith W. Ross
+          - tier: standard
+            title: "Computer Networks: A Systems Approach"
+            author: Larry L. Peterson & Bruce S. Davie
+            url: https://book.systemsapproach.org/
+          - tier: advanced
+            title: "TCP/IP Illustrated, Vol. 1: The Protocols (2nd Ed.)"
+            author: Kevin R. Fall & W. Richard Stevens
+        labs:
+          - title: Stanford CS 144 Full TCP/IP Stack & Router in Modern C++
+            kind: coding
+            stack: C++20, Linux TUN/TAP, Wireshark
+            description: >-
+              Implement a spec-compliant byte stream reassembler, TCP sender/receiver with congestion/retransmission timers, ARP network interface, and IPv4 longest-prefix-match router capable of talking to live Linux hosts.
+            deliverable: Passing CS144 test harness achieving >1 Gbps loopback throughput.
+            url: https://cs144.github.io/
+
+  - id: ce-stage-2
+    number: 2
+    title: Stage 2 — Distributed Systems, GPU/Parallel Computing, Compilers & Security
+    summary: >-
+      Advanced graduate-level systems engineering: fault-tolerant consensus, SIMT GPU kernel optimization, LLVM/MLIR & LLM inference engines, and exploitation/defense internals.
+    modules:
+      - id: ce-s2-distributed
+        code: CE-2.1
+        title: Distributed Systems & Fault-Tolerant Consensus
+        why_it_matters: >-
+          Linearizability, Lamport/vector clocks, Raft, Paxos, Byzantine Fault Tolerance (PBFT/HotStuff), distributed transactions (Spanner/2PC), and warehouse-scale scheduling.
+        prerequisites:
+          - ce-s1-os
+          - ce-s1-networking
+        courses:
+          - title: MIT 6.5840 (formerly 6.824) — Distributed Systems
+            institution: MIT
+            instructor: Robert Morris
+            url: https://pdos.csail.mit.edu/6.824/
+          - title: Cambridge Distributed Systems Lectures
+            institution: University of Cambridge
+            instructor: Martin Kleppmann
+            url: https://www.cl.cam.ac.uk/teaching/2122/ConcDisSys/
+        books:
+          - tier: intuitive
+            title: Designing Data-Intensive Applications
+            author: Martin Kleppmann
+          - tier: standard
+            title: "The Datacenter as a Computer (3rd Ed.)"
+            author: Luiz André Barroso, Urs Hölzle & Parthasarathy Ranganathan
+            url: https://link.springer.com/book/10.1007/978-3-031-01761-2
+          - tier: advanced
+            title: Distributed Algorithms
+            author: Nancy A. Lynch
+            note: Rigorous formal proofs of consensus impossibility (FLP) and Byzantine bounds.
+        papers:
+          - title: "In Search of an Understandable Consensus Algorithm (Raft)"
+            authors: Diego Ongaro & John Ousterhout
+            year: 2014
+            venue: USENIX ATC
+            url: https://raft.github.io/raft.pdf
+          - title: "Practical Byzantine Fault Tolerance (PBFT)"
+            authors: Miguel Castro & Barbara Liskov
+            year: 1999
+            venue: OSDI
+            url: https://pmg.csail.mit.edu/papers/osdi99.pdf
+        labs:
+          - title: Sharded Linearizable Raft KV Store + Arbitrary-Topology BFT Prototype
+            kind: coding
+            stack: Go (MIT 6.5840 harness) / Rust
+            description: >-
+              Implement Raft leader election, log compaction snapshots, and a dynamically resharded linearizable KV store; then extend a discrete-event simulator to test Byzantine consensus resilience across non-clique topologies.
+            deliverable: Deterministic Jepsen-style partition/crash fault-injection test report.
+            url: https://pdos.csail.mit.edu/6.824/
+
+      - id: ce-s2-gpu-parallel
+        code: CE-2.2
+        title: Parallel Computing & GPU / CUDA Architecture
+        why_it_matters: >-
+          SIMT warp execution, coalesced global memory transactions, shared-memory bank conflicts, Tensor Core MMA instructions, occupancy vs. register pressure, and multi-GPU NVLink/NCCL collectives—core to NVIDIA & AMD.
+        prerequisites:
+          - ce-s0-perf-modeling
+          - ce-s1-arch
+        courses:
+          - title: Stanford CS 149 — Parallel Computing
+            institution: Stanford University
+            instructor: Kayvon Fatahalian & Kunle Olukotun
+            url: https://gfxcourses.stanford.edu/cs149/
+          - title: CMU 15-418 / 15-618 — Parallel Computer Architecture and Programming
+            institution: Carnegie Mellon University
+            url: https://www.cs.cmu.edu/~418/
+        books:
+          - tier: standard
+            title: "Programming Massively Parallel Processors: A Hands-on Approach (4th/5th Ed.)"
+            author: Wen-mei W. Hwu, David B. Kirk & Izzat El Hajj
+          - tier: advanced
+            title: CUDA C++ Programming Guide & PTX ISA Reference
+            author: NVIDIA
+            url: https://docs.nvidia.com/cuda/cuda-c-programming-guide/
+        labs:
+          - title: Progressive CUDA GEMM Optimization (Naive -> 90%+ cuBLAS Roofline)
+            kind: coding
+            stack: C++/CUDA, Nsight Compute (ncu), Google Colab T4 / GPU
+            description: >-
+              Optimize FP32/FP16 matrix multiplication step by step—global memory coalescing, shared-memory tiling, 2D register blocking, vectorized float4 loads, double buffering, and warp-level MMA—profiling every step with Nsight Compute.
+            deliverable: Reproducible TFLOP/s progression chart + Nsight Compute Roofline analysis.
+
+      - id: ce-s2-compilers-mlsys
+        code: CE-2.3
+        title: Compilers, LLVM/MLIR & ML Inference Systems
+        why_it_matters: >-
+          SSA IR, register allocation, loop polyhedral/tiling transforms, operator fusion, FlashAttention IO-awareness, KV-cache paging (vLLM), and INT8/FP8 quantization.
+        prerequisites:
+          - ce-s1-arch
+          - ce-s2-gpu-parallel
+        courses:
+          - title: Cornell CS 6120 — Advanced Compilers (Self-Guided Online)
+            institution: Cornell University
+            instructor: Adrian Sampson
+            url: https://www.cs.cornell.edu/courses/cs6120/2020fa/self-guided/
+          - title: Stanford CS 336 — Language Modeling from Scratch (Systems & Kernels)
+            institution: Stanford University
+            instructor: Percy Liang & Tatsu Hashimoto
+            url: https://stanford-cs336.github.io/spring2025/
+          - title: CMU 10-414 / 10-714 — Deep Learning Systems
+            institution: Carnegie Mellon University
+            instructor: Zico Kolter & Tianqi Chen
+            url: https://dlsyscourse.org/
+        books:
+          - tier: standard
+            title: "Compilers: Principles, Techniques, and Tools (2nd Ed. — Dragon Book)"
+            author: Alfred V. Aho, Monica S. Lam, Ravi Sethi & Jeffrey D. Ullman
+          - tier: standard
+            title: Understanding Deep Learning
+            author: Simon J. D. Prince
+            url: https://udlbook.github.io/udlbook/
+          - tier: advanced
+            title: "Engineering a Compiler (3rd Ed.)"
+            author: Keith D. Cooper & Linda Torczon
+        papers:
+          - title: "FlashAttention: Fast and Memory-Exact Attention with IO-Awareness"
+            authors: Tri Dao, Daniel Y. Fu, Stefano Ermon, Atri Rudra & Christopher Ré
+            year: 2022
+            venue: NeurIPS
+            url: https://arxiv.org/abs/2205.14135
+          - title: "Efficient Memory Management for Large Language Model Serving with PagedAttention"
+            authors: Woosuk Kwon et al.
+            year: 2023
+            venue: SOSP
+            url: https://arxiv.org/abs/2309.06180
+        labs:
+          - title: IO-Aware FlashAttention CUDA Kernel & Minimal Paged-KV Inference Engine
+            kind: coding
+            stack: C++/CUDA, Triton, PyTorch
+            description: >-
+              Implement tiled online-softmax FlashAttention in CUDA/Triton and integrate it into a minimal C++/Python Transformer decoder featuring paged KV-cache blocks and continuous batching.
+            deliverable: Latency (TTFT / TPOT) and HBM memory savings benchmark vs. eager PyTorch.
+
+      - id: ce-s2-security
+        code: CE-2.4
+        title: Computer & Hardware Security Internals
+        why_it_matters: >-
+          Memory corruption, capability/privilege separation, cryptographic protocol verification, side-channel microarchitectural attacks (Spectre/Meltdown), and container/kernel hardening.
+        prerequisites:
+          - ce-s1-os
+          - ce-s1-arch
+          - ce-s1-networking
+        courses:
+          - title: MIT 6.858 — Computer Systems Security
+            institution: MIT
+            instructor: Nickolai Zeldovich
+            url: https://css.csail.mit.edu/6.858/
+          - title: UC Berkeley CS 161 — Computer Security
+            institution: UC Berkeley
+            url: https://cs161.org/
+        books:
+          - tier: standard
+            title: "Security Engineering (3rd Ed.)"
+            author: Ross Anderson
+            url: https://www.cl.cam.ac.uk/~rja14/book.html
+          - tier: advanced
+            title: "Serious Cryptography (2nd Ed.)"
+            author: Jean-Philippe Aumasson
+        papers:
+          - title: "Spectre Attacks: Exploiting Speculative Execution"
+            authors: Paul Kocher et al.
+            year: 2019
+            venue: IEEE S&P
+            url: https://spectreattack.com/spectre.pdf
+        labs:
+          - title: Microarchitectural Flush+Reload Cache Timing & seccomp/eBPF Sandbox
+            kind: coding
+            stack: C, x86-64/RISC-V Assembly, Linux seccomp-bpf
+            description: >-
+              Reproduce a controlled Flush+Reload timing channel in a local test harness to measure L3 hit/miss separation, then build a minimal seccomp-bpf + user-namespace sandbox isolating untrusted binaries.
+            deliverable: Security writeup quantifying timing signal-to-noise and syscall filter verification.
+
+  - id: ce-stage-3
+    number: 3
+    title: Stage 3 — Systems Capstones & Silicon/Lab Integration
+    summary: >-
+      Synthesizes architecture, kernels, GPUs, and distributed systems into flagship resume artifacts targeted at NVIDIA, AMD, CERN, and top graduate labs.
+    modules:
+      - id: ce-s3-synthesis
+        code: CE-3.1
+        title: Hardware-Software Co-Design & Research Engineering
+        why_it_matters: >-
+          Real research and staff-level engineering happen at layer boundaries: hardware-aware scheduling, bounded-disruption live VM migration, custom accelerator kernels, and rigorous experimental methodology.
+        prerequisites:
+          - ce-s1-rtl-fpga
+          - ce-s2-distributed
+          - ce-s2-compilers-mlsys
+        courses:
+          - title: MIT 6.5900 — Computer System Architecture
+            institution: MIT
+            url: https://ocw.mit.edu/courses/6-823-computer-system-architecture-fall-2005/
+          - title: Richard Hamming — You and Your Research (Classic Talk)
+            institution: Bellcore
+            url: https://www.cs.virginia.edu/~robins/YouAndYourResearch.html
+        books:
+          - tier: advanced
+            title: "The Art of Computer Systems Performance Analysis"
+            author: Raj Jain
+        labs:
+          - title: Reproducible Systems Research Artifact & Tail-Latency Experiment
+            kind: coding
+            stack: C++/Go/CUDA, Linux perf, Prometheus
+            description: >-
+              Design a controlled hypothesis-driven systems benchmark (e.g., pre-copy vs. post-copy KVM live migration pause bounds, or multi-region correlated-failure job scheduler) with p50/p99/p99.9 latency distributions and statistical confidence intervals.
+            deliverable: Workshop-grade 6-page LaTeX technical report + reproducible artifact repo.
+
+capstones:
+  - id: cap-ce-riscv
+    title: Out-of-Order / 5-Stage Pipelined RISC-V Core with L1 Cache & Verilator Harness
+    stack: SystemVerilog, Verilator, cocotb, RISC-V GCC, OpenLane
+    goal: >-
+      Build a synthesizable RV32IM processor with branch prediction, hazard forwarding, AXI4-Lite memory interface, and full riscv-tests verification—optionally running through OpenLane RTL-to-GDSII flow.
+    resume_signal: Standout artifact for AMD/NVIDIA CPU/GPU Architecture, RTL Design, and Verification internships.
+    modules_synthesized:
+      - ce-s1-arch
+      - ce-s1-rtl-fpga
+
+  - id: cap-ce-cuda-llm
+    title: From-Scratch CUDA GEMM + FlashAttention + Paged-KV LLM Inference Engine
+    stack: C++20, CUDA, Nsight Compute, PyTorch
+    goal: >-
+      Achieve >85% of cuBLAS FP16 GEMM throughput and serve a real open-weights Llama/Qwen model with custom fused kernels, paged KV cache, and quantified TTFT/TPOT improvements.
+    resume_signal: Direct bullseye for NVIDIA TensorRT-LLM / CUTLASS, AMD ROCm/Composable Kernel, and AI inference labs.
+    modules_synthesized:
+      - ce-s0-perf-modeling
+      - ce-s2-gpu-parallel
+      - ce-s2-compilers-mlsys
+
+  - id: cap-ce-dist-consensus
+    title: Sharded Raft KV Store + Topology-Aware Byzantine Fault Simulation
+    stack: Go, gRPC, Prometheus, Chaos Fault Injector
+    goal: >-
+      Build a linearizable, dynamically sharded Raft cluster surviving network partitions and crashes, paired with a simulator evaluating BFT safety/liveness over sparse non-clique network graphs.
+    resume_signal: Demonstrates graduate-ready distributed systems research and production Go systems fluency.
+    modules_synthesized:
+      - ce-s1-networking
+      - ce-s2-distributed
+
+career_bridges:
+  - specialty: GPU Architecture, CUDA Kernels & ML Inference
+    key_prerequisites: Quantitative Perf Modeling, Computer Architecture, CUDA/Parallel Computing, Compilers/MLIR
+    target_orgs:
+      - NVIDIA (TensorRT-LLM, CUTLASS, GPU Architecture, CUDA Compilers)
+      - AMD (ROCm, Instinct GPU Architecture, Composable Kernel)
+      - Top AI Systems Labs (Stanford Hazy, UC Berkeley Sky Computing, ETH SPCL)
+    entry_pathways: Technical Internships, MS/PhD Systems Admissions, Open-Source PRs to vLLM/CUTLASS/Triton
+  - specialty: CPU Microarchitecture & RTL / Silicon Engineering
+    key_prerequisites: Digital Logic & SystemVerilog, Superscalar Microarchitecture, Memory Consistency
+    target_orgs:
+      - AMD (Zen CPU Core & SoC Design/Verification)
+      - NVIDIA (Grace CPU / Tensor Core RTL & Perf Modeling)
+      - Apple Silicon / SiFive / CERN EP-ESE
+    entry_pathways: Silicon Design/Verification Internships, Tapeout Programs (TinyTapeout / OpenLane)
+  - specialty: Distributed Systems, OS & Systems Security
+    key_prerequisites: OS Kernels (xv6), Networking (CS144), Distributed Consensus (6.824), Systems Security (6.858)
+    target_orgs:
+      - CERN IT / WLCG / openlab
+      - Hyperscale Infra Teams (Google Borg/Spanner, AWS Nitro, Cloudflare)
+      - Graduate Research Groups (MIT PDOS, Berkeley RISE/Sky, ETH Systems Group)
+    entry_pathways: Research Internships, USENIX/SOSP/OSDI Undergraduate Research Workshops

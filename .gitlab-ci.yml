@@ -1,0 +1,114 @@
+stages:
+  - validate
+  - build-scan
+  - mirror-release
+
+variables:
+  HARBOR_REGISTRY: "${HARBOR_HOST}/polymath"
+  GHCR_REGISTRY: "ghcr.io/${GITHUB_ORG}"
+  IMAGE_TAG: "${CI_COMMIT_SHORT_SHA}"
+
+# Prevent infinite GitOps loops on automated tag-bump commits (ADR-0006)
+workflow:
+  rules:
+    - if: '$CI_COMMIT_MESSAGE =~ /\[skip ci\]/'
+      when: never
+    - when: always
+
+validate-curriculum:
+  stage: validate
+  image: node:22-alpine
+  script:
+    - cd portal && npm ci
+    - cd .. && node curriculum/scripts/validate.mjs
+  rules:
+    - changes:
+        - curriculum/**/*
+        - portal/**/*
+        - .gitlab-ci.yml
+
+test-prober:
+  stage: validate
+  image: golang:1.24-alpine
+  script:
+    - cd services/prober && go test -v -race ./...
+  rules:
+    - changes:
+        - services/prober/**/*
+        - .gitlab-ci.yml
+
+terraform-fmt:
+  stage: validate
+  image: hashicorp/terraform:1.10
+  script:
+    - terraform -chdir=infra/terraform/cloudstack-runtime fmt -check
+    - terraform -chdir=infra/terraform/gcp-build-vm fmt -check
+    - terraform -chdir=infra/terraform/gcp-ephemeral-gke fmt -check
+  rules:
+    - changes:
+        - infra/terraform/**/*
+
+build-and-scan-portal:
+  stage: build-scan
+  image: docker:27-cli
+  script:
+    - echo "$HARBOR_ROBOT_TOKEN" | docker login "$HARBOR_HOST" -u "$HARBOR_ROBOT_USER" --password-stdin
+    - docker build -f portal/Dockerfile --build-arg GIT_SHA="$CI_COMMIT_SHA" -t "${HARBOR_REGISTRY}/ce-polymath-portal:${IMAGE_TAG}" .
+    # Local Trivy CVE gate before pushing & signing (blocks CRITICAL CVEs)
+    - docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.59.1 image --exit-code 1 --severity CRITICAL --no-progress "${HARBOR_REGISTRY}/ce-polymath-portal:${IMAGE_TAG}"
+    - docker push "${HARBOR_REGISTRY}/ce-polymath-portal:${IMAGE_TAG}"
+    # Sign immutable digest with Sigstore cosign
+    - DIGEST=$(docker inspect --format='{{index .RepoDigests 0}}' "${HARBOR_REGISTRY}/ce-polymath-portal:${IMAGE_TAG}")
+    - cosign sign --yes --key env://COSIGN_PRIVATE_KEY "$DIGEST"
+    - echo "PORTAL_DIGEST=${DIGEST}" > portal.env
+  artifacts:
+    reports:
+      dotenv: portal.env
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      changes:
+        - curriculum/**/*
+        - docs/platform-architecture-guide.md
+        - GLOSSARY.md
+        - portal/**/*
+
+build-and-scan-prober:
+  stage: build-scan
+  image: docker:27-cli
+  script:
+    - echo "$HARBOR_ROBOT_TOKEN" | docker login "$HARBOR_HOST" -u "$HARBOR_ROBOT_USER" --password-stdin
+    - docker build -f services/prober/Dockerfile --build-arg VERSION="${IMAGE_TAG}" --build-arg GIT_SHA="$CI_COMMIT_SHA" -t "${HARBOR_REGISTRY}/ce-polymath-prober:${IMAGE_TAG}" .
+    - docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.59.1 image --exit-code 1 --severity CRITICAL --no-progress "${HARBOR_REGISTRY}/ce-polymath-prober:${IMAGE_TAG}"
+    - docker push "${HARBOR_REGISTRY}/ce-polymath-prober:${IMAGE_TAG}"
+    - DIGEST=$(docker inspect --format='{{index .RepoDigests 0}}' "${HARBOR_REGISTRY}/ce-polymath-prober:${IMAGE_TAG}")
+    - cosign sign --yes --key env://COSIGN_PRIVATE_KEY "$DIGEST"
+    - echo "PROBER_DIGEST=${DIGEST}" > prober.env
+  artifacts:
+    reports:
+      dotenv: prober.env
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      changes:
+        - services/prober/**/*
+
+# Release Mirror boundary (ADR-0005):
+# Replicates Trivy-scanned, cosign-signed images to GHCR and mirrors gitops/ to GitHub
+# so the CloudStack Runtime Cluster stays 100% online when this GCP Build VM is stopped.
+mirror-to-release:
+  stage: mirror-release
+  image: gcr.io/go-containerregistry/crane:debug
+  script:
+    - crane auth login "$HARBOR_HOST" -u "$HARBOR_ROBOT_USER" -p "$HARBOR_ROBOT_TOKEN"
+    - crane auth login ghcr.io -u "$GITHUB_USER" -p "$GHCR_TOKEN"
+    - |
+      if [ -n "${PORTAL_DIGEST:-}" ]; then
+        crane copy "${HARBOR_REGISTRY}/ce-polymath-portal:${IMAGE_TAG}" "${GHCR_REGISTRY}/ce-polymath-portal:${IMAGE_TAG}"
+        cosign sign --yes --key env://COSIGN_PRIVATE_KEY "${GHCR_REGISTRY}/ce-polymath-portal:${IMAGE_TAG}"
+      fi
+      if [ -n "${PROBER_DIGEST:-}" ]; then
+        crane copy "${HARBOR_REGISTRY}/ce-polymath-prober:${IMAGE_TAG}" "${GHCR_REGISTRY}/ce-polymath-prober:${IMAGE_TAG}"
+        cosign sign --yes --key env://COSIGN_PRIVATE_KEY "${GHCR_REGISTRY}/ce-polymath-prober:${IMAGE_TAG}"
+      fi
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: on_success

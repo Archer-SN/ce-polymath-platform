@@ -1,0 +1,190 @@
+---
+import { marked } from "marked";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { readPlatformGuideMarkdown, readGlossaryMarkdown } from "../lib/curriculum";
+
+const guideRaw = readPlatformGuideMarkdown();
+
+// Split the Platform Architecture Guide into clean tabbed sections to avoid long vertical scrolling
+function extractSection(md: string, heading: string): string {
+  const start = md.indexOf(heading);
+  if (start === -1) return "";
+  const rest = md.slice(start + heading.length);
+  const next = rest.search(/\n## \d+\./);
+  return (next === -1 ? rest : rest.slice(0, next)).trim();
+}
+
+const sec1 = extractSection(guideRaw, "## 1. Two-Tier Hybrid System Architecture")
+  .replace(/```mermaid[\s\S]*?```/, "")
+  .trim();
+const sec2 = extractSection(guideRaw, "## 2. End-to-End Delivery Lifecycle");
+const sec3Raw = extractSection(guideRaw, "## 3. Tool-by-Tool Internals, Roles & Learning Resources");
+const sec4 = extractSection(guideRaw, "## 4. Day-2 Operational Runbooks");
+
+// Parse Section 3 into individual collapsible tool accordions
+const toolChunks = sec3Raw.split(/\n(?=### 3\.)/).filter((c) => c.startsWith("### 3."));
+const tools = await Promise.all(
+  toolChunks.map(async (chunk) => {
+    const firstNewline = chunk.indexOf("\n");
+    const rawTitle = chunk.slice(4, firstNewline === -1 ? chunk.length : firstNewline).trim();
+    const body = firstNewline === -1 ? "" : chunk.slice(firstNewline + 1).trim();
+    return {
+      titleHtml: await marked.parseInline(rawTitle),
+      html: await marked.parse(body),
+    };
+  })
+);
+
+const sec1Html = await marked.parse(sec1);
+const sec2Html = await marked.parse(sec2);
+const sec4Html = await marked.parse(sec4);
+const glossaryHtml = await marked.parse(readGlossaryMarkdown());
+---
+
+<BaseLayout title="Platform Architecture Guide" activeNav="architecture">
+  <section class="hero" style="padding:1rem 0 0.75rem;">
+    <span class="badge badge-flagship">Infrastructure Internals · Live Capstone</span>
+    <h1>Delivery Platform Architecture &amp; Tool Internals</h1>
+    <p>
+      Every tool powering this portal—its internal mechanics, role in our 8 GB CloudStack + 10k THB GCP
+      architecture, repo paths, and verified primary docs.
+    </p>
+  </section>
+
+  <div class="tabs-bar no-print" role="tablist">
+    <button class="tab-btn is-active" role="tab" data-arch-tab="topology" type="button">Topology &amp; Budget</button>
+    <button class="tab-btn" role="tab" data-arch-tab="tools" type="button">Tool Internals ({tools.length})</button>
+    <button class="tab-btn" role="tab" data-arch-tab="lifecycle" type="button">Delivery Lifecycle</button>
+    <button class="tab-btn" role="tab" data-arch-tab="runbooks" type="button">Runbooks</button>
+    <button class="tab-btn" role="tab" data-arch-tab="glossary" type="button">Glossary</button>
+  </div>
+
+  <!-- Tab 1: Topology SVG + Budget Table -->
+  <section class="tab-panel is-active" data-arch-panel="topology">
+    <div class="card" style="margin-bottom:1rem;overflow-x:auto;">
+      <svg viewBox="0 0 1040 300" style="width:100%;min-width:740px;height:auto;display:block;" role="img" aria-label="Two-tier hybrid delivery platform diagram">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#cba6f7" />
+          </marker>
+          <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#94e2d5" />
+          </marker>
+        </defs>
+
+        <rect x="14" y="12" width="320" height="276" rx="12" fill="rgba(137,180,250,0.08)" stroke="#89b4fa" stroke-width="1.5" />
+        <text x="30" y="38" fill="#89b4fa" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">GCP BUILD PLANE (10k THB, ON-DEMAND)</text>
+
+        <rect x="30" y="54" width="288" height="118" rx="8" fill="#181825" stroke="#45475a" />
+        <text x="44" y="78" fill="#cdd6f4" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">Stoppable Build VM (e2-standard-4 · 16 GB)</text>
+        <text x="44" y="100" fill="#a6adc8" font-family="Inter, sans-serif" font-size="11">• GitLab CE + Runner (DAG Gate, Go Tests, Build)</text>
+        <text x="44" y="120" fill="#a6adc8" font-family="Inter, sans-serif" font-size="11">• Harbor Registry + Trivy CVE Gate + cosign</text>
+        <text x="44" y="140" fill="#a6e3a1" font-family="JetBrains Mono, monospace" font-size="9.5">Tailscale VPN · ≈4.5 THB/hr active · ≈$5/mo idle</text>
+
+        <rect x="30" y="188" width="288" height="84" rx="8" fill="#181825" stroke="#45475a" stroke-dasharray="5 4" />
+        <text x="44" y="212" fill="#cdd6f4" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">Ephemeral Multi-Node GKE (Terraform)</text>
+        <text x="44" y="234" fill="#a6adc8" font-family="Inter, sans-serif" font-size="11">• Cilium Dataplane v2 · Multi-node HPA &amp; Demos</text>
+        <text x="44" y="254" fill="#f9e2af" font-family="JetBrains Mono, monospace" font-size="10.5">terraform apply / destroy on demand ($0 idle)</text>
+
+        <rect x="380" y="62" width="210" height="170" rx="12" fill="rgba(203,166,247,0.08)" stroke="#cba6f7" stroke-width="1.5" />
+        <text x="396" y="88" fill="#cba6f7" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">RELEASE MIRROR</text>
+        <rect x="396" y="104" width="178" height="48" rx="8" fill="#181825" stroke="#45475a" />
+        <text x="408" y="125" fill="#cdd6f4" font-family="JetBrains Mono, monospace" font-size="11">GHCR (Signed OCI)</text>
+        <text x="408" y="142" fill="#a6adc8" font-family="Inter, sans-serif" font-size="10">Harbor Replication + cosign</text>
+        <rect x="396" y="164" width="178" height="52" rx="8" fill="#181825" stroke="#45475a" />
+        <text x="408" y="185" fill="#cdd6f4" font-family="JetBrains Mono, monospace" font-size="11">GitHub GitOps Mirror</text>
+        <text x="408" y="202" fill="#a6adc8" font-family="Inter, sans-serif" font-size="10">gitops/ + Public Portfolio</text>
+
+        <rect x="636" y="12" width="390" height="276" rx="12" fill="rgba(148,226,213,0.08)" stroke="#94e2d5" stroke-width="1.5" />
+        <text x="652" y="38" fill="#94e2d5" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">CLOUDSTACK RUNTIME (4 vCPU / 8 GB · k3s)</text>
+
+        <rect x="652" y="54" width="172" height="72" rx="8" fill="#181825" stroke="#45475a" />
+        <text x="664" y="77" fill="#cdd6f4" font-family="JetBrains Mono, monospace" font-size="11">Argo CD + Kyverno</text>
+        <text x="664" y="97" fill="#a6adc8" font-family="Inter, sans-serif" font-size="10.5">GitOps pull + cosign</text>
+        <text x="664" y="113" fill="#a6adc8" font-family="Inter, sans-serif" font-size="10.5">admission verify</text>
+
+        <rect x="838" y="54" width="172" height="72" rx="8" fill="#181825" stroke="#45475a" />
+        <text x="850" y="77" fill="#cdd6f4" font-family="JetBrains Mono, monospace" font-size="10.2">Prometheus + Grafana</text>
+        <text x="850" y="97" fill="#a6adc8" font-family="Inter, sans-serif" font-size="10.5">Tuned TSDB retention</text>
+        <text x="850" y="113" fill="#a6adc8" font-family="Inter, sans-serif" font-size="10.5">SLO alerts (Tailscale)</text>
+
+        <rect x="652" y="142" width="172" height="66" rx="8" fill="#181825" stroke="#cba6f7" />
+        <text x="664" y="165" fill="#cdd6f4" font-family="JetBrains Mono, monospace" font-size="11">Astro Portal Pod</text>
+        <text x="664" y="185" fill="#a6adc8" font-family="Inter, sans-serif" font-size="10.5">nginx-unprivileged · static</text>
+
+        <rect x="838" y="142" width="172" height="66" rx="8" fill="#181825" stroke="#94e2d5" />
+        <text x="850" y="165" fill="#cdd6f4" font-family="JetBrains Mono, monospace" font-size="11">Go Prober Service</text>
+        <text x="850" y="185" fill="#a6adc8" font-family="Inter, sans-serif" font-size="10.5">distroless · /metrics · /api</text>
+
+        <rect x="652" y="222" width="358" height="50" rx="8" fill="#181825" stroke="#a6e3a1" />
+        <text x="666" y="244" fill="#a6e3a1" font-family="JetBrains Mono, monospace" font-size="11">Cloudflare Tunnel (cloudflared) → Public HTTPS</text>
+        <text x="666" y="261" fill="#a6adc8" font-family="Inter, sans-serif" font-size="9.6">Zero inbound ports · Online even when GCP Build Plane is stopped</text>
+
+        <line x1="334" y1="124" x2="378" y2="124" stroke="#cba6f7" stroke-width="2" marker-end="url(#arrow)" />
+        <line x1="590" y1="124" x2="634" y2="96" stroke="#94e2d5" stroke-width="2" marker-end="url(#arrow-teal)" />
+        <line x1="590" y1="182" x2="634" y2="102" stroke="#94e2d5" stroke-width="2" marker-end="url(#arrow-teal)" />
+      </svg>
+    </div>
+    <article class="card prose" set:html={sec1Html} />
+  </section>
+
+  <!-- Tab 2: Collapsible Tool-by-Tool Reference -->
+  <section class="tab-panel" data-arch-panel="tools">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;flex-wrap:wrap;gap:0.5rem;">
+      <span style="font-size:0.88rem;color:var(--subtext1);">Click any tool to expand its internal mechanics, repo path, and primary learning docs.</span>
+      <div style="display:flex;gap:0.4rem;">
+        <button id="tools-expand-all" class="btn" type="button">Expand All</button>
+        <button id="tools-collapse-all" class="btn" type="button">Collapse All</button>
+      </div>
+    </div>
+    <div class="grid-2" style="align-items:start;">
+      {tools.map((tool, i) => (
+        <details class="tool-accordion" open={i < 2}>
+          <summary>
+            <span set:html={tool.titleHtml} />
+            <span class="mono" style="font-size:0.74rem;color:var(--subtext0);">▾</span>
+          </summary>
+          <div class="tool-accordion-body prose" set:html={tool.html} />
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <!-- Tab 3: End-to-End Lifecycle -->
+  <section class="tab-panel" data-arch-panel="lifecycle">
+    <article class="card prose" set:html={sec2Html} />
+  </section>
+
+  <!-- Tab 4: Day-2 Runbooks -->
+  <section class="tab-panel" data-arch-panel="runbooks">
+    <article class="card prose" set:html={sec4Html} />
+  </section>
+
+  <!-- Tab 5: Domain Glossary -->
+  <section class="tab-panel" data-arch-panel="glossary">
+    <article class="card prose" set:html={glossaryHtml} />
+  </section>
+
+  <script is:inline>
+    (() => {
+      document.querySelectorAll("[data-arch-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-arch-tab");
+          document.querySelectorAll("[data-arch-tab]").forEach((b) =>
+            b.classList.toggle("is-active", b.getAttribute("data-arch-tab") === target)
+          );
+          document.querySelectorAll("[data-arch-panel]").forEach((p) =>
+            p.classList.toggle("is-active", p.getAttribute("data-arch-panel") === target)
+          );
+        });
+      });
+
+      document.getElementById("tools-expand-all")?.addEventListener("click", () => {
+        document.querySelectorAll(".tool-accordion").forEach((d) => (d.open = true));
+      });
+      document.getElementById("tools-collapse-all")?.addEventListener("click", () => {
+        document.querySelectorAll(".tool-accordion").forEach((d) => (d.open = false));
+      });
+    })();
+  </script>
+</BaseLayout>

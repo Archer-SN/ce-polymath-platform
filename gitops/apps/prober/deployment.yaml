@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prober
+  namespace: polymath
+  labels:
+    app.kubernetes.io/name: prober
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: prober
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: prober
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: prober
+          image: ghcr.io/your-org/ce-polymath-prober:v1.0.0
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: LISTEN_ADDR
+              value: ":8081"
+            - name: CATALOG_SOURCE
+              value: "http://portal.polymath.svc.cluster.local:8080/api/urls.json"
+            - name: PROBE_INTERVAL
+              value: "15m"
+            - name: PROBE_CONCURRENCY
+              value: "8"
+            - name: PROBE_TIMEOUT
+              value: "8s"
+          ports:
+            - name: http
+              containerPort: 8081
+          resources:
+            requests:
+              cpu: 20m
+              memory: 24Mi
+            limits:
+              cpu: 150m
+              memory: 64Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10

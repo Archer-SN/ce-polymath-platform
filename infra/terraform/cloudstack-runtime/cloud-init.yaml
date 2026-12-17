@@ -1,0 +1,38 @@
+#cloud-config
+hostname: ${hostname}
+package_update: true
+package_upgrade: true
+packages:
+  - curl
+  - ufw
+  - ca-certificates
+  - open-iscsi
+
+runcmd:
+  # 1. Zero-inbound firewall posture (ADR-0004 & ADR-0006):
+  #    Public web traffic flows strictly outbound via Cloudflare Tunnel;
+  #    SSH and kube-apiserver are reachable ONLY on tailscale0.
+  - ufw default deny incoming
+  - ufw default allow outgoing
+  - ufw allow in on tailscale0 to any port 22 proto tcp
+  - ufw allow in on tailscale0 to any port 6443 proto tcp
+  - ufw --force enable
+
+  # 2. Join private Tailscale management mesh
+  - curl -fsSL https://tailscale.com/install.sh | sh
+  - tailscale up --authkey="${tailscale_auth_key}" --hostname="${hostname}" --ssh
+
+  # 3. Install lean single-node k3s tuned for 4 vCPU / 8 GB RAM (SQLite/kine, no heavy etcd)
+  - |
+    TS_IP=$(tailscale ip -4)
+    curl -sfL https://get.k3s.io | INSTALL_K3S_EXEC="server \
+      --tls-san=${TS_IP} \
+      --bind-address=${TS_IP} \
+      --write-kubeconfig-mode=640 \
+      --disable=servicelb \
+      --kubelet-arg=eviction-hard=memory.available<500Mi \
+      --kubelet-arg=system-reserved=cpu=300m,memory=768Mi" sh -
+
+  # 4. Bootstrap Argo CD for pull-based GitOps from the Release Mirror
+  - kubectl create namespace argocd --dry-run=client -o yaml | kubectl apply -f -
+  - kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml

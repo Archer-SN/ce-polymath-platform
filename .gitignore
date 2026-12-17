@@ -1,0 +1,29 @@
+# Dependencies & builds
+node_modules/
+portal/dist/
+portal/.astro/
+services/prober/bin/
+
+# Terraform state & local overrides
+**/.terraform/
+**/*.tfstate
+**/*.tfstate.*
+**/*.tfvars
+!**/*.tfvars.example
+**/.terraform.lock.hcl
+
+# Unencrypted secrets & keys (NEVER commit)
+*.age.key
+age.key
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+secrets.dec.yaml
+
+# Editor & OS
+.DS_Store
+.idea/
+.vscode/
+.superpowers/

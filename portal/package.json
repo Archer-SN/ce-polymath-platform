@@ -1,0 +1,25 @@
+{
+  "name": "ce-polymath-portal",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@types/katex": "^0.16.8",
+    "astro": "^5.7.10",
+    "cytoscape": "^3.31.2",
+    "cytoscape-dagre": "^2.5.0",
+    "dagre": "^0.8.5",
+    "js-yaml": "^4.1.0",
+    "katex": "^0.19.1",
+    "marked": "^15.0.7"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "typescript": "^5.8.2"
+  }
+}

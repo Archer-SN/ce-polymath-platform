@@ -1,0 +1,833 @@
+id: physics
+title: Physics & Collider Instrumentation
+subtitle: End-to-End Physics & Instrumentation Roadmap from Computer Engineering to CERN
+category: stem
+status: flagship
+accent: mauve
+summary: >-
+  Adapted directly from the CERN Physics & Instrumentation roadmap for Computer Engineers fluent in C/C++, RTL, computer architecture, Linux, and signals who want deep mastery from mathematical foundations through QFT, particle detectors, accelerators, trigger/DAQ, and HEP computing.
+target_audience: >-
+  Advanced Computer Engineering undergraduates and Master's applicants preparing for CERN (EP-ESE, BE-CSS, IT/WLCG, SY-BI, openlab), experimental/computational particle physics, and quantum/hardware physics research.
+
+stages:
+  - id: phys-stage-0
+    number: 0
+    title: Stage 0 — Mathematical Foundations for Physics
+    summary: >-
+      Bridges discrete engineering math to continuous differential operators, infinite-dimensional Hilbert spaces, complex contour integration, manifold geometry, and continuous Lie symmetry groups.
+    modules:
+      - id: phys-s0-multivar
+        code: PHYS-0.1
+        title: Multivariable & Vector Calculus
+        why_it_matters: >-
+          Divergence and Stokes' theorems, Maxwell's equations, conservative fields, phase-space Jacobians, and curvilinear coordinates form the language of classical fields.
+        prerequisites: []
+        courses:
+          - title: MIT OCW 18.02SC — Multivariable Calculus
+            institution: MIT
+            url: https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/
+            note: Full self-contained lectures, recitations, and problem sets with solutions.
+        books:
+          - tier: intuitive
+            title: Div, Grad, Curl, and All That
+            author: H. M. Schey
+          - tier: standard
+            title: Vector Calculus
+            author: Jerrold E. Marsden & Anthony Tromba
+        labs:
+          - title: Vector Field Flux & Curl Numerical Verifier
+            kind: simulation
+            stack: Python, NumPy, Matplotlib
+            description: >-
+              Numerically verify Gauss's Divergence Theorem and Stokes' Theorem on non-trivial 3D vector fields and magnetic dipole geometries using discrete surface/line quadrature.
+            deliverable: Reproducible notebook comparing analytical vs. numerical flux error scaling.
+        cross_domain_bridge: >-
+          Curvilinear coordinates and flux integrals directly govern 3D finite-element field solvers used in PCB signal integrity and collider magnet modeling.
+
+      - id: phys-s0-ode-pde
+        code: PHYS-0.2
+        title: ODEs & Partial Differential Equations
+        why_it_matters: >-
+          Coupled oscillators, normal modes, wave/heat/Laplace/Poisson equations (detector electric fields, RF cavities), and the Schrödinger and Dirac equations.
+        prerequisites:
+          - phys-s0-multivar
+        courses:
+          - title: MIT OCW 18.03SC — Differential Equations
+            institution: MIT
+            url: https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/
+          - title: MIT OCW 18.303 — Linear Partial Differential Equations
+            institution: MIT
+            url: https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-fall-2006/
+        books:
+          - tier: standard
+            title: Elementary Differential Equations and Boundary Value Problems
+            author: William E. Boyce & Richard C. DiPrima
+          - tier: advanced
+            title: Mathematical Methods for Physics and Engineering
+            author: K. F. Riley, M. P. Hobson & S. J. Bence
+        labs:
+          - title: 2D Poisson/Laplace Relaxation & Eigenmode Solver
+            kind: simulation
+            stack: C++20 / Python
+            description: >-
+              Implement Gauss-Seidel/SOR relaxation and spectral eigenmode decomposition for Dirichlet boundary problems modeling cylindrical waveguides and detector drift regions.
+            deliverable: Convergence benchmark comparing Jacobi, SOR, and Multigrid iterations.
+
+      - id: phys-s0-linalg-hilbert
+        code: PHYS-0.3
+        title: Linear Algebra & Hilbert Spaces
+        why_it_matters: >-
+          Quantum state vectors, Hermitian and unitary operators, spectral decomposition, SVD, Kalman track fitting, and PCA/ML in high-energy physics.
+        prerequisites: []
+        courses:
+          - title: MIT OCW 18.06SC — Linear Algebra
+            institution: MIT
+            instructor: Gilbert Strang
+            url: https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/
+          - title: MIT OCW 18.065 — Matrix Methods in Data Analysis, Signal Processing, and Machine Learning
+            institution: MIT
+            instructor: Gilbert Strang
+            url: https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/
+        books:
+          - tier: standard
+            title: Introduction to Linear Algebra
+            author: Gilbert Strang
+          - tier: advanced
+            title: Linear Algebra Done Right
+            author: Sheldon Axler
+            note: Proof-based operator view bridging directly to quantum Hilbert spaces.
+          - tier: advanced
+            title: Linear Algebra
+            author: Georgi E. Shilov
+            note: Classic rigorous Dover text for inner-product spaces and spectral theory.
+        labs:
+          - title: Spectral Operator & SVD Track-Fitting Kernel
+            kind: coding
+            stack: C++20 (Eigen) / Python
+            description: >-
+              Implement QR iteration and SVD from scratch to diagonalize symmetric tridiagonal Hamiltonians and fit noisy helical particle trajectories.
+            deliverable: Benchmark comparing numerical orthogonality error against LAPACK/Eigen.
+
+      - id: phys-s0-complex-fourier
+        code: PHYS-0.4
+        title: Complex Analysis, Fourier Transforms & Green's Functions
+        why_it_matters: >-
+          Wick rotations, Feynman propagators, residue theorem for scattering/loop integrals, dispersion relations, and optimal noise filtering in front-end detector electronics.
+        prerequisites:
+          - phys-s0-multivar
+          - phys-s0-ode-pde
+        courses:
+          - title: MIT OCW 18.04 — Complex Variables with Applications
+            institution: MIT
+            url: https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/
+          - title: MIT OCW 18.085 — Computational Science and Engineering I
+            institution: MIT
+            instructor: Gilbert Strang
+            url: https://ocw.mit.edu/courses/18-085-computational-science-and-engineering-i-fall-2008/
+        books:
+          - tier: intuitive
+            title: Visual Complex Analysis
+            author: Tristan Needham
+          - tier: standard
+            title: Mathematical Methods for Physicists
+            author: George B. Arfken, Hans J. Weber & Frank E. Harris
+          - tier: advanced
+            title: Advanced Mathematical Methods for Scientists and Engineers
+            author: Carl M. Bender & Steven A. Orszag
+        labs:
+          - title: Numerical Contour Integration & Green's Function Propagator
+            kind: simulation
+            stack: Python, SciPy
+            description: >-
+              Evaluate improper oscillatory scattering integrals via numerical contour deformation and verify retarded vs. Feynman Green's function pole prescriptions.
+            deliverable: Visual complex-plane pole/branch-cut verification script.
+
+      - id: phys-s0-hep-stats
+        code: PHYS-0.5
+        title: Probability & High-Energy Physics Statistics
+        why_it_matters: >-
+          Poisson/Binomial counting, 5-sigma discovery significance (p-values, CLs), maximum likelihood unfolding, and RooFit/HistFactory inference.
+        prerequisites:
+          - phys-s0-multivar
+        courses:
+          - title: MIT OCW 18.05 — Introduction to Probability and Statistics
+            institution: MIT
+            url: https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/
+          - title: PDG Review — Probability & Statistics
+            institution: Particle Data Group (LBNL/CERN)
+            url: https://pdg.lbl.gov/2024/reviews/contents_sports.html
+        books:
+          - tier: standard
+            title: Introduction to Probability
+            author: Dimitri P. Bertsekas & John N. Tsitsiklis
+          - tier: standard
+            title: Statistical Data Analysis
+            author: Glen Cowan
+            note: Canonical Oxford University Press HEP statistics standard.
+          - tier: advanced
+            title: Data Analysis in High Energy Physics
+            author: Olaf Behnke et al.
+        labs:
+          - title: Profile Likelihood Ratio & 5-Sigma Discovery Toy MC
+            kind: simulation
+            stack: Python, SciPy, iminuit
+            description: >-
+              Simulate signal-plus-background Poisson histograms with systematic nuisance parameters, compute profile likelihood ratios, and derive local p-values and CLs exclusion limits.
+            deliverable: Statistical hypothesis testing suite matching asymptotic Cowan-Cranmer-Gross-Vitells formulas.
+
+      - id: phys-s0-tensors-groups
+        code: PHYS-0.6
+        title: Tensor Calculus, Differential Geometry & Lie Groups
+        why_it_matters: >-
+          Minkowski 4-vectors, Lorentz tensors, relativistic electrodynamics ($F_{\mu\nu}$), curved spacetime manifolds in General Relativity, and $SU(3)_C \times SU(2)_L \times U(1)_Y$ Standard Model gauge symmetries.
+        prerequisites:
+          - phys-s0-multivar
+          - phys-s0-linalg-hilbert
+        courses:
+          - title: Lectures on the Geometric Anatomy of Theoretical Physics
+            institution: FAU Erlangen-Nürnberg
+            instructor: Frederic Schuller
+            url: https://www.fau.tv/course/id/662
+          - title: Cambridge Theoretical Physics Lecture Notes
+            institution: University of Cambridge
+            instructor: David Tong
+            url: https://www.damtp.cam.ac.uk/user/tong/teaching.html
+        books:
+          - tier: intuitive
+            title: Group Theory in a Nutshell for Physicists
+            author: A. Zee
+          - tier: standard
+            title: An Introduction to Tensors and Group Theory for Physicists
+            author: Nadir Jeevanjee
+          - tier: advanced
+            title: Lie Algebras in Particle Physics
+            author: Howard Georgi
+          - tier: advanced
+            title: Geometrical Methods of Mathematical Physics
+            author: Bernard Schutz
+        labs:
+          - title: Symbolic Christoffel & Lie Structure-Constant Generator
+            kind: coding
+            stack: Python, SymPy
+            description: >-
+              Write a symbolic tensor calculator that takes an arbitrary metric tensor $g_{\mu\nu}$, derives Christoffel symbols $\Gamma^\lambda_{\mu\nu}$, Riemann/Ricci tensors, and verifies $SU(2)/SU(3)$ commutator identities.
+            deliverable: Tested symbolic geometry library validated against Schwarzschild and Kerr metrics.
+
+  - id: phys-stage-1
+    number: 1
+    title: Stage 1 — Core General Physics
+    summary: >-
+      Rigorous analytical foundations across Classical Mechanics, Electrodynamics, Special Relativity, Statistical Mechanics, Quantum Mechanics, and Solid-State/Semiconductor Physics.
+    modules:
+      - id: phys-s1-classical
+        code: PHYS-1.1
+        title: Classical Mechanics (Newtonian, Lagrangian & Hamiltonian)
+        why_it_matters: >-
+          Least-action principles, Noether's theorem, phase-space symplectic geometry, and normal modes—the bedrock of both accelerator beam dynamics and field theory.
+        prerequisites:
+          - phys-s0-multivar
+          - phys-s0-ode-pde
+          - phys-s0-linalg-hilbert
+        courses:
+          - title: MIT OCW 8.01SC — Classical Mechanics
+            institution: MIT
+            url: https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/
+          - title: The Theoretical Minimum — Classical Mechanics
+            institution: Stanford University
+            instructor: Leonard Susskind
+            url: https://theoreticalminimum.com/courses/classical-mechanics/2011/fall
+          - title: Cambridge Classical Dynamics Lecture Notes & Problem Sheets
+            institution: University of Cambridge
+            instructor: David Tong
+            url: https://www.damtp.cam.ac.uk/user/tong/dynamics.html
+        books:
+          - tier: intuitive
+            title: "The Theoretical Minimum: What You Need to Know to Start Doing Physics"
+            author: Leonard Susskind & George Hrabovsky
+          - tier: standard
+            title: Classical Mechanics
+            author: John R. Taylor
+          - tier: advanced
+            title: "Course of Theoretical Physics, Vol. 1: Mechanics"
+            author: L. D. Landau & E. M. Lifshitz
+          - tier: advanced
+            title: Classical Mechanics (3rd Ed.)
+            author: Herbert Goldstein, Charles P. Poole & John L. Safko
+        labs:
+          - title: Symplectic Integrator (Velocity Verlet vs. RK4)
+            kind: simulation
+            stack: C++20 / Python
+            description: >-
+              Build a Velocity Verlet / Leapfrog symplectic integrator and compare long-term Hamiltonian energy drift and phase-space volume conservation (Liouville's theorem) against RK4 on double pendulums and Kepler orbits.
+            deliverable: C++ benchmark + phase-space portrait visualization over 10^6 timesteps.
+        cross_domain_bridge: >-
+          Symplectic integrators directly mirror long-term beam-tracking algorithms in CERN's MAD-X; Noether's theorem underpins energy/momentum conservation and gauge symmetries in collider detectors.
+
+      - id: phys-s1-em
+        code: PHYS-1.2
+        title: Electrodynamics & Electromagnetism
+        why_it_matters: >-
+          Maxwell's equations in differential and relativistic tensor form, waveguides, radiation, RF cavities, and weighting potentials inside particle detectors.
+        prerequisites:
+          - phys-s0-multivar
+          - phys-s0-ode-pde
+          - phys-s0-complex-fourier
+        courses:
+          - title: MIT OCW 8.02 — Electricity and Magnetism
+            institution: MIT
+            url: https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/
+          - title: MIT OCW 8.07 — Electromagnetism II
+            institution: MIT
+            url: https://ocw.mit.edu/courses/8-07-electromagnetism-ii-fall-2012/
+          - title: Cambridge Electromagnetism Lecture Notes
+            institution: University of Cambridge
+            instructor: David Tong
+            url: https://www.damtp.cam.ac.uk/user/tong/em.html
+        books:
+          - tier: intuitive
+            title: Electricity and Magnetism
+            author: Edward M. Purcell & David J. Morin
+            note: Derives magnetism directly from special relativity.
+          - tier: standard
+            title: Introduction to Electrodynamics
+            author: David J. Griffiths
+          - tier: advanced
+            title: Classical Electrodynamics
+            author: J. D. Jackson
+        labs:
+          - title: 2D FDTD Maxwell Waveguide & Silicon Strip Weighting-Potential Solver
+            kind: simulation
+            stack: C++20, OpenMP / Python
+            description: >-
+              Write a 2D Finite-Difference Time-Domain (FDTD) solver for TE/TM modes in a rectangular RF waveguide, and compute induced current weighting potentials (Ramo-Shockley theorem) inside a silicon strip sensor.
+            deliverable: OpenMP-parallelized FDTD field solver with PML absorbing boundaries.
+        cross_domain_bridge: >-
+          High-speed PCB signal integrity, impedance matching, and transmission lines scale directly to CERN RF accelerating cavities, superconducting dipoles, and front-end induced signals.
+
+      - id: phys-s1-sr
+        code: PHYS-1.3
+        title: Special Relativity & Relativistic Kinematics
+        why_it_matters: >-
+          Lorentz boosts, 4-momentum invariants, Mandelstam variables ($s, t, u$), pseudorapidity ($\eta$), and invariant mass reconstruction in $\sqrt{s} = 13.6\text{ TeV}$ LHC collisions.
+        prerequisites:
+          - phys-s0-linalg-hilbert
+          - phys-s0-tensors-groups
+        courses:
+          - title: MIT OCW 8.20 — Introduction to Special Relativity
+            institution: MIT
+            instructor: Markus Klute
+            url: https://ocw.mit.edu/courses/8-20-introduction-to-special-relativity-january-iap-2021/
+          - title: MIT OCW 8.033 — Relativity
+            institution: MIT
+            url: https://ocw.mit.edu/courses/8-033-relativity-fall-2006/
+          - title: Special Relativity and Electrodynamics
+            institution: Stanford University
+            instructor: Leonard Susskind
+            url: https://theoreticalminimum.com/courses/special-relativity-and-electrodynamics/2012/spring
+        books:
+          - tier: intuitive
+            title: Spacetime Physics
+            author: Edwin F. Taylor & John Archibald Wheeler
+          - tier: standard
+            title: "Special Relativity: For the Enthusiastic Beginner"
+            author: David Morin
+          - tier: advanced
+            title: Relativistic Kinematics
+            author: Rolf Hagedorn
+            note: Classic CERN monograph paired with the PDG Kinematics Review.
+        labs:
+          - title: Relativistic 4-Vector Library & $Z \to \mu^+\mu^-$ Peak Reconstruction
+            kind: coding
+            stack: C++20 / Python, CERN Open Data
+            description: >-
+              Implement a TLorentzVector / scikit-hep clone supporting boosts, Mandelstam invariants, pseudorapidity, and $\Delta R = \sqrt{\Delta\eta^2 + \Delta\phi^2}$; validate by reconstructing the $Z \to \mu^+\mu^-$ invariant mass peak on public CERN CMS Open Data.
+            deliverable: Fast C++20 header library + invariant-mass Breit-Wigner fit plot.
+            url: https://opendata.cern.ch/
+        cross_domain_bridge: >-
+          LHC Trigger/DAQ hardware and HLT C++ pipelines compute 4-momentum boosts and invariant-mass cuts within microsecond/nanosecond budgets.
+
+      - id: phys-s1-statmech
+        code: PHYS-1.4
+        title: Thermal Physics & Statistical Mechanics
+        why_it_matters: >-
+          Partition functions, ensembles, Fermi-Dirac/Bose-Einstein distributions, critical phase transitions, 1.9 K superfluid helium cryogenics, and Monte Carlo importance sampling.
+        prerequisites:
+          - phys-s0-multivar
+          - phys-s0-hep-stats
+          - phys-s1-classical
+        courses:
+          - title: MIT OCW 8.044 — Statistical Physics I
+            institution: MIT
+            url: https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/
+          - title: Cambridge Statistical Physics & Kinetic Theory
+            institution: University of Cambridge
+            instructor: David Tong
+            url: https://www.damtp.cam.ac.uk/user/tong/statphys.html
+          - title: MIT OCW 8.333 — Statistical Mechanics I
+            institution: MIT
+            instructor: Mehran Kardar
+            url: https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/
+        books:
+          - tier: intuitive
+            title: An Introduction to Thermal Physics
+            author: Daniel V. Schroeder
+          - tier: standard
+            title: Concepts in Thermal Physics
+            author: Stephen J. Blundell & Katherine M. Blundell
+          - tier: advanced
+            title: Statistical Physics of Particles
+            author: Mehran Kardar
+        labs:
+          - title: High-Speed 2D Ising Model Metropolis-Hastings MCMC
+            kind: simulation
+            stack: C++20 / CUDA or OpenMP
+            description: >-
+              Simulate the 2D Ising lattice using checkerboard Metropolis-Hastings MCMC to measure spontaneous magnetization, specific heat divergence, and the Onsager critical temperature Tc.
+            deliverable: Vectorized C++ simulation quantifying autocorrelation time near criticality.
+        cross_domain_bridge: >-
+          Underpins 1.9 K superfluid helium cryogenics for LHC magnets (TE-MSC), ASIC thermal budgets, semiconductor carrier statistics, and Euclidean lattice QFT.
+
+      - id: phys-s1-qm
+        code: PHYS-1.5
+        title: Quantum Mechanics
+        why_it_matters: >-
+          Dirac bra-ket formalism, spin/angular momentum, perturbation and scattering theory, tunneling, and the mathematical gateway to QFT and quantum computing.
+        prerequisites:
+          - phys-s0-linalg-hilbert
+          - phys-s0-ode-pde
+          - phys-s0-complex-fourier
+          - phys-s1-classical
+        courses:
+          - title: MIT OCW 8.04 — Quantum Physics I
+            institution: MIT
+            instructor: Barton Zwiebach
+            url: https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/
+          - title: MIT OCW 8.05 — Quantum Physics II
+            institution: MIT
+            instructor: Barton Zwiebach
+            url: https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/
+          - title: MIT OCW 8.06 — Quantum Physics III & David Tong QM Notes
+            institution: MIT / Cambridge
+            url: https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/
+        books:
+          - tier: intuitive
+            title: "Quantum Mechanics: The Theoretical Minimum"
+            author: Leonard Susskind & Art Friedman
+          - tier: standard
+            title: Principles of Quantum Mechanics
+            author: R. Shankar
+          - tier: advanced
+            title: Modern Quantum Mechanics
+            author: J. J. Sakurai & Jim Napolitano
+        labs:
+          - title: Split-Operator FFT Time-Dependent Schrödinger Solver
+            kind: simulation
+            stack: C++20 (FFTW) / Python
+            description: >-
+              Numerically integrate the 1D/2D time-dependent Schrödinger equation via Split-Operator FFT to visualize wavepacket tunneling through potential barriers and simulate spin-1/2 Rabi oscillations.
+            deliverable: Interactive tunneling transmission-coefficient verifier against analytical WKB/exact barriers.
+        cross_domain_bridge: >-
+          Dirac notation maps directly to complex linear algebra/DSP FFT pipelines; quantum tunneling sets physical scaling limits on MOSFET gate oxides and silicon sensor breakdown.
+
+      - id: phys-s1-semiconductors
+        code: PHYS-1.6
+        title: Optics, Waves & Semiconductor / Solid-State Physics
+        why_it_matters: >-
+          Crystal bands, PN junctions, depletion physics, drift-diffusion PDEs, Cherenkov radiation, and optical links—the direct hardware bridge between CE and silicon particle detectors.
+        prerequisites:
+          - phys-s1-em
+          - phys-s1-statmech
+          - phys-s1-qm
+        courses:
+          - title: MIT OCW 8.03SC — Vibrations and Waves
+            institution: MIT
+            url: https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/
+          - title: Oxford Solid State Physics Lectures
+            institution: University of Oxford
+            instructor: Steven H. Simon
+            url: https://podcasts.ox.ac.uk/series/oxford-solid-state-basics
+          - title: MIT OCW 6.012 — Microelectronic Devices and Circuits
+            institution: MIT
+            url: https://ocw.mit.edu/courses/6-012-microelectronic-devices-and-circuits-fall-2009/
+        books:
+          - tier: intuitive
+            title: The Oxford Solid State Basics
+            author: Steven H. Simon
+          - tier: standard
+            title: Solid State Electronic Devices
+            author: Ben G. Streetman & Sanjay K. Banerjee
+          - tier: advanced
+            title: Physics of Semiconductor Devices
+            author: S. M. Sze & Kwok K. Ng
+        labs:
+          - title: 1D/2D PN-Junction & PIN Silicon Sensor Drift-Diffusion Simulator
+            kind: simulation
+            stack: Python, NumPy, SciPy
+            description: >-
+              Solve coupled Poisson and carrier continuity equations to compute depletion width, electric field profile, and capacitance vs. reverse-bias voltage for a depleted silicon pixel sensor.
+            deliverable: Validated IV/CV curve simulator + Cherenkov ring angle calculator.
+        cross_domain_bridge: >-
+          Directly connects Computer Engineering semiconductor fabrication to ATLAS ITk/CMS silicon trackers, LGADs, SiPMs, and radiation-hardened CMOS ASICs (CERN EP-ESE).
+
+  - id: phys-stage-2
+    number: 2
+    title: Stage 2 — Advanced & Theoretical Physics
+    summary: >-
+      Curved spacetime, nuclear radiation-matter interaction, Standard Model collider physics, and relativistic Quantum Field Theory.
+    modules:
+      - id: phys-s2-gr
+        code: PHYS-2.1
+        title: General Relativity
+        why_it_matters: >-
+          Spacetime curvature, Einstein field equations, geodesic motion, gravitational lensing, and relativistic clock synchronization for precision timing networks.
+        prerequisites:
+          - phys-s0-tensors-groups
+          - phys-s1-sr
+          - phys-s1-classical
+        courses:
+          - title: MIT OCW 8.962 — General Relativity
+            institution: MIT
+            instructor: Edmund Bertschinger
+            url: https://ocw.mit.edu/courses/8-962-general-relativity-spring-2020/
+          - title: Cambridge Part III General Relativity Notes
+            institution: University of Cambridge
+            instructor: David Tong
+            url: https://www.damtp.cam.ac.uk/user/tong/gr.html
+        books:
+          - tier: intuitive
+            title: "Gravity: An Introduction to Einstein's General Relativity"
+            author: James B. Hartle
+          - tier: standard
+            title: "Spacetime and Geometry: An Introduction to General Relativity"
+            author: Sean M. Carroll
+          - tier: advanced
+            title: General Relativity
+            author: Robert M. Wald
+        labs:
+          - title: Schwarzschild Null-Geodesic Gravitational Lensing Ray-Tracer
+            kind: simulation
+            stack: C++20 / Python
+            description: >-
+              Integrate the Schwarzschild null geodesic equations numerically to render gravitational lensing of a background starfield and accretion disk around a black hole.
+            deliverable: High-resolution ray-traced photon-sphere visualization with RK45 adaptive stepping.
+
+      - id: phys-s2-nuclear
+        code: PHYS-2.2
+        title: Nuclear Physics & Radiation-Matter Interaction
+        why_it_matters: >-
+          Bethe-Bloch energy loss, radiation length, multiple Coulomb scattering, electromagnetic/hadronic showers, and radiation damage (TID & Single Event Upsets in SRAM/FPGAs).
+        prerequisites:
+          - phys-s1-qm
+          - phys-s1-sr
+          - phys-s0-hep-stats
+        courses:
+          - title: MIT OCW 22.02 — Introduction to Applied Nuclear Physics
+            institution: MIT
+            url: https://ocw.mit.edu/courses/22-02-introduction-to-applied-nuclear-physics-spring-2012/
+          - title: PDG Review — Passage of Particles Through Matter
+            institution: Particle Data Group
+            url: https://pdg.lbl.gov/2024/reviews/rpp2024-rev-passage-particles-matter.pdf
+        books:
+          - tier: intuitive
+            title: "Particles and Nuclei: An Introduction to the Physical Concepts"
+            author: Bogdan Povh, Klaus Rith, Christoph Scholz & Frank Zetsche
+          - tier: standard
+            title: Introductory Nuclear Physics
+            author: Kenneth S. Krane
+          - tier: advanced
+            title: Techniques for Nuclear and Particle Physics Experiments
+            author: W. R. Leo
+        labs:
+          - title: Bethe-Bloch Stopping Power & Electromagnetic Shower Simulator
+            kind: simulation
+            stack: Python, NumPy
+            description: >-
+              Compute and validate Bethe-Bloch $-dE/dx$ curves and Bragg peaks for muons, pions, and protons in Silicon, Liquid Argon, and Lead, plus longitudinal EM shower profiles.
+            deliverable: Validated stopping-power calculator cross-checked against NIST PSTAR/ESTAR tables.
+        cross_domain_bridge: >-
+          Understanding Total Ionizing Dose (TID) and Single Event Upsets (SEUs) is essential for Triple Modular Redundancy (TMR), ECC, and rad-hard FPGA/ASIC design inside the LHC cavern.
+
+      - id: phys-s2-particle
+        code: PHYS-2.3
+        title: Particle Physics & The Standard Model
+        why_it_matters: >-
+          Dirac spinors, electroweak symmetry breaking, QCD jets, detector layer signatures, and reproducing real LHC Higgs discovery analyses.
+        prerequisites:
+          - phys-s0-tensors-groups
+          - phys-s1-qm
+          - phys-s1-sr
+          - phys-s2-nuclear
+        courses:
+          - title: MIT OCW 8.701 — Introduction to Nuclear and Particle Physics
+            institution: MIT
+            instructor: Markus Klute
+            url: https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/
+          - title: Cambridge Modern Particle Physics Lecture Slides
+            institution: University of Cambridge
+            instructor: Mark Thomson
+            url: https://www.hep.phy.cam.ac.uk/~thomson/lectures/partIIIparticles/
+        books:
+          - tier: intuitive
+            title: Introduction to Elementary Particles
+            author: David J. Griffiths
+          - tier: standard
+            title: Modern Particle Physics
+            author: Mark Thomson
+            note: Gold-standard modern collider physics textbook.
+          - tier: advanced
+            title: Quarks and Leptons
+            author: Francis Halzen & Alan D. Martin
+        labs:
+          - title: End-to-End Higgs $H \to ZZ^* \to 4\ell$ Discovery Reproduction
+            kind: simulation
+            stack: Python, uproot, awkward, CMS Open Data
+            description: >-
+              Process public CMS Open Data events to select 4-lepton candidates, reconstruct the $125\text{ GeV}$ Higgs invariant mass spectrum, and compute local discovery significance.
+            deliverable: Reproducible HEP analysis pipeline with background estimation and significance plot.
+            url: https://cms-opendata-guide.web.cern.ch/
+
+      - id: phys-s2-qft
+        code: PHYS-2.4
+        title: Quantum Field Theory (QFT)
+        why_it_matters: >-
+          Canonical quantization, path integrals, Feynman diagrams, renormalization, and GPU-accelerated amplitude/Monte Carlo event generation.
+        prerequisites:
+          - phys-s0-complex-fourier
+          - phys-s0-tensors-groups
+          - phys-s1-em
+          - phys-s2-particle
+        courses:
+          - title: Cambridge Quantum Field Theory Notes & PIRSA Video Lectures
+            institution: University of Cambridge / Perimeter Institute
+            instructor: David Tong
+            url: https://www.damtp.cam.ac.uk/user/tong/qft.html
+          - title: Harvard Physics 253a QFT Lecture Notes (arXiv:1110.5013)
+            institution: Harvard University
+            instructor: Sidney Coleman
+            url: https://arxiv.org/abs/1110.5013
+          - title: MIT OCW 8.323 — Relativistic Quantum Field Theory I
+            institution: MIT
+            url: https://ocw.mit.edu/courses/8-323-relativistic-quantum-field-theory-i-spring-2023/
+        books:
+          - tier: intuitive
+            title: Quantum Field Theory for the Gifted Amateur
+            author: Tom Lancaster & Stephen J. Blundell
+          - tier: standard
+            title: Quantum Field Theory and the Standard Model
+            author: Matthew D. Schwartz
+          - tier: advanced
+            title: An Introduction to Quantum Field Theory
+            author: Michael E. Peskin & Daniel V. Schroeder
+        labs:
+          - title: Analytic Tree-Level Cross-Section vs. MadGraph5 Monte Carlo
+            kind: simulation
+            stack: MadGraph5_aMC@NLO, Python
+            description: >-
+              Compute tree-level $e^+e^- \to \mu^+\mu^-$ analytically and compare against numerical Monte Carlo phase-space integration and $pp \to t\bar{t}$ cross-sections generated in MadGraph5.
+            deliverable: Cross-section comparison notebook + differential kinematic distributions.
+            url: https://launchpad.net/mg5amcnlo
+
+  - id: phys-stage-3
+    number: 3
+    title: Stage 3 — CERN & Collider-Specific Engineering Domains
+    summary: >-
+      Specialized domains where Computer Engineering directly meets experimental high-energy physics: silicon detectors, accelerators, 40 MHz FPGA triggers, and petabyte-scale HEP computing.
+    modules:
+      - id: phys-s3-detectors
+        code: PHYS-3.1
+        title: Particle Detectors & Experimental Instrumentation
+        why_it_matters: >-
+          Signal induction, noise filtering, charge-sensitive preamplifiers, silicon pixel trackers, gaseous chambers, and mixed-signal front-end ASICs (CERN EP-ESE).
+        prerequisites:
+          - phys-s1-semiconductors
+          - phys-s2-nuclear
+        courses:
+          - title: CERN Academic Training — Signals, Noise and Signal Processing in Particle Detectors
+            institution: CERN
+            instructor: Werner Riegler
+            url: https://indico.cern.ch/category/72/
+          - title: Helmuth Spieler — LBNL Semiconductor Detector Lecture Notes
+            institution: Lawrence Berkeley National Laboratory
+            instructor: Helmuth Spieler
+            url: https://www-physics.lbl.gov/~spieler/
+        books:
+          - tier: intuitive
+            title: Particle Detectors
+            author: Claus Grupen & Boris Shwartz
+          - tier: standard
+            title: "Particle Detectors: Fundamentals and Applications"
+            author: Hermann Kolanoski & Norbert Wermes
+          - tier: advanced
+            title: Semiconductor Detector Systems
+            author: Helmuth Spieler
+            note: The definitive reference for detector electronics engineers.
+        labs:
+          - title: Silicon Pixel Digitization Pipeline (Allpix Squared / CosmicWatch)
+            kind: hardware
+            stack: C++, Allpix Squared, Garfield++ (or CosmicWatch SiPM + MCU)
+            description: >-
+              Simulate charge drift, sharing, and front-end ADC/ToT digitization in silicon sensors using Allpix Squared, or assemble a CosmicWatch desktop muon telescope.
+            deliverable: End-to-end sensor response curve and spatial resolution characterization.
+            url: https://project-allpix-squared.web.cern.ch/
+
+      - id: phys-s3-accelerators
+        code: PHYS-3.2
+        title: Particle Accelerator Physics & Beam Dynamics
+        why_it_matters: >-
+          Linear/nonlinear transverse optics, FODO lattices, Twiss parameters, Hill's equation, RF synchronization, and real-time beam control & magnet quench protection (BE-CSS, SY-BI, TE-MSC).
+        prerequisites:
+          - phys-s1-classical
+          - phys-s1-em
+          - phys-s1-sr
+        courses:
+          - title: CERN Accelerator School (CAS) Proceedings & Courses
+            institution: CERN
+            url: https://cas.web.cern.ch/
+          - title: U.S. Particle Accelerator School (USPAS) Archives
+            institution: USPAS / Fermilab
+            url: https://uspas.fnal.gov/
+          - title: LHC Design Report Vol. 1 — The LHC Main Ring
+            institution: CERN Document Server
+            url: https://cds.cern.ch/record/782076
+        books:
+          - tier: intuitive
+            title: "The Physics of Particle Accelerators: An Introduction"
+            author: Klaus Wille
+          - tier: standard
+            title: Particle Accelerator Physics
+            author: Helmut Wiedemann
+          - tier: advanced
+            title: Handbook of Accelerator Physics and Engineering
+            author: Alexander Wu Chao & Maury Tigner
+        labs:
+          - title: FODO Lattice Optics & 10,000-Turn Phase-Space Tracker in MAD-X
+            kind: simulation
+            stack: CERN MAD-X, cpymad, Python
+            description: >-
+              Build a FODO ring lattice in cpymad, compute Twiss optical functions and dispersion, tune the working point away from resonances, and plot 10,000-turn Poincaré sections.
+            deliverable: Automated tune-diagram stability report and phase-space plots.
+            url: https://mad.web.cern.ch/
+
+      - id: phys-s3-trigger-daq
+        code: PHYS-3.3
+        title: Real-Time Trigger, Data Acquisition (DAQ) & Timing Systems
+        why_it_matters: >-
+          40 MHz LHC bunch crossings generate >40 TB/s raw data; Level-1 FPGA triggers must decide in <4–12 microseconds over 25 Gbps optical links with sub-nanosecond White Rabbit timing.
+        prerequisites:
+          - phys-s1-sr
+          - phys-s0-hep-stats
+          - phys-s3-detectors
+        courses:
+          - title: CERN School of Computing (CSC) Lectures
+            institution: CERN
+            url: https://csc.web.cern.ch/
+          - title: Fast Machine Learning Lab — hls4ml FPGA Trigger Tutorials
+            institution: FastML / CERN / Fermilab
+            url: https://github.com/fastmachinelearning/hls4ml-tutorial
+        books:
+          - tier: standard
+            title: White Rabbit Project Documentation (Sub-ns IEEE 1588 PTP)
+            author: CERN Open Hardware Repository (OHWR)
+            url: https://ohwr.org/projects/white-rabbit/wiki
+        labs:
+          - title: Sub-Microsecond Quantized Jet Classifier Synthesized to FPGA RTL
+            kind: hardware
+            stack: Python, QKeras/PyTorch, hls4ml, Vitis HLS / Verilator
+            description: >-
+              Train a quantized neural network on LHC jet signatures, synthesize to RTL via hls4ml, and benchmark initiation interval (II=1 at 25 ns clock), latency (<1 us), and LUT/DSP/BRAM usage.
+            deliverable: Synthesis timing & resource utilization report vs. ROC background rejection.
+            url: https://github.com/fastmachinelearning/hls4ml-tutorial
+
+      - id: phys-s3-hep-computing
+        code: PHYS-3.4
+        title: Scientific Computing, Simulation & ML for Particle Physics
+        why_it_matters: >-
+          C++20 HPC, GPU-accelerated Geant4/ACTS tracking, ROOT columnar RDataFrame pipelines, Graph Neural Networks for 3D track reconstruction, and petabyte-scale WLCG orchestration.
+        prerequisites:
+          - phys-s0-hep-stats
+          - phys-s2-particle
+          - phys-s3-detectors
+        courses:
+          - title: ROOT Learning Portal & HSF Training Curriculum
+            institution: CERN / HEP Software Foundation
+            url: https://root.cern/learn/
+          - title: IRIS-HEP Training & Modern C++/GPU HEP Workshops
+            institution: IRIS-HEP
+            url: https://iris-hep.org/training.html
+        books:
+          - tier: standard
+            title: Geant4 User Documentation
+            author: Geant4 Collaboration
+            url: https://geant4.web.cern.ch/docs/
+          - tier: advanced
+            title: ACTS (A Common Tracking Software) Documentation
+            author: ACTS Collaboration
+            url: https://acts.readthedocs.io/
+        labs:
+          - title: Geant4 Multi-Layer Sampling Calorimeter & ROOT RDataFrame Analysis
+            kind: coding
+            stack: C++20, Geant4, ROOT RDataFrame
+            description: >-
+              Simulate a Lead + Liquid Argon sampling calorimeter bombarded with $10\text{ GeV}$ electrons and pions, stream energy deposits into ROOT TTree, and extract energy resolution $\sigma_E / E$.
+            deliverable: Containerized Geant4 C++ simulation + energy resolution scaling curve.
+
+capstones:
+  - id: cap-phys-hls4ml
+    title: Sub-Microsecond FPGA Jet/Trigger Classifier (hls4ml + CMS Open Data)
+    stack: Python, PyTorch/QKeras, hls4ml, Vitis HLS, CMS Open Data
+    goal: >-
+      Train a quantized MLP/GNN on collider jets, synthesize to FPGA RTL, and verify II=1 (25 ns LHC clock) latency vs. background rejection.
+    resume_signal: Direct fit for CERN ATLAS/CMS Level-1 Trigger, EP-ESE, and FPGA/ML accelerator teams.
+    modules_synthesized:
+      - phys-s2-particle
+      - phys-s3-trigger-daq
+    url: https://github.com/fastmachinelearning/hls4ml-tutorial
+
+  - id: cap-phys-digital-twin
+    title: End-to-End Silicon Detector Digital Twin (Geant4 + Allpix Squared + ACTS)
+    stack: C++20, Geant4, Allpix Squared, ROOT RDataFrame, ACTS
+    goal: >-
+      Simulate a multi-plane silicon pixel telescope in a 4 GeV beam with charge sharing, ADC digitization, and SEU bit-flips, then run Kalman-filter track reconstruction to extract spatial resolution.
+    resume_signal: Demonstrates full-stack simulation, physics modeling, and modern C++20 scientific computing.
+    modules_synthesized:
+      - phys-s1-semiconductors
+      - phys-s2-nuclear
+      - phys-s3-detectors
+      - phys-s3-hep-computing
+
+  - id: cap-phys-gpu-track
+    title: GPU-Accelerated Track Reconstruction or Lattice Optics Optimizer
+    stack: C++/CUDA, PyTorch Geometric (TrackML) or MAD-X/cpymad
+    goal: >-
+      Benchmark a GPU hit-graph + GNN track finder under HLT millisecond latency budgets, or build an automated closed-orbit/quadrupole optimizer simulating LHC injection optics errors.
+    resume_signal: Bridges CERN openlab / HLT reconstruction directly to NVIDIA/AMD GPU systems engineering.
+    modules_synthesized:
+      - phys-s3-accelerators
+      - phys-s3-hep-computing
+
+career_bridges:
+  - specialty: FPGA / RTL & Custom ASICs
+    key_prerequisites: E&M, Semiconductors, Radiation-Matter Interaction, Detector Physics
+    target_orgs:
+      - CERN EP-ESE (rad-hard ASICs, lpGBT, detector readout)
+      - ATLAS / CMS / LHCb / ALICE Level-1 Trigger Electronics
+    entry_pathways: CERN Technical Studentship (4–12 mo), CERN ORIGIN Graduate Programme
+  - specialty: Embedded Systems, RTOS & Controls
+    key_prerequisites: Classical Mechanics, E&M, Cryogenics/Stat Mech, Accelerator Optics
+    target_orgs:
+      - CERN BE-CSS (Beams Controls Software & Services)
+      - CERN SY-BI (Beam Instrumentation) & TE-MSC (Magnet Quench Protection)
+    entry_pathways: CERN Technical Studentship, CAS Accelerator School
+  - specialty: C++ / HPC, GPU & Distributed Systems
+    key_prerequisites: Special Relativity, Particle Physics, HEP Statistics, Monte Carlo
+    target_orgs:
+      - CERN IT Department & WLCG (Petabyte storage, HTCondor/Kubernetes)
+      - CERN openlab (Industry R&D with NVIDIA, Intel, Micron)
+      - HLT Reconstruction & Simulation Teams (ROOT, Geant4, ACTS)
+    entry_pathways: CERN openlab Summer Student Programme, CERN School of Computing (CSC), ORIGIN/QUEST
+  - specialty: Networking, Protocols & Precision Timing
+    key_prerequisites: Waves/Optics, Special Relativity (timing), Digital Signals
+    target_orgs:
+      - CERN BE-CEM / White Rabbit (sub-ns deterministic Ethernet)
+      - Experiment DAQ Event-Builder Networking
+    entry_pathways: CERN Technical Studentship, OHWR Open-Source Contributions

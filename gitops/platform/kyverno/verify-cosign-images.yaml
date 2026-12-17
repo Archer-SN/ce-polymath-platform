@@ -1,0 +1,30 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: verify-polymath-cosign-signatures
+  annotations:
+    policies.kyverno.io/title: Verify Cosign Signatures on CE Polymath Release Mirror Images
+    policies.kyverno.io/category: Software Supply Chain Security
+spec:
+  validationFailureAction: Enforce
+  background: false
+  webhookTimeoutSeconds: 15
+  rules:
+    - name: verify-ghcr-cosign-signature
+      match:
+        any:
+          - resources:
+              kinds:
+                - Pod
+              namespaces:
+                - polymath
+      verifyImages:
+        - imageReferences:
+            - "ghcr.io/your-org/ce-polymath-*"
+          attestors:
+            - entries:
+                - keys:
+                    publicKeys: |-
+                      -----BEGIN PUBLIC KEY-----
+                      REPLACE_WITH_YOUR_COSIGN_PUB_KEY_GENERATED_IN_BUILD_PLANE
+                      -----END PUBLIC KEY-----

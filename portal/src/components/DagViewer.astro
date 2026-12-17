@@ -1,0 +1,337 @@
+---
+import type { Discipline } from "../lib/curriculum";
+import { getModuleIndex } from "../lib/curriculum";
+import ModuleCard from "./ModuleCard.astro";
+
+interface Props {
+  discipline: Discipline;
+}
+
+const { discipline } = Astro.props;
+const globalIndex = getModuleIndex();
+
+interface DagNode {
+  id: string;
+  code: string;
+  label: string;
+  stage: number;
+  external: boolean;
+  disciplineId: string;
+  disciplineTitle: string;
+}
+
+interface DagEdge {
+  source: string;
+  target: string;
+}
+
+const nodeMap = new Map<string, DagNode>();
+const edges: DagEdge[] = [];
+const allModules = discipline.stages.flatMap((st) => st.modules);
+
+for (const stage of discipline.stages) {
+  for (const mod of stage.modules) {
+    nodeMap.set(mod.id, {
+      id: mod.id,
+      code: mod.code,
+      label: `${mod.code}\n${mod.title}`,
+      stage: stage.number,
+      external: false,
+      disciplineId: discipline.id,
+      disciplineTitle: discipline.title,
+    });
+  }
+}
+
+for (const stage of discipline.stages) {
+  for (const mod of stage.modules) {
+    for (const prereqId of mod.prerequisites) {
+      if (!nodeMap.has(prereqId)) {
+        const ext = globalIndex.get(prereqId);
+        if (ext) {
+          nodeMap.set(prereqId, {
+            id: ext.module.id,
+            code: ext.module.code,
+            label: `${ext.module.code} (${ext.discipline.id})\n${ext.module.title}`,
+            stage: -1,
+            external: true,
+            disciplineId: ext.discipline.id,
+            disciplineTitle: ext.discipline.title,
+          });
+        }
+      }
+      if (nodeMap.has(prereqId)) {
+        edges.push({ source: prereqId, target: mod.id });
+      }
+    }
+  }
+}
+
+const graphData = {
+  nodes: Array.from(nodeMap.values()),
+  edges,
+  disciplineId: discipline.id,
+  defaultModuleId: allModules[0]?.id ?? "",
+};
+---
+
+<section class="dag-workspace no-print">
+  <!-- Left: Interactive Cytoscape DAG -->
+  <div class="card dag-pane">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.65rem;">
+      <div>
+        <div class="section-label" style="margin:0;">Prerequisite DAG</div>
+        <div id="dag-status" style="font-size:0.8rem;color:var(--subtext0);margin-top:0.1rem;">
+          Click any node to inspect its full courses, books & labs on the right.
+        </div>
+      </div>
+      <div style="display:flex;gap:0.4rem;">
+        <button id="dag-reset" class="btn" type="button">Reset</button>
+        <button id="dag-fit" class="btn" type="button">Fit</button>
+      </div>
+    </div>
+
+    <div
+      id="dag-canvas"
+      data-graph={JSON.stringify(graphData)}
+      style="flex:1;min-height:480px;width:100%;border-radius:8px;border:1px solid var(--border);background:var(--crust);"
+    ></div>
+  </div>
+
+  <!-- Right: Live Module Inspector Drawer (Zero Page Scrolling!) -->
+  <aside class="card inspector-pane" aria-label="Module Inspector">
+    <div id="inspector-external-notice" style="display:none;padding:0.75rem;border-radius:8px;background:var(--base);border:1px solid var(--border);margin-bottom:0.75rem;">
+      <div class="section-label" style="margin-top:0;">Cross-Discipline Prerequisite</div>
+      <p id="inspector-external-text" style="margin:0.25rem 0 0.6rem;font-size:0.88rem;color:var(--subtext1);"></p>
+      <a id="inspector-external-link" href="#" class="btn btn-primary">Open Discipline →</a>
+    </div>
+
+    {allModules.map((mod) => (
+      <ModuleCard module={mod} disciplineId={discipline.id} mode="panel" />
+    ))}
+  </aside>
+</section>
+
+<script>
+  import cytoscape from "cytoscape";
+  import dagre from "cytoscape-dagre";
+
+  cytoscape.use(dagre);
+
+  const container = document.getElementById("dag-canvas");
+  if (container) {
+    const payload = JSON.parse(container.getAttribute("data-graph") || "{}");
+    const statusEl = document.getElementById("dag-status");
+    const extNotice = document.getElementById("inspector-external-notice");
+    const extText = document.getElementById("inspector-external-text");
+    const extLink = document.getElementById("inspector-external-link") as HTMLAnchorElement | null;
+
+    const getCss = (v: string) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+    const buildStyle = (): cytoscape.StylesheetStyle[] => {
+      const surface = getCss("--surface0") || "#313244";
+      const mantle = getCss("--mantle") || "#181825";
+      const text = getCss("--text") || "#cdd6f4";
+      const subtext = getCss("--subtext0") || "#a6adc8";
+      const mauve = getCss("--mauve") || "#cba6f7";
+      const blue = getCss("--blue") || "#89b4fa";
+      const teal = getCss("--teal") || "#94e2d5";
+      const green = getCss("--green") || "#a6e3a1";
+      const overlay = getCss("--overlay0") || "#6c7086";
+
+      return [
+        {
+          selector: "node",
+          style: {
+            "background-color": surface,
+            "border-color": blue,
+            "border-width": 1.5,
+            color: text,
+            label: "data(label)",
+            "text-wrap": "wrap",
+            "text-max-width": "170px",
+            "font-size": "10px",
+            "font-family": "JetBrains Mono, monospace",
+            "text-valign": "center",
+            "text-halign": "center",
+            shape: "round-rectangle",
+            width: "182px",
+            height: "50px",
+            padding: "6px",
+          },
+        },
+        {
+          selector: "node[?external]",
+          style: {
+            "background-color": mantle,
+            "border-style": "dashed",
+            "border-color": subtext,
+            color: subtext,
+          },
+        },
+        {
+          selector: "node.completed",
+          style: {
+            "border-color": green,
+            "border-width": 2.5,
+          },
+        },
+        {
+          selector: "edge",
+          style: {
+            width: 1.5,
+            "line-color": overlay,
+            "target-arrow-color": overlay,
+            "target-arrow-shape": "triangle",
+            "curve-style": "bezier",
+            opacity: 0.72,
+          },
+        },
+        {
+          selector: ".faded",
+          style: { opacity: 0.2 },
+        },
+        {
+          selector: "node.selected-focus",
+          style: {
+            "border-color": mauve,
+            "border-width": 3,
+            "background-color": mantle,
+          },
+        },
+        {
+          selector: "node.upstream",
+          style: { "border-color": mauve, "border-width": 2.3 },
+        },
+        {
+          selector: "edge.upstream",
+          style: { "line-color": mauve, "target-arrow-color": mauve, width: 2.4, opacity: 1 },
+        },
+        {
+          selector: "node.downstream",
+          style: { "border-color": teal, "border-width": 2.3 },
+        },
+        {
+          selector: "edge.downstream",
+          style: { "line-color": teal, "target-arrow-color": teal, width: 2.4, opacity: 1 },
+        },
+      ];
+    };
+
+    const elements: cytoscape.ElementDefinition[] = [
+      ...payload.nodes.map((n: any) => ({ data: n })),
+      ...payload.edges.map((e: any) => ({
+        data: { id: `${e.source}__${e.target}`, source: e.source, target: e.target },
+      })),
+    ];
+
+    const cy = cytoscape({
+      container,
+      elements,
+      style: buildStyle(),
+      layout: {
+        name: "dagre",
+        rankDir: "TB",
+        nodeSep: 28,
+        rankSep: 46,
+        padding: 18,
+      } as any,
+      minZoom: 0.35,
+      maxZoom: 2.2,
+    });
+
+    const showInspectorPanel = (moduleId: string, externalInfo?: { code: string; disciplineId: string; disciplineTitle: string }) => {
+      document.querySelectorAll<HTMLElement>(".module-panel-item").forEach((el) => {
+        el.style.display = el.getAttribute("data-panel-module-id") === moduleId ? "block" : "none";
+      });
+
+      if (externalInfo && extNotice && extText && extLink) {
+        extNotice.style.display = "block";
+        extText.textContent = `${externalInfo.code} belongs to the ${externalInfo.disciplineTitle} discipline.`;
+        extLink.href = `/disciplines/${externalInfo.disciplineId}/#${moduleId}`;
+        extLink.textContent = `Open ${externalInfo.disciplineTitle} →`;
+      } else if (extNotice) {
+        extNotice.style.display = "none";
+      }
+
+      const pane = document.querySelector(".inspector-pane");
+      if (pane) pane.scrollTop = 0;
+    };
+
+    const focusNode = (id: string) => {
+      const node = cy.getElementById(id);
+      if (!node || node.length === 0) return;
+
+      const upstream = node.predecessors();
+      const downstream = node.successors();
+      cy.elements().addClass("faded").removeClass("selected-focus upstream downstream");
+      node.removeClass("faded").addClass("selected-focus");
+      upstream.removeClass("faded").addClass("upstream");
+      downstream.removeClass("faded").addClass("downstream");
+
+      const d = node.data();
+      if (statusEl) {
+        statusEl.innerHTML = `<strong>${d.code}</strong> · ${upstream.nodes().length} upstream prereq(s) · unlocks ${downstream.nodes().length} module(s)`;
+      }
+      if (d.external) {
+        showInspectorPanel("", {
+          code: d.code,
+          disciplineId: d.disciplineId,
+          disciplineTitle: d.disciplineTitle,
+        });
+      } else {
+        showInspectorPanel(d.id);
+      }
+    };
+
+    const syncCompleted = () => {
+      const state = (window as any).polymathProgress?.read?.() || { modules: {} };
+      cy.nodes().forEach((node) => {
+        if (state.modules?.[node.id()]) node.addClass("completed");
+        else node.removeClass("completed");
+      });
+    };
+    syncCompleted();
+
+    const clearHighlight = () => {
+      cy.elements().removeClass("faded selected-focus upstream downstream");
+      if (statusEl) statusEl.textContent = "Click any node to inspect its full courses, books & labs on the right.";
+    };
+
+    cy.on("tap", "node", (evt) => focusNode(evt.target.id()));
+    cy.on("tap", (evt) => {
+      if (evt.target === cy) clearHighlight();
+    });
+
+    // Clicking prerequisite chip inside Inspector switches focus immediately
+    document.querySelectorAll(".inspect-module-trigger").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.getAttribute("data-target-module");
+        if (targetId) focusNode(targetId);
+      });
+    });
+
+    // Initial selection: URL hash if present, else first module
+    const hashId = window.location.hash.replace(/^#/, "");
+    const initialId = hashId && cy.getElementById(hashId).length > 0 ? hashId : payload.defaultModuleId;
+    if (initialId) {
+      showInspectorPanel(initialId);
+      if (hashId) focusNode(hashId);
+    }
+
+    document.getElementById("dag-reset")?.addEventListener("click", clearHighlight);
+    document.getElementById("dag-fit")?.addEventListener("click", () => cy.fit(undefined, 18));
+
+    window.addEventListener("polymath:tab-changed", (e: any) => {
+      if (e.detail?.tab === "graph") {
+        cy.resize();
+        cy.fit(undefined, 18);
+      }
+    });
+    window.addEventListener("polymath:progress-changed", syncCompleted);
+    window.addEventListener("polymath:theme-changed", () => {
+      cy.style(buildStyle());
+      syncCompleted();
+    });
+  }
+</script>
