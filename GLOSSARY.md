@@ -5,7 +5,7 @@ A curated, graduate-and-industry-grade curriculum portal for advanced computer e
 ## Curriculum Domain
 
 **Discipline**:
-A top-level field of study in the curriculum (such as Physics, Computer Engineering, Infrastructure Internals, Philosophy, Economics, or International Relations).
+A top-level field of study in the curriculum (such as Physics, Computer Engineering, Quantum Computing, Infrastructure Internals, Philosophy, Economics, or International Relations).
 _Avoid_: Subject, category, topic, track
 
 **Stage**:

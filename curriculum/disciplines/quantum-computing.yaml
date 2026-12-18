@@ -1,0 +1,362 @@
+id: quantum-computing
+title: Quantum Computing & Fault-Tolerant Systems
+subtitle: From Hilbert Spaces & QSVT to Surface Codes, FPGA Cryo-Control & GPU Quantum Simulation
+category: stem
+status: flagship
+accent: mauve
+summary: >-
+  A rigorous 4-stage Quantum Computing roadmap built specifically for Computer Engineers—bridging linear algebra and quantum mechanics to quantum algorithms (QPE, Shor, QSVT), fault-tolerant surface/qLDPC error correction, superconducting/trapped-ion FPGA control electronics, quantum compilers, and CUDA/GPU tensor-network simulation.
+target_audience: >-
+  Advanced Computer Engineering students and Master's/PhD applicants targeting NVIDIA (CUDA-Q / cuQuantum), CERN Quantum Technology Initiative (QTI), ETH Zürich, Google Quantum AI, IBM Quantum, Riverlane, and quantum hardware/compiler startups.
+
+stages:
+  - id: qc-stage-0
+    number: 0
+    title: Stage 0 — Quantum Information & Computational Complexity Foundations
+    summary: >-
+      Formalizes qubits, mixed states, entanglement, noisy quantum channels, and quantum complexity classes ($\text{BQP}$, $\text{QMA}$) before touching circuit frameworks.
+    modules:
+      - id: qc-s0-hilbert-qubits
+        code: QC-0.1
+        title: Qubits, Density Matrices, Entanglement & Open Quantum Systems
+        why_it_matters: >-
+          Real quantum hardware never stays in pure states—density operators ($\rho$), partial traces, Kraus noise channels ($T_1$/$T_2$ decoherence), and von Neumann entropy govern every error budget and fidelity benchmark.
+        prerequisites:
+          - phys-s0-linalg-hilbert
+          - phys-s1-qm
+        courses:
+          - title: Caltech Physics 219 / CS 219 — Quantum Computation (Lecture Notes)
+            institution: Caltech
+            instructor: John Preskill
+            url: https://www.preskill.caltech.edu/ph219/
+            note: Legendary primary-source lecture notes covering foundations, channels, and error correction.
+          - title: MIT 8.370 / 18.435 — Quantum Information Science I
+            institution: MIT
+            instructor: Isaac Chuang & Aram Harrow
+            url: https://ocw.mit.edu/courses/8-370x-quantum-information-science-i-spring-2018/
+        books:
+          - tier: intuitive
+            title: Quantum Computing for Everyone
+            author: Chris Bernhardt
+          - tier: standard
+            title: Quantum Computation and Quantum Information (10th Anniversary Ed.)
+            author: Michael A. Nielsen & Isaac L. Chuang
+            note: Canonical bible of quantum information science ("Mike & Ike").
+          - tier: advanced
+            title: Quantum Information Theory (2nd Ed.)
+            author: Mark M. Wilde
+            url: https://arxiv.org/abs/1106.1445
+        labs:
+          - title: Density-Matrix Open-System Simulator & Kraus Decoherence Benchmarker
+            kind: coding
+            stack: C++20 (Eigen) / Python (NumPy)
+            description: >-
+              Implement a density-matrix simulator from scratch supporting arbitrary 1- and 2-qubit unitaries, partial trace, entanglement entropy $S(\rho_A) = -\text{Tr}(\rho_A \log_2 \rho_A)$, amplitude/phase damping Kraus channels, and CHSH Bell-inequality decay vs. noise rate.
+            deliverable: Unit-tested simulator verified against analytical Bloch-sphere $T_1$/$T_2$ relaxation curves.
+        cross_domain_bridge: >-
+          Extends Physics Stage 1 Quantum Mechanics into tensor-product Hilbert spaces ($\mathcal{H}^{\otimes n}$) and connects directly to Philosophy's quantum foundations (Bell-CHSH).
+
+      - id: qc-s0-complexity
+        code: QC-0.2
+        title: Quantum Circuits, Query Complexity & Complexity Classes ($\text{BQP}$, $\text{QMA}$)
+        why_it_matters: >-
+          Understanding universal gate sets (Clifford+$T$), Solovay-Kitaev decomposition, oracle lower bounds, and where exponential speedups actually exist separates rigorous engineers from quantum hype.
+        prerequisites:
+          - qc-s0-hilbert-qubits
+          - ce-s0-perf-modeling
+        courses:
+          - title: UT Austin CS 378 — Quantum Information Science Lecture Notes
+            institution: University of Texas at Austin
+            instructor: Scott Aaronson
+            url: https://www.scottaaronson.com/qclec.pdf
+          - title: UC Berkeley CS 191 — Quantum Mechanics and Quantum Computation
+            institution: UC Berkeley
+            instructor: Umesh Vazirani
+            url: https://people.eecs.berkeley.edu/~vazirani/quantum.html
+        books:
+          - tier: intuitive
+            title: Quantum Computing Since Democritus
+            author: Scott Aaronson
+          - tier: advanced
+            title: Classical and Quantum Computation
+            author: Alexei Yu. Kitaev, Alexander H. Shen & Mikhail N. Vyalyi
+        labs:
+          - title: High-Performance AVX2/OpenMP Statevector Engine with Gate Fusion
+            kind: coding
+            stack: C++20, OpenMP, AVX2 SIMD
+            description: >-
+              Build a 24–28 qubit statevector simulator in C++20 applying single- and two-qubit gates via bit-indexed cache-blocked loops, then add 2-qubit gate fusion to cut DRAM traffic and benchmark against Roofline memory bandwidth.
+            deliverable: Scaling benchmark ($n = 16\text{ to }26$ qubits) reporting GB/s memory roof utilization.
+
+  - id: qc-stage-1
+    number: 1
+    title: Stage 1 — Core Quantum Algorithms & Grand Unification (QSVT)
+    summary: >-
+      Covers canonical quantum speedups (QFT, Phase Estimation, Shor, Grover) and modern algorithmic frameworks (Hamiltonian simulation, QSP, and Quantum Singular Value Transformation).
+    modules:
+      - id: qc-s1-algorithms
+        code: QC-1.1
+        title: QFT, Quantum Phase Estimation, Shor's Algorithm & Amplitude Amplification
+        why_it_matters: >-
+          Quantum Phase Estimation (QPE) and amplitude amplification are the core subroutines inside factoring, quantum chemistry ground-state solvers, and Monte Carlo speedups.
+        prerequisites:
+          - qc-s0-hilbert-qubits
+          - qc-s0-complexity
+        courses:
+          - title: MIT OCW 18.435J — Quantum Computation
+            institution: MIT
+            instructor: Peter Shor
+            url: https://ocw.mit.edu/courses/18-435j-quantum-computation-fall-2003/
+          - title: CMU 15-859BB — Quantum Computation and Information
+            institution: Carnegie Mellon University
+            instructor: Ryan O'Donnell
+            url: https://www.cs.cmu.edu/~odonnell/quantum18/
+        books:
+          - tier: standard
+            title: "Quantum Computing: Lecture Notes (arXiv:1907.09415)"
+            author: Ronald de Wolf
+            url: https://arxiv.org/abs/1907.09415
+          - tier: standard
+            title: Quantum Computation and Quantum Information (Ch. 4–6)
+            author: Michael A. Nielsen & Isaac L. Chuang
+        papers:
+          - title: "Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer"
+            authors: Peter W. Shor
+            year: 1997
+            venue: SIAM J. Comput.
+            url: https://arxiv.org/abs/quant-ph/9508027
+        labs:
+          - title: Exact QPE Eigenvalue Estimator & Modular Exponentiation Shor Circuit
+            kind: coding
+            stack: Python / C++20, Qiskit or Custom Statevector Engine
+            description: >-
+              Implement Quantum Fourier Transform, controlled-unitary QPE, and Beauregard-style modular arithmetic to factor small composites ($N=15, 21$) and measure phase precision scaling vs. ancilla count $t$.
+            deliverable: Reproducible gate-count ($T$-count and CNOT depth) resource estimation table.
+
+      - id: qc-s1-qsvt
+        code: QC-1.2
+        title: Hamiltonian Simulation, Trotterization, QSP & QSVT
+        why_it_matters: >-
+          Simulating quantum many-body dynamics ($e^{-iHt}$) is the highest-confidence killer application of fault-tolerant quantum computers; Quantum Singular Value Transformation (QSVT) unifies search, phase estimation, linear systems, and simulation in one framework.
+        prerequisites:
+          - qc-s1-algorithms
+          - phys-s1-qm
+        courses:
+          - title: UC Berkeley Math 275 — Quantum Algorithms for Scientific Computation
+            institution: UC Berkeley
+            instructor: Lin Lin
+            url: https://arxiv.org/abs/2201.08309
+          - title: ETH Zürich — Quantum Information Theory
+            institution: ETH Zürich
+            instructor: Renato Renner
+            url: https://itp.phys.ethz.ch/education/fs23/qit.html
+        books:
+          - tier: advanced
+            title: Lecture Notes on Quantum Algorithms for Scientific Computation
+            author: Lin Lin
+            url: https://arxiv.org/abs/2201.08309
+        papers:
+          - title: "Grand Unification of Quantum Algorithms (QSVT Tutorial)"
+            authors: John M. Martyn, Zane M. Rossi, Andrew K. Tan & Isaac L. Chuang
+            year: 2021
+            venue: PRX Quantum
+            url: https://arxiv.org/abs/2105.02859
+        labs:
+          - title: Trotter-Suzuki vs. Quantum Signal Processing (QSP) Benchmark on 1D Ising Chain
+            kind: simulation
+            stack: Python, SciPy, NumPy
+            description: >-
+              Simulate real-time evolution $e^{-iHt}$ of a 1D transverse-field Ising spin chain using 1st/2nd-order Trotter-Suzuki product formulas and compare operator-norm error and circuit depth against QSP polynomial approximations.
+            deliverable: Convergence plot verifying $\mathcal{O}(t^2/r)$ vs. $\mathcal{O}(t^3/r^2)$ scaling and QSP phase-angle synthesis.
+
+  - id: qc-stage-2
+    number: 2
+    title: Stage 2 — Quantum Error Correction, Fault Tolerance & Hardware Control
+    summary: >-
+      Tackles the central engineering bottleneck of scalable quantum computing: stabilizer/surface/qLDPC codes, real-time syndrome decoding, and cryogenic/FPGA qubit control stacks.
+    modules:
+      - id: qc-s2-qec
+        code: QC-2.1
+        title: Stabilizer Codes, Surface Codes & Quantum LDPC Fault Tolerance
+        why_it_matters: >-
+          Physical two-qubit gate error rates ($\sim 10^{-3}$) cannot run deep algorithms without logical qubits achieving $10^{-12}$ error rates via topological surface codes, magic-state distillation, and real-time decoders.
+        prerequisites:
+          - qc-s0-hilbert-qubits
+          - qc-s1-algorithms
+          - phys-s0-hep-stats
+        courses:
+          - title: Surviving as a Quantum Computer in a Classical World (Textbook & Lectures)
+            institution: University of Maryland / Perimeter Institute
+            instructor: Daniel Gottesman
+            url: https://www.cs.umd.edu/class/spring2024/cmsc858G/
+          - title: Caltech Ph219 Ch. 7 — Quantum Error Correction
+            institution: Caltech
+            instructor: John Preskill
+            url: https://www.preskill.caltech.edu/ph219/
+        books:
+          - tier: standard
+            title: "Quantum Error Correction for Quantum Memories (Rev. Mod. Phys.)"
+            author: Barbara M. Terhal
+            url: https://arxiv.org/abs/1302.3428
+          - tier: advanced
+            title: "Surviving as a Quantum Computer in a Classical World"
+            author: Daniel Gottesman
+            url: https://www.cs.umd.edu/class/spring2024/cmsc858G/
+        papers:
+          - title: "Surface Codes: Towards Practical Large-Scale Quantum Computation"
+            authors: Austin G. Fowler, Matteo Mariantoni, John M. Martinis & Andrew N. Cleland
+            year: 2012
+            venue: Physical Review A
+            url: https://arxiv.org/abs/1208.0928
+          - title: "Quantum Error Correction Below the Surface Code Threshold"
+            authors: Google Quantum AI and Collaborators
+            year: 2025
+            venue: Nature
+            url: https://arxiv.org/abs/2408.13687
+        labs:
+          - title: Rotated Surface Code Threshold Simulation & MWPM Decoder Benchmark
+            kind: simulation
+            stack: Python, Stim (Clifford Simulator), PyMatching
+            description: >-
+              Simulate distance $d = 3, 5, 7, 9$ rotated surface codes under circuit-level depolarizing noise using Stim, decode syndromes with Minimum-Weight Perfect Matching (PyMatching), and extract the empirical error-correction threshold $p_{\text{th}} \approx 0.7\text{--}1\%$.
+            deliverable: Logical vs. physical error-rate crossing plot + decoding latency histogram.
+            url: https://github.com/quantumlib/Stim
+
+      - id: qc-s2-hardware-control
+        code: QC-2.2
+        title: Physical Qubit Modalities, Cryo-CMOS & FPGA Real-Time Control Systems
+        why_it_matters: >-
+          Superconducting transmons operate at $15\text{ mK}$ with $4\text{--}8\text{ GHz}$ microwave pulses and require sub-microsecond FPGA readout & syndrome-decoding feedback loops—pure Computer Engineering meets experimental physics.
+        prerequisites:
+          - phys-s1-em
+          - phys-s1-semiconductors
+          - ce-s1-rtl-fpga
+          - qc-s0-hilbert-qubits
+        courses:
+          - title: QuTech Academy (TU Delft) — Quantum Hardware & Control Architecture
+            institution: TU Delft / QuTech
+            url: https://www.qutechacademy.nl/
+          - title: ETH Zürich Quantum Device Lab — Superconducting Circuits Publications & Lectures
+            institution: ETH Zürich
+            instructor: Andreas Wallraff
+            url: https://qudev.phys.ethz.ch/
+        books:
+          - tier: standard
+            title: "A Quantum Engineer's Guide to Superconducting Qubits"
+            author: Philip Krantz, Morten Kjaergaard, Fei Yan, Terry P. Orlando, Simon Gustavsson & William D. Oliver
+            url: https://arxiv.org/abs/1904.06560
+          - tier: advanced
+            title: "Circuit Quantum Electrodynamics (Rev. Mod. Phys.)"
+            author: Alexandre Blais, Arne L. Grimsmo, S. M. Girvin & Andreas Wallraff
+            url: https://arxiv.org/abs/2005.12667
+        labs:
+          - title: Digital IQ Readout Demodulator & Deterministic Pulse Sequencer in SystemVerilog
+            kind: hardware
+            stack: SystemVerilog, Verilator, Python (DSP verification)
+            description: >-
+              Design a fixed-point IQ digital down-converter, matched filter discriminator for dispersive qubit readout, and deterministic cycle-accurate AWG pulse sequencer in SystemVerilog verified in Verilator under a $<500\text{ ns}$ feedback latency budget.
+            deliverable: Synthesizable RTL module + Verilator timing/fidelity verification testbench.
+        cross_domain_bridge: >-
+          Directly mirrors CERN's Level-1 FPGA trigger and RF cavity electronics (Physics 3.3 & CE 1.3)—identical low-latency DSP, high-speed transceivers, and cryogenic thermal engineering.
+
+  - id: qc-stage-3
+    number: 3
+    title: Stage 3 — Quantum Compilers, GPU Tensor Networks & Hybrid HPC-QPU Systems
+    summary: >-
+      Where Computer Engineering shines hardest in industry today: transpilation/routing compilers, ZX-calculus optimization, CUDA/GPU tensor-network simulation, and hybrid HPC-Quantum orchestration.
+    modules:
+      - id: qc-s3-compilers-gpu
+        code: QC-3.1
+        title: Quantum Compilers, Qubit Routing (ZX-Calculus/MLIR) & GPU Tensor-Network Simulation
+        why_it_matters: >-
+          Turning logical circuits into hardware-native pulses demands topology-aware SWAP routing, $T$-count reduction via ZX-calculus, QIR/MLIR compiler passes, and multi-GPU cuQuantum/CUDA-Q simulation.
+        prerequisites:
+          - qc-s1-qsvt
+          - qc-s2-qec
+          - ce-s2-gpu-parallel
+          - ce-s2-compilers-mlsys
+        courses:
+          - title: NVIDIA CUDA-Q & cuQuantum Academic Training Curriculum
+            institution: NVIDIA
+            url: https://nvidia.github.io/cuda-quantum/latest/
+          - title: CERN Quantum Technology Initiative (QTI) Seminars & openlab Quantum Lectures
+            institution: CERN QTI
+            url: https://quantum.cern/
+        books:
+          - tier: intuitive
+            title: "ZX-Calculus for the Working Quantum Computer Scientist"
+            author: John van de Wetering
+            url: https://arxiv.org/abs/2012.13966
+          - tier: standard
+            title: NVIDIA cuQuantum & CUDA-Q Technical Architecture Guides
+            author: NVIDIA
+            url: https://docs.nvidia.com/cuda/cuquantum/latest/
+        papers:
+          - title: "Tackling the Qubit Mapping Problem for NISQ-Era Quantum Devices (SABRE)"
+            authors: Gushu Li, Yufei Ding & Yuan Xie
+            year: 2019
+            venue: ASPLOS
+            url: https://arxiv.org/abs/1809.02573
+        labs:
+          - title: SABRE Topology-Aware Qubit Router + CUDA Statevector/Tensor-Network Kernel
+            kind: coding
+            stack: C++20, CUDA / PyTorch / CUDA-Q, Nsight Compute
+            description: >-
+              Implement a SABRE heuristic SWAP router targeting a heavy-hex coupling map to minimize two-qubit gate overhead, and build a custom CUDA batched statevector/contraction kernel benchmarked against NVIDIA cuStateVec on Google Colab/GPU.
+            deliverable: Compiler pass benchmark (CNOT depth reduction) + GPU roofline throughput report.
+        cross_domain_bridge: >-
+          Unifies GPU/CUDA kernel optimization (CE 2.2), LLVM/MLIR compiler design (CE 2.3), and CERN QTI's hybrid classical-quantum supercomputing architecture.
+
+capstones:
+  - id: cap-qc-cuda-sim
+    title: GPU-Accelerated Statevector & Tensor-Network Quantum Circuit Simulator
+    stack: C++20, CUDA, OpenMP, Nsight Compute, CUDA-Q / cuQuantum
+    goal: >-
+      Build a gate-fused CUDA statevector simulator with optional MPS (Matrix Product State) tensor-network backend for low-entanglement 50+ qubit circuits, profiled against NVIDIA cuStateVec.
+    resume_signal: Direct bullseye for NVIDIA cuQuantum / CUDA-Q, AMD HPC, and CERN openlab Quantum Computing internships.
+    modules_synthesized:
+      - qc-s0-complexity
+      - qc-s1-algorithms
+      - qc-s3-compilers-gpu
+
+  - id: cap-qc-fpga-decoder
+    title: Sub-Microsecond Hardware Surface-Code Syndrome Decoder (Stim + SystemVerilog FPGA)
+    stack: Python (Stim, PyMatching), SystemVerilog, Verilator, cocotb
+    goal: >-
+      Implement a Union-Find or pipelined local-matching surface-code decoder in SystemVerilog targeting a $<1\ \mu\text{s}$ per-round decoding budget (matching transmon $1\ \mu\text{s}$ QEC cycle times) and validate logical error rates against Stim.
+    resume_signal: Standout artifact for Riverlane, Google Quantum AI, ETH Zürich QuDev, and CERN EP-ESE FPGA teams.
+    modules_synthesized:
+      - qc-s2-qec
+      - qc-s2-hardware-control
+
+  - id: cap-qc-compiler-qsvt
+    title: MLIR/ZX-Calculus Quantum Transpiler Pass & QSVT Resource Estimator
+    stack: C++20 / Python, PyZX, CUDA-Q, Qiskit
+    goal: >-
+      Build a compiler pipeline that takes high-level QSVT/Hamiltonian simulation circuits, reduces $T$-count via ZX-calculus spider fusion, maps to physical heavy-hex topologies via SABRE, and outputs fault-tolerant physical qubit + runtime estimates.
+    resume_signal: Proves compiler-systems depth applicable to both quantum software stacks and classical LLVM/MLIR roles.
+    modules_synthesized:
+      - qc-s1-qsvt
+      - qc-s2-qec
+      - qc-s3-compilers-gpu
+
+career_bridges:
+  - specialty: Quantum Simulation, GPU Acceleration & Compilers
+    key_prerequisites: CUDA/GPU Architecture, Compilers/MLIR, QSVT, Tensor Networks
+    target_orgs:
+      - NVIDIA (CUDA-Q, cuQuantum, Hybrid HPC-QPU Systems)
+      - CERN Quantum Technology Initiative (QTI) & CERN openlab
+      - IBM Quantum (Qiskit Compiler/Runtime) & Quantinuum (TKET)
+    entry_pathways: NVIDIA Systems/Quantum Internships, CERN openlab Summer Student Programme, Open-Source PRs to CUDA-Q / Qiskit / PyZX
+  - specialty: Quantum Control Electronics, FPGA & Cryo-CMOS
+    key_prerequisites: Digital Logic & SystemVerilog, E&M/RF Waveguides, Semiconductors, QEC Decoding
+    target_orgs:
+      - ETH Zürich Quantum Device Lab / QuTech Delft / Zurich Instruments
+      - Riverlane (Deltaflow Hardware QEC Decoders)
+      - Google Quantum AI & AWS Center for Quantum Computing (Hardware Control)
+    entry_pathways: MS/PhD Research Assistantships (ETH Zürich, TU Delft, MIT), Hardware/FPGA Engineering Internships
+  - specialty: Fault-Tolerant Architecture & QEC Systems
+    key_prerequisites: Stabilizer/Surface/qLDPC Codes, HEP/Applied Statistics, Distributed/Real-Time Systems
+    target_orgs:
+      - Google Quantum AI, PsiQuantum, Microsoft Azure Quantum, QuEra
+    entry_pathways: Graduate Research Fellowships, Stim/PyMatching Open-Source Research Artifacts

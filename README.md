@@ -12,7 +12,7 @@ A content-as-code curriculum portal and two-tier hybrid platform engineering sta
 
 | Path | Responsibility |
 | --- | --- |
-| `curriculum/` | Typed YAML curriculum data across 6 Disciplines + strict JSON Schema & DAG cycle validator |
+| `curriculum/` | Typed YAML curriculum data across 7 Disciplines + strict JSON Schema & DAG cycle validator |
 | `portal/` | Astro SSG Curriculum Portal (Catppuccin Mocha Mauve + Light/Print theme, interactive Cytoscape/dagre prerequisite DAG, KaTeX, `/architecture`, `/status`) |
 | `services/prober/` | Lightweight Go operational microservice (scheduled curated-link health prober, search API, Prometheus `/metrics`, `/healthz`) |
 | `infra/terraform/` | Modular Terraform IaC for CloudStack Runtime Cluster (4 vCPU / 8 GB k3s), GCP Stoppable Build VM (GitLab CE + Harbor), and Ephemeral GKE |
