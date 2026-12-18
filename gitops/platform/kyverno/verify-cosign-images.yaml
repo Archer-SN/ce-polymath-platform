@@ -20,7 +20,7 @@ spec:
                 - polymath
       verifyImages:
         - imageReferences:
-            - "ghcr.io/your-org/ce-polymath-*"
+            - "ghcr.io/archer-sn/ce-polymath-*"
           attestors:
             - entries:
                 - keys:

@@ -150,7 +150,7 @@ func (p *Prober) doRequest(ctx context.Context, method, rawURL string) (int, err
 	if err != nil {
 		return 0, err
 	}
-	req.Header.Set("User-Agent", "CE-Polymath-Prober/1.0 (+https://github.com/your-org/ce-polymath-platform)")
+	req.Header.Set("User-Agent", "CE-Polymath-Prober/1.0 (+https://github.com/Archer-SN/ce-polymath-platform)")
 	req.Header.Set("Accept", "text/html,application/pdf,*/*;q=0.8")
 
 	resp, err := p.client.Do(req)

@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/your-org/ce-polymath-platform.git
+    repoURL: https://github.com/Archer-SN/ce-polymath-platform.git
     targetRevision: main
     path: gitops/apps
   destination:
@@ -27,7 +27,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/your-org/ce-polymath-platform.git
+    repoURL: https://github.com/Archer-SN/ce-polymath-platform.git
     targetRevision: main
     path: gitops/platform
   destination:

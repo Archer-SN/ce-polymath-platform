@@ -23,7 +23,7 @@ FROM nginxinc/nginx-unprivileged:1.27-alpine AS runtime
 ARG GIT_SHA=dev
 LABEL org.opencontainers.image.title="ce-polymath-portal" \
       org.opencontainers.image.revision="${GIT_SHA}" \
-      org.opencontainers.image.source="https://github.com/your-org/ce-polymath-platform"
+      org.opencontainers.image.source="https://github.com/Archer-SN/ce-polymath-platform"
 
 COPY portal/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=builder /workspace/portal/dist /usr/share/nginx/html

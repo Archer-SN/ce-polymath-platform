@@ -15,7 +15,7 @@ FROM gcr.io/distroless/static-debian12:nonroot AS runtime
 ARG GIT_SHA=dev
 LABEL org.opencontainers.image.title="ce-polymath-prober" \
       org.opencontainers.image.revision="${GIT_SHA}" \
-      org.opencontainers.image.source="https://github.com/your-org/ce-polymath-platform"
+      org.opencontainers.image.source="https://github.com/Archer-SN/ce-polymath-platform"
 
 COPY --from=builder /out/prober /prober
 
