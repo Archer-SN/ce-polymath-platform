@@ -103,6 +103,7 @@ export interface CatalogUrlEntry {
 const DISCIPLINE_ORDER = [
   "physics",
   "computer-engineering",
+  "quantum-computing",
   "infrastructure-internals",
   "philosophy",
   "economics",
