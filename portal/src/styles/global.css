@@ -1,31 +1,37 @@
-/* CE Polymath Platform — Literary Editorial Design System (Warm Paper + Warm Charcoal) */
+/* CE Polymath Platform — Dark Souls Bonfire × BG3 / D&D Codex Design System */
 
 :root {
-  /* Warm Editorial Paper (Default Light) */
-  --paper: #faf8f5;
-  --paper-subtle: #f3efe8;
-  --paper-hover: #efeae0;
-  --paper-elevated: #ffffff;
+  /* BG3 Obsidian & Antique Gold Dark Fantasy (Default) */
+  --paper: #110f0d;
+  --paper-subtle: #181411;
+  --paper-hover: #211c17;
+  --paper-elevated: #1c1814;
 
-  --ink: #1c1a17;
-  --ink-secondary: #4a453c;
-  --ink-muted: #706a5f;
+  --ink: #ece4d4;
+  --ink-secondary: #cfc5b2;
+  --ink-muted: #9e917d;
 
-  --rule: #e5dfd5;
-  --rule-strong: #cfc7b9;
+  --rule: #2e261d;
+  --rule-strong: #4a3d2b;
 
-  /* Single restrained editorial accent: Warm Terracotta / Literary Rust */
-  --accent: #a64b2a;
-  --accent-hover: #86391d;
-  --accent-soft: rgba(166, 75, 42, 0.08);
-  --accent-rule: rgba(166, 75, 42, 0.42);
+  /* Antique Gold filigree */
+  --gold: #c9a45c;
+  --gold-bright: #e7c980;
+  --gold-soft: rgba(201, 164, 92, 0.14);
+  --gold-rule: rgba(201, 164, 92, 0.44);
 
-  /* Quiet completion sage */
-  --done: #2b6b4b;
-  --done-soft: rgba(43, 107, 75, 0.09);
+  /* Bonfire Ember accent */
+  --accent: #d97834;
+  --accent-hover: #f09552;
+  --accent-soft: rgba(217, 120, 52, 0.14);
+  --accent-rule: rgba(217, 120, 52, 0.48);
+
+  /* Arcane Sage completion */
+  --done: #5aa378;
+  --done-soft: rgba(90, 163, 120, 0.14);
 
   /* Typography */
-  --font-display: "Newsreader", "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-display: "Cinzel", "Source Serif 4", Georgia, "Times New Roman", serif;
   --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -47,26 +53,32 @@
   --prose-leading: 1.78;
 }
 
-[data-theme="dark"] {
-  --paper: #171614;
-  --paper-subtle: #211f1c;
-  --paper-hover: #282521;
-  --paper-elevated: #25231f;
+/* Illuminated D&D Parchment (Light Toggle) */
+[data-theme="light"] {
+  --paper: #f6f1e6;
+  --paper-subtle: #ede4d2;
+  --paper-hover: #e5dac3;
+  --paper-elevated: #fbf8f1;
 
-  --ink: #eae4d9;
-  --ink-secondary: #c4bcae;
-  --ink-muted: #988f81;
+  --ink: #1f1a14;
+  --ink-secondary: #463c2f;
+  --ink-muted: #6c5f4d;
 
-  --rule: #2e2b26;
-  --rule-strong: #464139;
+  --rule: #ddd2bc;
+  --rule-strong: #c2b08f;
 
-  --accent: #df8e6e;
-  --accent-hover: #eba68a;
-  --accent-soft: rgba(223, 142, 110, 0.12);
-  --accent-rule: rgba(223, 142, 110, 0.45);
+  --gold: #967028;
+  --gold-bright: #75551a;
+  --gold-soft: rgba(150, 112, 40, 0.11);
+  --gold-rule: rgba(150, 112, 40, 0.42);
 
-  --done: #7cc49e;
-  --done-soft: rgba(124, 196, 158, 0.12);
+  --accent: #9c3d22;
+  --accent-hover: #7c2d17;
+  --accent-soft: rgba(156, 61, 34, 0.09);
+  --accent-rule: rgba(156, 61, 34, 0.42);
+
+  --done: #286646;
+  --done-soft: rgba(40, 102, 70, 0.1);
 }
 
 *,
@@ -120,8 +132,8 @@ h3,
 h4 {
   font-family: var(--font-display);
   color: var(--ink);
-  font-weight: 500;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  letter-spacing: 0.015em;
   line-height: 1.22;
 }
 
@@ -204,16 +216,16 @@ pre code {
 
 .brand {
   font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--gold-bright);
   text-decoration: none;
   white-space: nowrap;
 }
 
 .brand:hover {
-  color: var(--accent);
+  color: var(--accent-hover);
   text-decoration: none;
 }
 
@@ -283,18 +295,18 @@ pre code {
   left: 0;
   width: min(640px, calc(100vw - 2rem));
   background: var(--paper-elevated);
-  border: 1px solid var(--rule-strong);
+  border: 1px solid var(--gold-rule);
   border-radius: 10px;
   padding: 1.25rem 1.4rem;
-  box-shadow: 0 18px 44px rgba(28, 26, 23, 0.12);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem 1.75rem;
   z-index: 60;
 }
 
-[data-theme="dark"] .nav-popover {
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+[data-theme="light"] .nav-popover {
+  box-shadow: 0 18px 44px rgba(31, 26, 20, 0.14);
 }
 
 @media (max-width: 680px) {
@@ -418,18 +430,23 @@ pre code {
 
 .btn-primary {
   background: var(--accent);
-  color: #faf8f5;
+  color: #110f0d;
   border-color: var(--accent);
+  font-weight: 600;
 }
 
 .btn-primary:hover {
   background: var(--accent-hover);
   border-color: var(--accent-hover);
-  color: #faf8f5;
+  color: #110f0d;
 }
 
-[data-theme="dark"] .btn-primary {
-  color: #171614;
+[data-theme="light"] .btn-primary {
+  color: #fbf8f1;
+}
+
+[data-theme="light"] .btn-primary:hover {
+  color: #fbf8f1;
 }
 
 /* ==========================================================================
@@ -1631,11 +1648,12 @@ pre code {
 .filter-chip.is-active {
   background: var(--accent);
   border-color: var(--accent);
-  color: #faf8f5;
+  color: #110f0d;
+  font-weight: 600;
 }
 
-[data-theme="dark"] .filter-chip.is-active {
-  color: #171614;
+[data-theme="light"] .filter-chip.is-active {
+  color: #fbf8f1;
 }
 
 .constellation-frame {
@@ -1676,11 +1694,24 @@ pre code {
 .const-edge.is-incoming {
   stroke: var(--accent);
   opacity: 0.95;
+  stroke-dasharray: 9 6;
+  animation: leyline-flow 1.4s linear infinite;
 }
 
 .const-edge.is-outgoing {
   stroke: var(--done);
   opacity: 0.95;
+  stroke-dasharray: 9 6;
+  animation: leyline-flow 1.4s linear infinite;
+}
+
+@keyframes leyline-flow {
+  from {
+    stroke-dashoffset: 30;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 .const-node {
@@ -2403,4 +2434,552 @@ pre code {
 .skill-node.is-done .skill-node-xp {
   color: var(--done);
   font-weight: 600;
+}
+
+/* ==========================================================================
+   Dark Souls Bonfire Hero, BG3 Filigree, Pixel-Art Sprites & XP Toasts
+   ========================================================================== */
+.bonfire-hero {
+  position: relative;
+  margin: 1.5rem 0 3.25rem;
+  border-radius: 10px;
+  overflow: hidden;
+  min-height: clamp(460px, 60vh, 580px);
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--gold-rule);
+  background: #110f0d;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(231, 201, 128, 0.14);
+}
+
+[data-theme="light"] .bonfire-hero {
+  box-shadow:
+    0 18px 46px rgba(31, 26, 20, 0.22),
+    inset 0 0 0 1px rgba(231, 201, 128, 0.24);
+}
+
+.bonfire-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.bonfire-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      95deg,
+      rgba(17, 15, 13, 0.94) 0%,
+      rgba(17, 15, 13, 0.84) 36%,
+      rgba(17, 15, 13, 0.42) 64%,
+      rgba(17, 15, 13, 0.18) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(17, 15, 13, 0.35) 0%,
+      rgba(17, 15, 13, 0) 26%,
+      rgba(17, 15, 13, 0.45) 100%
+    );
+  pointer-events: none;
+}
+
+.bonfire-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.bonfire-content {
+  position: relative;
+  z-index: 3;
+  padding: clamp(2.1rem, 4.5vw, 3.6rem);
+  max-width: 650px;
+  color: #ece4d4;
+}
+
+.bonfire-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: var(--meta-size);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #e7c980;
+  margin-bottom: 0.9rem;
+}
+
+.bonfire-diamond {
+  color: #d97834;
+  font-size: 0.8em;
+}
+
+.bonfire-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.6vw, 3.45rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.12;
+  margin: 0 0 1rem;
+  color: #f4ebd8;
+  text-shadow: 0 4px 26px rgba(0, 0, 0, 0.75), 0 0 36px rgba(217, 120, 52, 0.22);
+}
+
+.bonfire-lead {
+  font-family: var(--font-serif);
+  font-size: var(--prose-size);
+  line-height: 1.7;
+  color: #d8cebb;
+  margin: 0 0 1.7rem;
+  max-width: 54ch;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+}
+
+.bonfire-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-bottom: 1.9rem;
+}
+
+.btn-ember,
+.btn-gilded {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1.2rem;
+  border-radius: 5px;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 180ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.btn-ember {
+  background: linear-gradient(180deg, #e08338 0%, #b5571e 100%);
+  color: #fff6e4;
+  border: 1px solid #f0b36a;
+  box-shadow: 0 6px 22px rgba(217, 120, 52, 0.36), inset 0 1px 0 rgba(255, 240, 200, 0.35);
+}
+
+.btn-ember:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px rgba(217, 120, 52, 0.54), inset 0 1px 0 rgba(255, 240, 200, 0.45);
+  color: #fffaf0;
+  text-decoration: none;
+}
+
+.btn-gilded {
+  background: rgba(17, 15, 13, 0.68);
+  color: #e7c980;
+  border: 1px solid rgba(201, 164, 92, 0.62);
+  backdrop-filter: blur(4px);
+}
+
+.btn-gilded:hover {
+  background: rgba(201, 164, 92, 0.16);
+  border-color: #f0d797;
+  color: #fff0c7;
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.bonfire-progress-strip {
+  padding-top: 1.05rem;
+  border-top: 1px solid rgba(201, 164, 92, 0.32);
+  max-width: 560px;
+}
+
+.bonfire-progress-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  font-family: var(--font-sans);
+  font-size: var(--meta-size);
+  margin-bottom: 0.55rem;
+}
+
+.hero-level-badge {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #e7c980;
+}
+
+.hero-progress-text {
+  color: #c7bba5;
+}
+
+.bonfire-progress-track {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 240, 210, 0.14);
+  overflow: hidden;
+  border: 1px solid rgba(201, 164, 92, 0.25);
+}
+
+.bonfire-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #c9a45c 0%, #f09552 100%);
+  box-shadow: 0 0 12px rgba(240, 149, 82, 0.6);
+  transition: width 320ms ease;
+}
+
+/* Dark Souls "BONFIRE LIT" Fade Banner */
+.bonfire-lit-banner {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  background: radial-gradient(circle at center, rgba(17, 15, 13, 0.88) 0%, rgba(17, 15, 13, 0.64) 60%, rgba(17, 15, 13, 0.42) 100%);
+  opacity: 0;
+  transition: opacity 420ms ease;
+  cursor: pointer;
+}
+
+.bonfire-lit-banner.is-visible {
+  opacity: 1;
+}
+
+.bonfire-lit-rule {
+  width: min(520px, 82%);
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, #e7c980 50%, transparent 100%);
+  margin: 0.9rem 0;
+}
+
+.bonfire-lit-text {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 5.8vw, 4.1rem);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: #f0cf80;
+  text-shadow:
+    0 0 28px rgba(235, 145, 58, 0.72),
+    0 0 64px rgba(217, 120, 52, 0.45),
+    0 4px 18px rgba(0, 0, 0, 0.95);
+  padding-left: 0.22em;
+}
+
+.bonfire-lit-sub {
+  font-family: var(--font-sans);
+  font-size: var(--ui-size);
+  letter-spacing: 0.05em;
+  color: #efe5cf;
+  margin-top: 0.45rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+}
+
+/* Ornate BG3 Gilded Corner Filigree Brackets */
+.bg3-corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  z-index: 4;
+  pointer-events: none;
+  border-color: var(--gold);
+  border-style: solid;
+  border-width: 0;
+  opacity: 0.85;
+}
+
+.bg3-corner-tl {
+  top: 10px;
+  left: 10px;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+
+.bg3-corner-tr {
+  top: 10px;
+  right: 10px;
+  border-top-width: 2px;
+  border-right-width: 2px;
+}
+
+.bg3-corner-bl {
+  bottom: 10px;
+  left: 10px;
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+}
+
+.bg3-corner-br {
+  bottom: 10px;
+  right: 10px;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+}
+
+.char-sheet {
+  position: relative;
+  border-color: var(--gold-rule);
+}
+
+.constellation-frame,
+.rpg-class-card,
+.const-inspector {
+  border-color: var(--gold-rule);
+}
+
+.const-inspector {
+  border-left-color: var(--gold);
+}
+
+/* Animated Pixel-Art RPG Class Sprites */
+.sprite-frame {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background:
+    radial-gradient(circle at 50% 45%, var(--sprite-glow, rgba(201, 164, 92, 0.25)) 0%, transparent 72%),
+    var(--paper-subtle);
+  border: 1px solid var(--gold-rule);
+  box-shadow: inset 0 1px 0 rgba(255, 236, 186, 0.14), 0 4px 14px rgba(0, 0, 0, 0.28);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+[data-theme="light"] .sprite-frame {
+  background:
+    radial-gradient(circle at 50% 45%, var(--sprite-glow, rgba(150, 112, 40, 0.2)) 0%, transparent 72%),
+    #211b15;
+  border-color: var(--gold);
+}
+
+.sprite-sm {
+  width: 44px;
+  height: 44px;
+  padding: 5px;
+}
+
+.sprite-md {
+  width: 58px;
+  height: 58px;
+  padding: 7px;
+}
+
+.sprite-lg {
+  width: 84px;
+  height: 84px;
+  padding: 10px;
+  border-radius: 12px;
+}
+
+.sprite-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.sprite-frame.is-animated .sprite-body {
+  animation: sprite-bob 2.2s steps(2, end) infinite;
+}
+
+.sprite-frame.is-animated .sprite-fx {
+  animation: sprite-glow 2.4s ease-in-out infinite;
+}
+
+.library-entry:hover .sprite-frame,
+.rpg-class-card:hover .sprite-frame,
+.sprite-frame:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold-bright);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 186, 0.24),
+    0 8px 20px rgba(0, 0, 0, 0.35),
+    0 0 16px var(--sprite-glow, rgba(201, 164, 92, 0.38));
+}
+
+@keyframes sprite-bob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-1px);
+  }
+}
+
+@keyframes sprite-glow {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Sprite Alignment Helpers */
+.library-entry-head-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  margin-bottom: 0.65rem;
+}
+
+.library-entry-head-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.const-inspector-identity {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.const-inspector-sprite-slot {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.const-inspector-sprite-item {
+  display: none;
+}
+
+.const-inspector-sprite-item.is-active {
+  display: inline-flex;
+}
+
+.rpg-card-title-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.class-masthead-flex,
+.discipline-masthead-flex {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+@media (max-width: 640px) {
+  .class-masthead-flex,
+  .discipline-masthead-flex {
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+  .bonfire-bg {
+    object-position: 62% center;
+  }
+  .bonfire-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(17, 15, 13, 0.86) 0%,
+      rgba(17, 15, 13, 0.78) 58%,
+      rgba(17, 15, 13, 0.48) 100%
+    );
+  }
+}
+
+/* Gilded BG3 XP & Level-Up Toast Notifications */
+.rpg-toast-stack {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  pointer-events: none;
+  max-width: min(340px, calc(100vw - 2rem));
+}
+
+.rpg-toast {
+  background: linear-gradient(180deg, rgba(30, 24, 18, 0.96) 0%, rgba(19, 15, 12, 0.97) 100%);
+  border: 1px solid var(--gold);
+  border-left: 3px solid var(--accent);
+  border-radius: 7px;
+  padding: 0.85rem 1.05rem;
+  color: #ece4d4;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 18px rgba(201, 164, 92, 0.16);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 260ms ease, transform 260ms ease;
+}
+
+.rpg-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.rpg-toast.is-level-up {
+  border-color: #f0cf80;
+  border-left: 3px solid #f0cf80;
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.65), 0 0 28px rgba(231, 201, 128, 0.4);
+}
+
+.rpg-toast-kicker {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #e7c980;
+  margin-bottom: 0.18rem;
+}
+
+.rpg-toast-title {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: #f6eedc;
+}
+
+.rpg-toast-detail {
+  font-family: var(--font-sans);
+  font-size: var(--meta-size);
+  color: #c7bba5;
+  margin-top: 0.15rem;
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .sprite-frame.is-animated .sprite-body,
+  .sprite-frame.is-animated .sprite-fx,
+  .const-edge.is-incoming,
+  .const-edge.is-outgoing {
+    animation: none !important;
+  }
+  .bonfire-lit-banner,
+  .rpg-toast,
+  .btn-ember,
+  .btn-gilded,
+  .sprite-frame {
+    transition: none !important;
+  }
+  .bonfire-canvas {
+    display: none;
+  }
 }

@@ -1,0 +1,401 @@
+---
+interface Props {
+  disciplineId: string;
+  size?: "sm" | "md" | "lg";
+  animated?: boolean;
+  className?: string;
+}
+
+const {
+  disciplineId,
+  size = "md",
+  animated = true,
+  className = "",
+} = Astro.props;
+
+type PixelRect = {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  c: string;
+  fx?: boolean;
+};
+
+// Palette tokens tuned for crisp readability against BG3 obsidian & parchment medallions
+const GOLD = "#d4b068";
+const GOLD_HI = "#f2dca0";
+const GOLD_DK = "#8b6b32";
+const EMBER = "#e37f38";
+const EMBER_HI = "#ffbe6b";
+const STEEL = "#b8bcc4";
+const STEEL_DK = "#6f7582";
+const IRON = "#46433e";
+const WOOD = "#7c5230";
+const WOOD_DK = "#4f321b";
+const TEAL = "#58b0a6";
+const TEAL_HI = "#96e0d6";
+const VIOLET = "#a07ee0";
+const VIOLET_HI = "#cfbaff";
+const JADE = "#60b07f";
+const JADE_HI = "#9be0b5";
+const CRIMSON = "#c95346";
+const CRIMSON_HI = "#f08d7e";
+const IVORY = "#efe6d4";
+const PARCH = "#d8caa8";
+const CYAN = "#6bc4e8";
+const COPPER = "#c87b48";
+
+// Hand-crafted 16x16 pixel-art silhouettes for all 15 RPG classes
+const SPRITES: Record<string, { pixels: PixelRect[]; glow: string; label: string }> = {
+  // Natural Philosopher (Physics) — Brass astrolabe & glowing celestial star
+  physics: {
+    glow: "rgba(242, 220, 160, 0.35)",
+    label: "Physics astrolabe sprite",
+    pixels: [
+      { x: 7, y: 1, w: 2, h: 1, c: GOLD_HI, fx: true },
+      { x: 6, y: 2, w: 4, h: 1, c: GOLD },
+      { x: 5, y: 3, w: 1, h: 1, c: GOLD_DK }, { x: 10, y: 3, w: 1, h: 1, c: GOLD_DK },
+      { x: 4, y: 4, w: 1, h: 5, c: GOLD }, { x: 11, y: 4, w: 1, h: 5, c: GOLD },
+      { x: 3, y: 6, w: 1, h: 2, c: GOLD_DK }, { x: 12, y: 6, w: 1, h: 2, c: GOLD_DK },
+      { x: 5, y: 5, w: 6, h: 1, c: GOLD_DK },
+      { x: 5, y: 7, w: 6, h: 1, c: CYAN },
+      { x: 7, y: 6, w: 2, h: 2, c: EMBER_HI, fx: true },
+      { x: 6, y: 4, w: 1, h: 1, c: CYAN, fx: true }, { x: 9, y: 8, w: 1, h: 1, c: GOLD_HI, fx: true },
+      { x: 5, y: 9, w: 1, h: 1, c: GOLD_DK }, { x: 10, y: 9, w: 1, h: 1, c: GOLD_DK },
+      { x: 6, y: 10, w: 4, h: 1, c: GOLD },
+      { x: 7, y: 11, w: 2, h: 2, c: GOLD_DK },
+      { x: 5, y: 13, w: 6, h: 1, c: GOLD },
+      { x: 4, y: 14, w: 8, h: 1, c: IRON },
+    ],
+  },
+
+  // Systems Architect (Computer Engineering) — Golden microprocessor die with glowing bus pins
+  "computer-engineering": {
+    glow: "rgba(107, 196, 232, 0.34)",
+    label: "Computer Engineering CPU sprite",
+    pixels: [
+      { x: 5, y: 1, w: 1, h: 2, c: GOLD }, { x: 7, y: 1, w: 2, h: 2, c: GOLD }, { x: 10, y: 1, w: 1, h: 2, c: GOLD },
+      { x: 5, y: 13, w: 1, h: 2, c: GOLD }, { x: 7, y: 13, w: 2, h: 2, c: GOLD }, { x: 10, y: 13, w: 1, h: 2, c: GOLD },
+      { x: 1, y: 5, w: 2, h: 1, c: GOLD }, { x: 1, y: 7, w: 2, h: 2, c: GOLD }, { x: 1, y: 10, w: 2, h: 1, c: GOLD },
+      { x: 13, y: 5, w: 2, h: 1, c: GOLD }, { x: 13, y: 7, w: 2, h: 2, c: GOLD }, { x: 13, y: 10, w: 2, h: 1, c: GOLD },
+      { x: 3, y: 3, w: 10, h: 10, c: IRON },
+      { x: 4, y: 4, w: 8, h: 8, c: STEEL_DK },
+      { x: 5, y: 5, w: 6, h: 6, c: "#1d262b" },
+      { x: 6, y: 6, w: 4, h: 4, c: CYAN, fx: true },
+      { x: 7, y: 7, w: 2, h: 2, c: IVORY, fx: true },
+      { x: 4, y: 4, w: 1, h: 1, c: GOLD_HI }, { x: 11, y: 4, w: 1, h: 1, c: GOLD_DK },
+      { x: 4, y: 11, w: 1, h: 1, c: GOLD_DK }, { x: 11, y: 11, w: 1, h: 1, c: GOLD_HI },
+    ],
+  },
+
+  // Circuit Arcanist (Electrical & Electronics) — Glowing copper lightning coil
+  "electrical-electronics": {
+    glow: "rgba(255, 190, 107, 0.4)",
+    label: "Electrical Engineering lightning coil sprite",
+    pixels: [
+      { x: 9, y: 1, w: 3, h: 1, c: EMBER_HI, fx: true },
+      { x: 8, y: 2, w: 3, h: 2, c: GOLD_HI, fx: true },
+      { x: 7, y: 4, w: 3, h: 2, c: EMBER_HI, fx: true },
+      { x: 5, y: 6, w: 6, h: 2, c: IVORY, fx: true },
+      { x: 6, y: 8, w: 4, h: 2, c: GOLD_HI, fx: true },
+      { x: 5, y: 10, w: 3, h: 2, c: EMBER, fx: true },
+      { x: 4, y: 12, w: 2, h: 2, c: COPPER },
+      { x: 10, y: 5, w: 1, h: 1, c: COPPER }, { x: 11, y: 4, w: 1, h: 1, c: COPPER },
+      { x: 3, y: 13, w: 10, h: 1, c: COPPER },
+      { x: 4, y: 14, w: 8, h: 1, c: IRON },
+      { x: 2, y: 9, w: 1, h: 1, c: EMBER_HI, fx: true },
+      { x: 13, y: 7, w: 1, h: 1, c: GOLD_HI, fx: true },
+    ],
+  },
+
+  // Silicon Forgemaster (Semiconductors & VLSI) — Iridescent golden silicon wafer
+  "semiconductors-vlsi": {
+    glow: "rgba(155, 224, 181, 0.34)",
+    label: "Semiconductors wafer sprite",
+    pixels: [
+      { x: 5, y: 2, w: 6, h: 1, c: STEEL },
+      { x: 3, y: 3, w: 10, h: 1, c: STEEL_DK },
+      { x: 2, y: 4, w: 12, h: 8, c: "#2b3b3d" },
+      { x: 3, y: 12, w: 10, h: 1, c: STEEL_DK },
+      { x: 5, y: 13, w: 6, h: 1, c: STEEL },
+      // Die grid inside wafer
+      { x: 4, y: 4, w: 3, h: 3, c: TEAL },
+      { x: 9, y: 4, w: 3, h: 3, c: GOLD },
+      { x: 4, y: 9, w: 3, h: 3, c: GOLD_DK },
+      { x: 9, y: 9, w: 3, h: 3, c: TEAL_HI, fx: true },
+      { x: 6, y: 6, w: 4, h: 4, c: GOLD_HI, fx: true },
+      { x: 7, y: 7, w: 2, h: 2, c: EMBER },
+      // Wafer flat notch
+      { x: 6, y: 13, w: 4, h: 1, c: GOLD_DK },
+    ],
+  },
+
+  // Automata Artificer (Mechanical Engineering) — Interlocking brass gear & crest
+  "mechanical-engineering": {
+    glow: "rgba(212, 176, 104, 0.36)",
+    label: "Mechanical Engineering brass gear sprite",
+    pixels: [
+      { x: 6, y: 1, w: 4, h: 2, c: GOLD },
+      { x: 6, y: 13, w: 4, h: 2, c: GOLD },
+      { x: 1, y: 6, w: 2, h: 4, c: GOLD },
+      { x: 13, y: 6, w: 2, h: 4, c: GOLD },
+      { x: 3, y: 3, w: 2, h: 2, c: COPPER }, { x: 11, y: 3, w: 2, h: 2, c: COPPER },
+      { x: 3, y: 11, w: 2, h: 2, c: COPPER }, { x: 11, y: 11, w: 2, h: 2, c: COPPER },
+      { x: 4, y: 4, w: 8, h: 8, c: GOLD_DK },
+      { x: 5, y: 5, w: 6, h: 6, c: GOLD },
+      { x: 6, y: 6, w: 4, h: 4, c: "#1a1510" },
+      { x: 7, y: 7, w: 2, h: 2, c: EMBER_HI, fx: true },
+      { x: 5, y: 3, w: 6, h: 1, c: GOLD_HI },
+      { x: 3, y: 5, w: 1, h: 6, c: GOLD_HI },
+    ],
+  },
+
+  // Consensus Weaver (Distributed Systems) — Three linked citadel towers / runes
+  "distributed-systems": {
+    glow: "rgba(88, 176, 166, 0.36)",
+    label: "Distributed Systems mesh node sprite",
+    pixels: [
+      // Top node
+      { x: 6, y: 2, w: 4, h: 3, c: TEAL },
+      { x: 7, y: 3, w: 2, h: 1, c: TEAL_HI, fx: true },
+      // Connecting glowing links
+      { x: 5, y: 5, w: 1, h: 4, c: GOLD },
+      { x: 10, y: 5, w: 1, h: 4, c: GOLD },
+      { x: 6, y: 11, w: 4, h: 1, c: GOLD_HI, fx: true },
+      // Center keystone
+      { x: 7, y: 7, w: 2, h: 2, c: EMBER_HI, fx: true },
+      // Bottom-left node
+      { x: 2, y: 9, w: 4, h: 4, c: STEEL_DK },
+      { x: 3, y: 10, w: 2, h: 2, c: TEAL_HI, fx: true },
+      // Bottom-right node
+      { x: 10, y: 9, w: 4, h: 4, c: STEEL_DK },
+      { x: 11, y: 10, w: 2, h: 2, c: TEAL_HI, fx: true },
+      // Outer frames
+      { x: 2, y: 13, w: 4, h: 1, c: GOLD_DK },
+      { x: 10, y: 13, w: 4, h: 1, c: GOLD_DK },
+    ],
+  },
+
+  // Neural Chronomancer (AI / ML Systems) — Arcane purple tensor crystal & sparks
+  "ai-ml-systems": {
+    glow: "rgba(160, 126, 224, 0.42)",
+    label: "AI/ML Systems arcane crystal sprite",
+    pixels: [
+      { x: 7, y: 1, w: 2, h: 2, c: VIOLET_HI, fx: true },
+      { x: 6, y: 3, w: 4, h: 2, c: VIOLET },
+      { x: 4, y: 5, w: 8, h: 4, c: VIOLET },
+      { x: 5, y: 6, w: 6, h: 2, c: VIOLET_HI, fx: true },
+      { x: 6, y: 6, w: 4, h: 2, c: IVORY, fx: true },
+      { x: 5, y: 9, w: 6, h: 2, c: "#6b4ca8" },
+      { x: 6, y: 11, w: 4, h: 2, c: VIOLET },
+      { x: 7, y: 13, w: 2, h: 2, c: GOLD },
+      // Orbiting tensor nodes
+      { x: 2, y: 4, w: 1, h: 1, c: GOLD_HI, fx: true },
+      { x: 13, y: 4, w: 1, h: 1, c: CYAN, fx: true },
+      { x: 2, y: 11, w: 1, h: 1, c: CYAN, fx: true },
+      { x: 13, y: 11, w: 1, h: 1, c: GOLD_HI, fx: true },
+    ],
+  },
+
+  // Wardbreaker (Security Research) — Gilded dark shield & keyhole ember
+  "security-research": {
+    glow: "rgba(201, 83, 70, 0.38)",
+    label: "Security Research ward shield sprite",
+    pixels: [
+      { x: 3, y: 2, w: 10, h: 1, c: GOLD_HI },
+      { x: 2, y: 3, w: 12, h: 5, c: GOLD },
+      { x: 3, y: 3, w: 10, h: 5, c: IRON },
+      { x: 3, y: 8, w: 10, h: 2, c: GOLD },
+      { x: 4, y: 8, w: 8, h: 2, c: IRON },
+      { x: 4, y: 10, w: 8, h: 2, c: GOLD_DK },
+      { x: 5, y: 10, w: 6, h: 2, c: "#2b1615" },
+      { x: 6, y: 12, w: 4, h: 2, c: GOLD_DK },
+      { x: 7, y: 14, w: 2, h: 1, c: GOLD },
+      // Crimson ward cross & keyhole
+      { x: 7, y: 4, w: 2, h: 2, c: CRIMSON_HI, fx: true },
+      { x: 6, y: 5, w: 4, h: 1, c: CRIMSON },
+      { x: 7, y: 6, w: 2, h: 4, c: CRIMSON, fx: true },
+      { x: 7, y: 7, w: 2, h: 1, c: EMBER_HI, fx: true },
+    ],
+  },
+
+  // Citadel Engineer (Infrastructure Internals) — Layered server tower & hearth lantern
+  "infrastructure-internals": {
+    glow: "rgba(96, 176, 127, 0.34)",
+    label: "Infrastructure citadel rack sprite",
+    pixels: [
+      { x: 4, y: 1, w: 8, h: 1, c: GOLD },
+      { x: 3, y: 2, w: 10, h: 13, c: STEEL_DK },
+      { x: 4, y: 3, w: 8, h: 2, c: IRON },
+      { x: 4, y: 6, w: 8, h: 2, c: IRON },
+      { x: 4, y: 9, w: 8, h: 2, c: IRON },
+      { x: 4, y: 12, w: 8, h: 2, c: IRON },
+      // Status indicator runes
+      { x: 5, y: 3, w: 1, h: 1, c: JADE_HI, fx: true }, { x: 7, y: 3, w: 4, h: 1, c: STEEL },
+      { x: 5, y: 6, w: 1, h: 1, c: EMBER_HI, fx: true }, { x: 7, y: 6, w: 4, h: 1, c: STEEL },
+      { x: 5, y: 9, w: 1, h: 1, c: JADE_HI, fx: true }, { x: 7, y: 9, w: 4, h: 1, c: STEEL },
+      { x: 5, y: 12, w: 1, h: 1, c: CYAN, fx: true }, { x: 7, y: 12, w: 4, h: 1, c: STEEL },
+      { x: 2, y: 14, w: 12, h: 1, c: GOLD_DK },
+    ],
+  },
+
+  // Qubit Oracle (Quantum Computing) — Bloch sphere with superposition rings
+  "quantum-computing": {
+    glow: "rgba(107, 196, 232, 0.42)",
+    label: "Quantum Computing Bloch sphere sprite",
+    pixels: [
+      { x: 7, y: 1, w: 2, h: 2, c: GOLD_HI },
+      { x: 5, y: 3, w: 6, h: 1, c: CYAN },
+      { x: 3, y: 4, w: 2, h: 2, c: CYAN }, { x: 11, y: 4, w: 2, h: 2, c: CYAN },
+      { x: 2, y: 6, w: 2, h: 4, c: TEAL }, { x: 12, y: 6, w: 2, h: 4, c: TEAL },
+      { x: 3, y: 10, w: 2, h: 2, c: CYAN }, { x: 11, y: 10, w: 2, h: 2, c: CYAN },
+      { x: 5, y: 12, w: 6, h: 1, c: CYAN },
+      { x: 7, y: 13, w: 2, h: 2, c: GOLD_DK },
+      // Equatorial wave & core
+      { x: 4, y: 7, w: 8, h: 2, c: VIOLET },
+      { x: 6, y: 6, w: 4, h: 4, c: "#1d263b" },
+      { x: 7, y: 5, w: 2, h: 5, c: VIOLET_HI, fx: true },
+      { x: 7, y: 7, w: 2, h: 2, c: IVORY, fx: true },
+      { x: 10, y: 4, w: 1, h: 1, c: EMBER_HI, fx: true },
+    ],
+  },
+
+  // Stochastic Alchemist (Quant Trading) — Golden balance scale & rising chart spark
+  "quant-trading": {
+    glow: "rgba(227, 127, 56, 0.36)",
+    label: "Quant Trading balance scale sprite",
+    pixels: [
+      { x: 7, y: 1, w: 2, h: 1, c: GOLD_HI, fx: true },
+      { x: 3, y: 3, w: 10, h: 1, c: GOLD },
+      { x: 7, y: 2, w: 2, h: 11, c: GOLD_DK },
+      // Left pan
+      { x: 3, y: 4, w: 1, h: 3, c: STEEL },
+      { x: 1, y: 7, w: 5, h: 2, c: GOLD },
+      { x: 2, y: 6, w: 3, h: 1, c: CRIMSON_HI, fx: true },
+      // Right pan
+      { x: 12, y: 4, w: 1, h: 3, c: STEEL },
+      { x: 10, y: 7, w: 5, h: 2, c: GOLD },
+      { x: 11, y: 5, w: 3, h: 2, c: JADE_HI, fx: true },
+      // Base
+      { x: 5, y: 13, w: 6, h: 1, c: GOLD },
+      { x: 4, y: 14, w: 8, h: 1, c: IRON },
+    ],
+  },
+
+  // Contemplative Sage (Philosophy) — Luminous lotus lantern & flame
+  philosophy: {
+    glow: "rgba(255, 190, 107, 0.38)",
+    label: "Philosophy lotus lantern sprite",
+    pixels: [
+      { x: 7, y: 1, w: 2, h: 2, c: EMBER_HI, fx: true },
+      { x: 6, y: 3, w: 4, h: 3, c: GOLD_HI, fx: true },
+      { x: 7, y: 4, w: 2, h: 2, c: IVORY, fx: true },
+      { x: 4, y: 7, w: 8, h: 2, c: GOLD },
+      { x: 2, y: 8, w: 2, h: 2, c: PARCH }, { x: 12, y: 8, w: 2, h: 2, c: PARCH },
+      { x: 3, y: 10, w: 10, h: 2, c: IVORY },
+      { x: 5, y: 9, w: 6, h: 2, c: GOLD_HI },
+      { x: 5, y: 12, w: 6, h: 1, c: GOLD_DK },
+      { x: 6, y: 13, w: 4, h: 1, c: WOOD },
+      { x: 4, y: 14, w: 8, h: 1, c: IRON },
+    ],
+  },
+
+  // Memory Keeper (Meta-Learning) — Illuminated spellbook / grimoire
+  "meta-learning": {
+    glow: "rgba(232, 200, 128, 0.35)",
+    label: "Meta-Learning grimoire sprite",
+    pixels: [
+      { x: 2, y: 3, w: 12, h: 10, c: WOOD_DK },
+      { x: 3, y: 4, w: 4, h: 8, c: IVORY },
+      { x: 9, y: 4, w: 4, h: 8, c: PARCH },
+      { x: 7, y: 4, w: 2, h: 9, c: GOLD_DK },
+      // Text lines on left & right pages
+      { x: 4, y: 5, w: 2, h: 1, c: IRON }, { x: 4, y: 7, w: 2, h: 1, c: IRON }, { x: 4, y: 9, w: 2, h: 1, c: EMBER },
+      { x: 10, y: 5, w: 2, h: 1, c: IRON }, { x: 10, y: 7, w: 2, h: 1, c: TEAL }, { x: 10, y: 9, w: 2, h: 1, c: IRON },
+      // Bookmark ribbon
+      { x: 7, y: 11, w: 2, h: 4, c: CRIMSON_HI, fx: true },
+      // Rising spark
+      { x: 7, y: 1, w: 2, h: 2, c: GOLD_HI, fx: true },
+      { x: 5, y: 2, w: 1, h: 1, c: EMBER_HI, fx: true },
+      { x: 10, y: 2, w: 1, h: 1, c: EMBER_HI, fx: true },
+    ],
+  },
+
+  // Ledger Envoy (Economics) — Stacked antique gold sovereign coins
+  economics: {
+    glow: "rgba(212, 176, 104, 0.36)",
+    label: "Economics gold coins sprite",
+    pixels: [
+      // Tall right coin stack
+      { x: 8, y: 3, w: 6, h: 2, c: GOLD_HI },
+      { x: 8, y: 5, w: 6, h: 1, c: GOLD_DK },
+      { x: 8, y: 6, w: 6, h: 2, c: GOLD },
+      { x: 8, y: 8, w: 6, h: 1, c: GOLD_DK },
+      { x: 8, y: 9, w: 6, h: 2, c: GOLD },
+      { x: 8, y: 11, w: 6, h: 2, c: GOLD_DK },
+      // Short left stack
+      { x: 2, y: 8, w: 6, h: 2, c: GOLD_HI, fx: true },
+      { x: 2, y: 10, w: 6, h: 1, c: GOLD_DK },
+      { x: 2, y: 11, w: 6, h: 2, c: GOLD },
+      // Base gleam
+      { x: 3, y: 13, w: 10, h: 1, c: IRON },
+      { x: 10, y: 2, w: 1, h: 1, c: EMBER_HI, fx: true },
+    ],
+  },
+
+  // Grand Diplomat (International Relations) — Gilded globe & laurel compass
+  "international-relations": {
+    glow: "rgba(107, 196, 232, 0.34)",
+    label: "International Relations globe sprite",
+    pixels: [
+      { x: 5, y: 2, w: 6, h: 1, c: GOLD },
+      { x: 4, y: 3, w: 8, h: 8, c: "#2a4e6c" },
+      // Continents
+      { x: 5, y: 4, w: 3, h: 2, c: JADE },
+      { x: 6, y: 6, w: 2, h: 2, c: JADE_HI },
+      { x: 9, y: 5, w: 2, h: 3, c: JADE },
+      { x: 8, y: 8, w: 2, h: 2, c: JADE_HI },
+      // Meridian ring
+      { x: 3, y: 4, w: 1, h: 6, c: GOLD },
+      { x: 12, y: 4, w: 1, h: 6, c: GOLD },
+      { x: 4, y: 11, w: 8, h: 1, c: GOLD_DK },
+      // Pedestal
+      { x: 7, y: 12, w: 2, h: 1, c: GOLD },
+      { x: 5, y: 13, w: 6, h: 1, c: GOLD },
+      { x: 4, y: 14, w: 8, h: 1, c: IRON },
+      { x: 11, y: 2, w: 1, h: 1, c: GOLD_HI, fx: true },
+    ],
+  },
+};
+
+const FALLBACK_SPRITE = SPRITES["meta-learning"];
+const sprite = SPRITES[disciplineId] || FALLBACK_SPRITE;
+const bodyPixels = sprite.pixels.filter((p) => !p.fx);
+const fxPixels = sprite.pixels.filter((p) => p.fx);
+---
+
+<span
+  class={`sprite-frame sprite-${size}${animated ? " is-animated" : ""}${className ? ` ${className}` : ""}`}
+  style={`--sprite-glow:${sprite.glow};`}
+  aria-hidden="true"
+  title={sprite.label}
+>
+  <svg
+    viewBox="0 0 16 16"
+    class="sprite-svg"
+    shape-rendering="crispEdges"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <g class="sprite-body">
+      {bodyPixels.map((p) => (
+        <rect x={p.x} y={p.y} width={p.w} height={p.h} fill={p.c} />
+      ))}
+    </g>
+    <g class="sprite-fx">
+      {fxPixels.map((p) => (
+        <rect x={p.x} y={p.y} width={p.w} height={p.h} fill={p.c} />
+      ))}
+    </g>
+  </svg>
+</span>

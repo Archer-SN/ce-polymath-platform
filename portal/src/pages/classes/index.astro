@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ClassSprite from "../../components/ClassSprite.astro";
 import RadarChart from "../../components/RadarChart.astro";
 import { getGroupedDisciplines } from "../../lib/curriculum";
 import {
@@ -44,6 +45,10 @@ const classSyncPayload = classes.map((c) => ({
 
     <!-- Overall Live Polymath Character Sheet -->
     <section class="char-sheet">
+      <span class="bg3-corner bg3-corner-tl" aria-hidden="true"></span>
+      <span class="bg3-corner bg3-corner-tr" aria-hidden="true"></span>
+      <span class="bg3-corner bg3-corner-bl" aria-hidden="true"></span>
+      <span class="bg3-corner bg3-corner-br" aria-hidden="true"></span>
       <div class="char-sheet-radar">
         <RadarChart
           id="polymath-overall-radar"
@@ -138,15 +143,18 @@ const classSyncPayload = classes.map((c) => ({
             data-group-id={cls.groupId}
           >
             <div class="rpg-card-top">
-              <div>
-                <div class="rpg-card-tier-row">
-                  <span class={`tier-badge tier-${cls.tier}`}>{cls.tier}</span>
-                  <span class="rpg-card-lvl" data-card-lvl={cls.discipline.id}>Lv.1 · Uninitiated</span>
+              <div class="rpg-card-title-group">
+                <ClassSprite disciplineId={cls.discipline.id} size="md" />
+                <div>
+                  <div class="rpg-card-tier-row">
+                    <span class={`tier-badge tier-${cls.tier}`}>{cls.tier}</span>
+                    <span class="rpg-card-lvl" data-card-lvl={cls.discipline.id}>Lv.1 · Uninitiated</span>
+                  </div>
+                  <h3 class="rpg-card-title">
+                    <a href={`/classes/${cls.discipline.id}/`}>{cls.className}</a>
+                  </h3>
+                  <div class="rpg-card-disc">{cls.discipline.title}</div>
                 </div>
-                <h3 class="rpg-card-title">
-                  <a href={`/classes/${cls.discipline.id}/`}>{cls.className}</a>
-                </h3>
-                <div class="rpg-card-disc">{cls.discipline.title}</div>
               </div>
               <RadarChart stats={cls.stats} size="sm" ariaLabel={`${cls.className} attribute radar`} />
             </div>

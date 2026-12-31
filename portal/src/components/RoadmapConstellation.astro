@@ -1,4 +1,5 @@
 ---
+import ClassSprite from "./ClassSprite.astro";
 import { buildDisciplineGraph } from "../lib/rpg";
 
 const { classes, edges, totalBridgeLinks } = buildDisciplineGraph();
@@ -243,10 +244,22 @@ const serializedClasses = classes.map((c) => ({
   <!-- Live Selected Field Bridge & Class Inspector -->
   <div id="const-inspector" class="const-inspector" aria-live="polite">
     <div class="const-inspector-head">
-      <div>
-        <div class="const-inspector-kicker" id="ci-kicker">Foundation Class · Systems &amp; Physics</div>
-        <h3 id="ci-title">Natural Philosopher</h3>
-        <p id="ci-sub" class="const-inspector-sub">Physics — Decodes motion, fields, spacetime curvature, and quantum reality from first principles</p>
+      <div class="const-inspector-identity">
+        <div class="const-inspector-sprite-slot">
+          {classes.map((c) => (
+            <span
+              class={`const-inspector-sprite-item${c.discipline.id === "physics" ? " is-active" : ""}`}
+              data-inspector-sprite={c.discipline.id}
+            >
+              <ClassSprite disciplineId={c.discipline.id} size="md" />
+            </span>
+          ))}
+        </div>
+        <div>
+          <div class="const-inspector-kicker" id="ci-kicker">Foundation Class · Systems &amp; Physics</div>
+          <h3 id="ci-title">Natural Philosopher</h3>
+          <p id="ci-sub" class="const-inspector-sub">Physics — Decodes motion, fields, spacetime curvature, and quantum reality from first principles</p>
+        </div>
       </div>
       <div class="const-inspector-actions">
         <a id="ci-stats-link" href="/classes/physics/" class="btn btn-primary">View Class Stats →</a>
@@ -342,6 +355,9 @@ const serializedClasses = classes.map((c) => ({
     const renderInspector = (id) => {
       const cls = classMap.get(id);
       if (!cls) return;
+      document.querySelectorAll("[data-inspector-sprite]").forEach((el) => {
+        el.classList.toggle("is-active", el.getAttribute("data-inspector-sprite") === id);
+      });
       const info = getLevelInfo(cls);
       if (kickerEl) {
         kickerEl.textContent = `${cls.tier} Class · ${cls.groupTitle} · Lv.${info.lvl} (${info.xp} / ${cls.maxXp} XP)`;

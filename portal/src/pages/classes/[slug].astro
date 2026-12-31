@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ClassSprite from "../../components/ClassSprite.astro";
 import RadarChart from "../../components/RadarChart.astro";
 import {
   buildDisciplineGraph,
@@ -46,11 +47,16 @@ const labKindSummary = Object.entries(cls.metrics.labKinds)
 >
   <div class="container-narrow">
     <section class="discipline-masthead">
-      <span class="eyebrow">
-        RPG Class Sheet · {cls.tier} Class · {cls.groupTitle}
-      </span>
-      <h1>{cls.className}</h1>
-      <p class="discipline-subtitle">{discipline.title} — {cls.motto}</p>
+      <div class="class-masthead-flex">
+        <ClassSprite disciplineId={discipline.id} size="lg" />
+        <div>
+          <span class="eyebrow">
+            RPG Class Sheet · {cls.tier} Class · {cls.groupTitle}
+          </span>
+          <h1>{cls.className}</h1>
+          <p class="discipline-subtitle">{discipline.title} — {cls.motto}</p>
+        </div>
+      </div>
 
       <div class="class-weapon-line">
         <span><strong>Archetype:</strong> {cls.archetype}</span>

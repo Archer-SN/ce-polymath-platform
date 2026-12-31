@@ -1,0 +1,309 @@
+---
+interface ClassPayloadItem {
+  id: string;
+  moduleIds: string[];
+  labIds: string[];
+}
+
+interface Props {
+  flagshipCount: number;
+  seededCount: number;
+  totalModules: number;
+  totalLabs: number;
+  totalUrls: number;
+  bridgeCount: number;
+  bridgeLinks: number;
+  totalMaxXp: number;
+  classPayload: ClassPayloadItem[];
+}
+
+const {
+  flagshipCount,
+  seededCount,
+  totalModules,
+  totalLabs,
+  totalUrls,
+  bridgeCount,
+  bridgeLinks,
+  totalMaxXp,
+  classPayload,
+} = Astro.props;
+---
+
+<section class="bonfire-hero" aria-label="The Polymath Sanctuary">
+  <!-- Decorative BG3 gilded filigree corner brackets -->
+  <span class="bg3-corner bg3-corner-tl" aria-hidden="true"></span>
+  <span class="bg3-corner bg3-corner-tr" aria-hidden="true"></span>
+  <span class="bg3-corner bg3-corner-bl" aria-hidden="true"></span>
+  <span class="bg3-corner bg3-corner-br" aria-hidden="true"></span>
+
+  <!-- Painted sanctuary artwork -->
+  <img
+    src="/images/bonfire-hero.png"
+    alt="A weathered coiled iron sword plunged into glowing bonfire embers inside a gothic stone library sanctuary"
+    class="bonfire-bg"
+    width="1600"
+    height="900"
+    decoding="async"
+  />
+  <!-- Deep obsidian scrim preserving legibility in both Obsidian dark & Parchment light modes -->
+  <div class="bonfire-scrim" aria-hidden="true"></div>
+  <!-- Real-time HTML5 Canvas rising embers & pulsing firelight -->
+  <canvas id="bonfire-embers" class="bonfire-canvas" aria-hidden="true"></canvas>
+
+  <div class="bonfire-content">
+    <span class="bonfire-eyebrow">
+      <span class="bonfire-diamond" aria-hidden="true">◆</span>
+      {flagshipCount} Flagship &amp; {seededCount} Secondary Orders · {totalModules} Modules · {bridgeCount} Leylines ({bridgeLinks} Links)
+    </span>
+
+    <h1 class="bonfire-title">The Polymath Sanctuary</h1>
+
+    <p class="bonfire-lead">
+      Kindle your mastery across an interconnected codex of primary university courses, canonical textbooks,
+      landmark papers, and first-principles labs—spanning systems, silicon, physics, quantum mechanics,
+      quant trading, contemplative philosophy, and meta-learning.
+    </p>
+
+    <div class="bonfire-actions no-print">
+      <button type="button" id="rest-at-bonfire" class="btn-ember">
+        <span aria-hidden="true">✦</span> Rest at Bonfire
+      </button>
+      <a href="#constellation" class="btn-gilded">Explore Constellation ↓</a>
+      <a href="/classes/" class="btn-gilded">Guild Character Sheet →</a>
+    </div>
+
+    <div class="bonfire-progress-strip">
+      <div class="bonfire-progress-row">
+        <span id="hero-level-badge" class="hero-level-badge">Lv.1 Polymath · Uninitiated</span>
+        <span id="global-progress-text" class="hero-progress-text">
+          0 of {totalModules} modules mastered · 0 of {totalLabs} labs done · {totalUrls} verified references
+        </span>
+      </div>
+      <div class="bonfire-progress-track">
+        <div id="global-progress-fill" class="bonfire-progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dark Souls "BONFIRE LIT" Fade Banner -->
+  <div
+    id="bonfire-lit-banner"
+    class="bonfire-lit-banner"
+    role="status"
+    aria-live="polite"
+    tabindex="-1"
+    hidden
+  >
+    <div class="bonfire-lit-rule" aria-hidden="true"></div>
+    <div class="bonfire-lit-text">BONFIRE LIT</div>
+    <div class="bonfire-lit-sub" id="bonfire-lit-sub">
+      Level 1 Polymath · 0 / {totalMaxXp.toLocaleString()} XP · 0 of {totalModules} Modules Mastered
+    </div>
+    <div class="bonfire-lit-rule" aria-hidden="true"></div>
+  </div>
+</section>
+
+<script
+  is:inline
+  define:vars={{ totalModules, totalLabs, totalUrls, totalMaxXp, classPayload }}
+>
+  (() => {
+    const rankFor = (pct) => {
+      if (pct <= 0) return "Uninitiated";
+      if (pct < 25) return "Initiate";
+      if (pct < 50) return "Apprentice";
+      if (pct < 75) return "Adept";
+      if (pct < 100) return "Master";
+      return "Grandmaster";
+    };
+
+    const getSnapshot = () => {
+      const state = window.polymathProgress?.read?.() || { modules: {}, labs: {} };
+      const doneMods = Object.keys(state.modules || {}).length;
+      const doneLabs = Object.keys(state.labs || {}).length;
+      // Count valid XP strictly from curriculum items when available
+      let xp = 0;
+      if (Array.isArray(classPayload) && classPayload.length > 0) {
+        classPayload.forEach((cls) => {
+          const m = cls.moduleIds.filter((id) => state.modules?.[id]).length;
+          const l = cls.labIds.filter((id) => state.labs?.[id]).length;
+          xp += m * 100 + l * 50;
+        });
+      } else {
+        xp = doneMods * 100 + doneLabs * 50;
+      }
+      const lvl = Math.floor(xp / 150) + 1;
+      const modPct = totalModules > 0 ? Math.round((doneMods / totalModules) * 100) : 0;
+      const xpPct = totalMaxXp > 0 ? Math.min(100, Math.round((xp / totalMaxXp) * 100)) : 0;
+      return { doneMods, doneLabs, xp, lvl, modPct, xpPct, rank: rankFor(xpPct) };
+    };
+
+    const renderHeroProgress = () => {
+      const s = getSnapshot();
+      const badge = document.getElementById("hero-level-badge");
+      const textEl = document.getElementById("global-progress-text");
+      const fillEl = document.getElementById("global-progress-fill");
+      const subEl = document.getElementById("bonfire-lit-sub");
+
+      if (badge) badge.textContent = `Lv.${s.lvl} Polymath · ${s.rank}`;
+      if (textEl) {
+        textEl.textContent = `${s.doneMods} of ${totalModules} modules mastered (${s.modPct}%) · ${s.doneLabs} of ${totalLabs} labs done · ${totalUrls} verified references`;
+      }
+      if (fillEl) fillEl.style.width = `${s.modPct}%`;
+      if (subEl) {
+        subEl.textContent = `Level ${s.lvl} Polymath · ${s.xp.toLocaleString()} / ${totalMaxXp.toLocaleString()} XP · ${s.doneMods} of ${totalModules} Modules Mastered`;
+      }
+    };
+
+    renderHeroProgress();
+    window.addEventListener("polymath:progress-changed", renderHeroProgress);
+
+    // Real-time Bonfire Ember Canvas
+    const hero = document.querySelector(".bonfire-hero");
+    const canvas = document.getElementById("bonfire-embers");
+    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    let flareUntil = 0;
+    let particles = [];
+
+    if (canvas && hero && !reducedMotion) {
+      const ctx = canvas.getContext("2d");
+      let width = 0;
+      let height = 0;
+      let rafId = 0;
+
+      const resize = () => {
+        const rect = hero.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = Math.max(1, Math.floor(rect.width));
+        height = Math.max(1, Math.floor(rect.height));
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+
+      const spawn = (burst = false) => {
+        const originX = width * (window.innerWidth < 720 ? 0.56 : 0.68);
+        const originY = height * 0.78;
+        const spread = burst ? 90 : 54;
+        const life = burst ? 95 + Math.random() * 95 : 130 + Math.random() * 140;
+        return {
+          x: originX + (Math.random() - 0.5) * spread,
+          y: originY + (Math.random() - 0.5) * 32,
+          vx: (Math.random() - 0.45) * (burst ? 1.45 : 0.45),
+          vy: -(burst ? 1.35 + Math.random() * 2.4 : 0.38 + Math.random() * 0.9),
+          size: burst ? 1.8 + Math.random() * 2.8 : 1.1 + Math.random() * 2.1,
+          age: 0,
+          life,
+          wobble: Math.random() * Math.PI * 2,
+          hue: Math.random() < 0.35 ? "gold" : "ember",
+        };
+      };
+
+      resize();
+      for (let i = 0; i < 58; i++) {
+        const p = spawn(false);
+        p.age = Math.random() * p.life;
+        p.y -= p.age * 0.45;
+        particles.push(p);
+      }
+
+      const tick = (now) => {
+        ctx.clearRect(0, 0, width, height);
+
+        const flaring = now < flareUntil;
+        const flareBoost = flaring ? Math.max(0, (flareUntil - now) / 2200) : 0;
+
+        // Pulsing warm radial firelight glow over the bonfire
+        const gx = width * (window.innerWidth < 720 ? 0.56 : 0.68);
+        const gy = height * 0.76;
+        const pulse = 0.085 + 0.03 * Math.sin(now * 0.0038) + 0.015 * Math.sin(now * 0.0091);
+        const r = Math.max(220, height * (0.62 + flareBoost * 0.25));
+        const grad = ctx.createRadialGradient(gx, gy, 10, gx, gy, r);
+        grad.addColorStop(0, `rgba(255, 190, 92, ${(pulse + flareBoost * 0.26).toFixed(3)})`);
+        grad.addColorStop(0.45, `rgba(217, 114, 42, ${(pulse * 0.55 + flareBoost * 0.14).toFixed(3)})`);
+        grad.addColorStop(1, "rgba(217, 114, 42, 0)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, width, height);
+
+        // Rising embers
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.age += 1;
+          if (p.age >= p.life || p.y < -12) {
+            if (particles.length > 62) {
+              particles.splice(i, 1);
+            } else {
+              particles[i] = spawn(false);
+            }
+            continue;
+          }
+          p.wobble += 0.045;
+          p.x += p.vx + Math.sin(p.wobble) * 0.28;
+          p.y += p.vy;
+
+          const t = p.age / p.life;
+          const alpha = Math.sin(t * Math.PI) * (p.hue === "gold" ? 0.92 : 0.85);
+          ctx.beginPath();
+          ctx.fillStyle =
+            p.hue === "gold"
+              ? `rgba(248, 214, 128, ${alpha.toFixed(3)})`
+              : `rgba(235, 128, 48, ${alpha.toFixed(3)})`;
+          ctx.arc(p.x, p.y, p.size * (1 - t * 0.35), 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        rafId = requestAnimationFrame(tick);
+      };
+
+      rafId = requestAnimationFrame(tick);
+      window.addEventListener("resize", resize);
+      hero.__bonfireSurge = () => {
+        flareUntil = performance.now() + 2200;
+        for (let i = 0; i < 46; i++) {
+          particles.push(spawn(true));
+        }
+      };
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden && rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        } else if (!document.hidden && !rafId) {
+          rafId = requestAnimationFrame(tick);
+        }
+      });
+    }
+
+    // "Rest at Bonfire" -> BONFIRE LIT banner + ember surge
+    const restBtn = document.getElementById("rest-at-bonfire");
+    const banner = document.getElementById("bonfire-lit-banner");
+    let hideTimer = 0;
+
+    const dismissBanner = () => {
+      if (!banner) return;
+      clearTimeout(hideTimer);
+      banner.classList.remove("is-visible");
+      setTimeout(() => {
+        if (!banner.classList.contains("is-visible")) banner.hidden = true;
+      }, 450);
+    };
+
+    const triggerRest = () => {
+      renderHeroProgress();
+      if (hero?.__bonfireSurge) hero.__bonfireSurge();
+      if (!banner) return;
+      clearTimeout(hideTimer);
+      banner.hidden = false;
+      // Force reflow so transition plays reliably on repeated clicks
+      void banner.offsetWidth;
+      banner.classList.add("is-visible");
+      hideTimer = window.setTimeout(dismissBanner, 3200);
+    };
+
+    restBtn?.addEventListener("click", triggerRest);
+    banner?.addEventListener("click", dismissBanner);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && banner && !banner.hidden) dismissBanner();
+    });
+  })();
+</script>

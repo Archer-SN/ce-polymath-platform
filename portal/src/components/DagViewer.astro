@@ -124,13 +124,13 @@ const graphData = {
     const getCss = (v: string) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 
     const buildStyle = (): cytoscape.StylesheetStyle[] => {
-      const paper = getCss("--paper") || "#faf8f5";
-      const paperSubtle = getCss("--paper-subtle") || "#f3efe8";
-      const ink = getCss("--ink") || "#1c1a17";
-      const inkMuted = getCss("--ink-muted") || "#706a5f";
-      const ruleStrong = getCss("--rule-strong") || "#cfc7b9";
-      const accent = getCss("--accent") || "#a64b2a";
-      const done = getCss("--done") || "#2b6b4b";
+      const paper = getCss("--paper") || "#110f0d";
+      const paperSubtle = getCss("--paper-subtle") || "#181411";
+      const ink = getCss("--ink") || "#ece4d4";
+      const inkMuted = getCss("--ink-muted") || "#9e917d";
+      const ruleStrong = getCss("--rule-strong") || "#4a3d2b";
+      const accent = getCss("--accent") || "#d97834";
+      const done = getCss("--done") || "#5aa378";
 
       return [
         {

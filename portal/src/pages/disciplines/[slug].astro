@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ClassSprite from "../../components/ClassSprite.astro";
 import DagViewer from "../../components/DagViewer.astro";
 import ModuleCard from "../../components/ModuleCard.astro";
 import { loadAllDisciplines, type Discipline } from "../../lib/curriculum";
@@ -28,11 +29,16 @@ const hasCareer = Boolean(discipline.career_bridges && discipline.career_bridges
 <BaseLayout title={discipline.title} description={discipline.summary} activeNav={discipline.id}>
   <div class="container">
     <section class="discipline-masthead">
-      <span class="eyebrow">
-        {discipline.category} · {discipline.stages.length} Stages · {allModIds.length} Modules · {ankiModuleCount}/{allModIds.length} modules with Anki
-      </span>
-      <h1>{discipline.title}</h1>
-      {discipline.subtitle && <p class="discipline-subtitle">{discipline.subtitle}</p>}
+      <div class="discipline-masthead-flex">
+        <ClassSprite disciplineId={discipline.id} size="sm" animated={false} />
+        <div>
+          <span class="eyebrow">
+            {discipline.category} · {discipline.stages.length} Stages · {allModIds.length} Modules · {ankiModuleCount}/{allModIds.length} modules with Anki
+          </span>
+          <h1>{discipline.title}</h1>
+          {discipline.subtitle && <p class="discipline-subtitle">{discipline.subtitle}</p>}
+        </div>
+      </div>
       <p class="discipline-summary">{discipline.summary}</p>
 
       <div class="discipline-toolbar no-print">

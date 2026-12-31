@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import BonfireHero from "../components/BonfireHero.astro";
+import ClassSprite from "../components/ClassSprite.astro";
 import RoadmapConstellation from "../components/RoadmapConstellation.astro";
 import { loadAllDisciplines, getGroupedDisciplines, extractCatalogUrls } from "../lib/curriculum";
 import { buildDisciplineGraph } from "../lib/rpg";
@@ -25,34 +27,32 @@ const totalLabs = disciplines.reduce(
   0
 );
 const totalUrls = extractCatalogUrls().length;
+const totalMaxXp = classes.reduce((s, c) => s + c.metrics.maxXp, 0);
+const classPayload = classes.map((c) => ({
+  id: c.discipline.id,
+  moduleIds: c.moduleIds,
+  labIds: c.labIds,
+}));
 ---
 
 <BaseLayout title="Curriculum" activeNav="home">
   <div class="container">
-    <section class="home-masthead home-masthead-wide">
-      <span class="eyebrow">
-        {flagshipCount} Flagship &amp; {seededCount} Secondary Disciplines · {totalModules} Modules · {edges.length} Bridges ({totalBridgeLinks} Links)
-      </span>
-      <h1>An Interconnected Polymath Curriculum</h1>
-      <p class="home-lead">
-        Primary university courses, canonical textbooks, landmark papers, and first-principles labs—wired together
-        as a single acyclic knowledge graph across systems, AI/ML, security, physics, quantum, quant trading,
-        hardware/VLSI, mechanical engineering, contemplative philosophy, and meta-learning.
-      </p>
-
-      <div class="home-progress-line">
-        <span id="global-progress-text">
-          0 of {totalModules} modules mastered · 0 of {totalLabs} labs done · {totalUrls} verified references
-        </span>
-        <a href="/classes/" class="home-sheet-link">Inspect Polymath Character Sheet →</a>
-      </div>
-      <div class="thin-progress-bar">
-        <div id="global-progress-fill" class="thin-progress-fill"></div>
-      </div>
-    </section>
+    <BonfireHero
+      flagshipCount={flagshipCount}
+      seededCount={seededCount}
+      totalModules={totalModules}
+      totalLabs={totalLabs}
+      totalUrls={totalUrls}
+      bridgeCount={edges.length}
+      bridgeLinks={totalBridgeLinks}
+      totalMaxXp={totalMaxXp}
+      classPayload={classPayload}
+    />
 
     <!-- Centerpiece Interactive Interconnectedness Map -->
-    <RoadmapConstellation />
+    <div id="constellation" style="scroll-margin-top:88px;">
+      <RoadmapConstellation />
+    </div>
 
     <!-- Full 5-Group Editorial Library Index -->
     <div style="margin-top:4rem;">
@@ -82,15 +82,20 @@ const totalUrls = extractCatalogUrls().length;
                   data-discipline-modules={JSON.stringify(modIds)}
                 >
                   <div>
-                    {cls && (
-                      <div class="library-entry-class-row">
-                        <span class={`tier-badge tier-${cls.tier}`}>{cls.className}</span>
-                        <span class="library-entry-tier">{cls.tier}</span>
+                    <div class="library-entry-head-row">
+                      <ClassSprite disciplineId={d.id} size="sm" />
+                      <div class="library-entry-head-copy">
+                        {cls && (
+                          <div class="library-entry-class-row">
+                            <span class={`tier-badge tier-${cls.tier}`}>{cls.className}</span>
+                            <span class="library-entry-tier">{cls.tier}</span>
+                          </div>
+                        )}
+                        <h3 class="library-entry-title">
+                          <a href={`/disciplines/${d.id}/`} class="library-entry-title-link">{d.title}</a>
+                        </h3>
                       </div>
-                    )}
-                    <h3 class="library-entry-title">
-                      <a href={`/disciplines/${d.id}/`} class="library-entry-title-link">{d.title}</a>
-                    </h3>
+                    </div>
                     {d.subtitle && <p class="library-entry-subtitle">{d.subtitle}</p>}
                     <p class="library-entry-summary">{d.summary}</p>
                   </div>
@@ -113,21 +118,10 @@ const totalUrls = extractCatalogUrls().length;
     </div>
   </div>
 
-  <script is:inline define:vars={{ totalModules, totalLabs, totalUrls }}>
+  <script is:inline>
     (() => {
-      const renderProgress = () => {
+      const renderCardProgress = () => {
         const state = window.polymathProgress?.read?.() || { modules: {}, labs: {} };
-        const doneMods = Object.keys(state.modules || {}).length;
-        const doneLabs = Object.keys(state.labs || {}).length;
-        const pct = totalModules > 0 ? Math.round((doneMods / totalModules) * 100) : 0;
-
-        const textEl = document.getElementById("global-progress-text");
-        const fillEl = document.getElementById("global-progress-fill");
-        if (textEl) {
-          textEl.textContent = `${doneMods} of ${totalModules} modules mastered (${pct}%) · ${doneLabs} of ${totalLabs} labs done · ${totalUrls} verified references`;
-        }
-        if (fillEl) fillEl.style.width = `${pct}%`;
-
         document.querySelectorAll(".library-entry").forEach((card) => {
           const ids = JSON.parse(card.getAttribute("data-discipline-modules") || "[]");
           const count = ids.filter((id) => state.modules?.[id]).length;
@@ -138,8 +132,8 @@ const totalUrls = extractCatalogUrls().length;
         });
       };
 
-      renderProgress();
-      window.addEventListener("polymath:progress-changed", renderProgress);
+      renderCardProgress();
+      window.addEventListener("polymath:progress-changed", renderCardProgress);
     })();
   </script>
 </BaseLayout>
