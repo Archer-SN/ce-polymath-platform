@@ -37,6 +37,23 @@ export interface LabResource {
   url?: string;
 }
 
+export interface AnkiDeckResource {
+  title: string;
+  url: string;
+  source: "ankiweb" | "github" | "university" | "reddit" | "hn" | "community";
+  access: "free" | "open";
+  evidence: string;
+  evidence_url?: string;
+  card_count?: number;
+  note?: string;
+}
+
+export interface AnkiDecksSection {
+  status: "available" | "gap";
+  decks: AnkiDeckResource[];
+  gap_reason?: string;
+}
+
 export interface CurriculumModule {
   id: string;
   code: string;
@@ -48,6 +65,7 @@ export interface CurriculumModule {
   books: BookResource[];
   papers?: PaperResource[];
   labs: LabResource[];
+  anki_decks: AnkiDecksSection;
   competing_schools?: string[];
   cross_domain_bridge?: string;
 }
@@ -96,19 +114,125 @@ export interface CatalogUrlEntry {
   discipline_id: string;
   module_id: string;
   module_code: string;
-  kind: "course" | "book" | "paper" | "lab" | "capstone";
+  kind: "course" | "book" | "paper" | "lab" | "capstone" | "anki";
   title: string;
 }
 
+export interface DisciplineGroup {
+  id: string;
+  title: string;
+  subtitle: string;
+  kind: "flagship" | "seeded";
+  disciplines: Discipline[];
+}
+
+export const DISCIPLINE_NAV_LABELS: Record<string, string> = {
+  "computer-engineering": "CompEng",
+  "distributed-systems": "Distributed",
+  "ai-ml-systems": "AI/ML Sys",
+  "security-research": "Security",
+  "infrastructure-internals": "Infra",
+  physics: "Physics",
+  "quantum-computing": "Quantum",
+  "quant-trading": "Quant",
+  philosophy: "Philosophy",
+  "meta-learning": "Meta-Learn",
+  economics: "Economics",
+  "international-relations": "IR",
+};
+
 const DISCIPLINE_ORDER = [
-  "physics",
   "computer-engineering",
-  "quantum-computing",
+  "distributed-systems",
+  "ai-ml-systems",
+  "security-research",
   "infrastructure-internals",
+  "physics",
+  "quantum-computing",
+  "quant-trading",
   "philosophy",
+  "meta-learning",
   "economics",
   "international-relations",
 ];
+
+const DISCIPLINE_GROUP_DEFS: Array<{
+  id: string;
+  title: string;
+  subtitle: string;
+  kind: "flagship" | "seeded";
+  ids: string[];
+}> = [
+  {
+    id: "systems-ai-security",
+    title: "Systems, AI & Security",
+    subtitle: "Bedrock hardware/kernels, BFT & cloud control, CUDA/LLM inference, security research & platform internals",
+    kind: "flagship",
+    ids: [
+      "computer-engineering",
+      "distributed-systems",
+      "ai-ml-systems",
+      "security-research",
+      "infrastructure-internals",
+    ],
+  },
+  {
+    id: "physics-quantum-quant",
+    title: "Physics, Quantum & Quant",
+    subtitle: "Problem-first classical to field theory/GR/QFT, fault-tolerant quantum systems & low-latency quant trading",
+    kind: "flagship",
+    ids: ["physics", "quantum-computing", "quant-trading"],
+  },
+  {
+    id: "mind-philosophy-meta",
+    title: "Mind, Philosophy & Meta-Learning",
+    subtitle: "Buddhism, Stoicism & psychology of emotions paired with polymathic learning, memory & problem-solving",
+    kind: "flagship",
+    ids: ["philosophy", "meta-learning"],
+  },
+  {
+    id: "secondary-contextual",
+    title: "Secondary / Contextual",
+    subtitle: "Supporting analytical lenses in economics, history, and international relations",
+    kind: "seeded",
+    ids: ["economics", "international-relations"],
+  },
+];
+
+export function getGroupedDisciplines(): DisciplineGroup[] {
+  const all = loadAllDisciplines();
+  const byId = new Map(all.map((d) => [d.id, d]));
+  const used = new Set<string>();
+
+  const groups: DisciplineGroup[] = DISCIPLINE_GROUP_DEFS.map((def) => {
+    const disciplines = def.ids
+      .map((id) => {
+        used.add(id);
+        return byId.get(id);
+      })
+      .filter((d): d is Discipline => Boolean(d));
+    return {
+      id: def.id,
+      title: def.title,
+      subtitle: def.subtitle,
+      kind: def.kind,
+      disciplines,
+    };
+  }).filter((g) => g.disciplines.length > 0);
+
+  const extras = all.filter((d) => !used.has(d.id));
+  if (extras.length > 0) {
+    groups.push({
+      id: "other",
+      title: "Additional Disciplines",
+      subtitle: "",
+      kind: "seeded",
+      disciplines: extras,
+    });
+  }
+
+  return groups;
+}
 
 function getRepoRoot(): string {
   return path.resolve(process.cwd(), "..");
@@ -217,6 +341,16 @@ export function extractCatalogUrls(): CatalogUrlEntry[] {
               title: l.title,
             });
           }
+        }
+        for (const deck of m.anki_decks?.decks ?? []) {
+          push({
+            url: deck.url,
+            discipline_id: d.id,
+            module_id: m.id,
+            module_code: m.code,
+            kind: "anki",
+            title: deck.title,
+          });
         }
       }
     }

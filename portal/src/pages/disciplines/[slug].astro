@@ -18,192 +18,255 @@ interface Props {
 
 const { discipline } = Astro.props;
 const allModIds = discipline.stages.flatMap((s) => s.modules.map((m) => m.id));
-const hasExtras = Boolean(
-  (discipline.capstones && discipline.capstones.length > 0) ||
-  (discipline.career_bridges && discipline.career_bridges.length > 0)
-);
+const ankiModuleCount = discipline.stages
+  .flatMap((s) => s.modules)
+  .filter((m) => m.anki_decks.status === "available").length;
+const hasCapstones = Boolean(discipline.capstones && discipline.capstones.length > 0);
+const hasCareer = Boolean(discipline.career_bridges && discipline.career_bridges.length > 0);
 ---
 
 <BaseLayout title={discipline.title} description={discipline.summary} activeNav={discipline.id}>
-  <section class="hero" style="padding:1rem 0 0.75rem;">
-    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:0.75rem;">
-      <div>
-        <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
-          <span class={`badge badge-${discipline.status}`}>{discipline.status}</span>
-          <span class="mono" style="font-size:0.76rem;color:var(--subtext0);">
-            {discipline.stages.length} Stages · {allModIds.length} Modules
-          </span>
-        </div>
-        <h1 style="margin:0.3rem 0 0.2rem;">{discipline.title}</h1>
-        {discipline.subtitle && (
-          <div style="font-size:0.9rem;color:var(--mauve);font-weight:500;">{discipline.subtitle}</div>
-        )}
-      </div>
+  <div class="container">
+    <section class="discipline-masthead">
+      <span class="eyebrow">
+        {discipline.category} · {discipline.stages.length} Stages · {allModIds.length} Modules · {ankiModuleCount}/{allModIds.length} modules with Anki
+      </span>
+      <h1>{discipline.title}</h1>
+      {discipline.subtitle && <p class="discipline-subtitle">{discipline.subtitle}</p>}
+      <p class="discipline-summary">{discipline.summary}</p>
 
-      <div style="min-width:240px;flex:0 1 320px;">
-        <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--subtext1);margin-bottom:0.3rem;" class="mono">
-          <span id="disc-progress-summary">0 / {allModIds.length} mastered</span>
-          <span>{discipline.category.toUpperCase()}</span>
+      <div class="discipline-toolbar no-print">
+        <div class="view-switch" role="tablist" aria-label="Discipline view mode">
+          <button class="view-switch-btn is-active" role="tab" data-view="reading" type="button">
+            Reading View
+          </button>
+          <button class="view-switch-btn" role="tab" data-view="map" type="button">
+            Prerequisite Map
+          </button>
         </div>
-        <div class="progress-track">
-          <div id="disc-progress-bar" class="progress-fill"></div>
+
+        <div class="discipline-progress-wrap">
+          <div id="disc-progress-summary">0 of {allModIds.length} modules mastered</div>
+          <div class="thin-progress-bar">
+            <div id="disc-progress-bar" class="thin-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 1: Shortform Reading-First Editorial Syllabus (Default) -->
+    <div class="view-panel is-active" data-view-panel="reading">
+      <div class="reading-layout">
+        <aside class="toc-sidebar no-print" aria-label="Table of contents">
+          <div class="toc-heading">Contents</div>
+
+          {discipline.stages.map((stage) => (
+            <div class="toc-stage">
+              <a href={`#${stage.id}`} class="toc-stage-label">
+                Stage {stage.number}
+              </a>
+              <ul class="toc-list">
+                {stage.modules.map((mod) => (
+                  <li>
+                    <a href={`#${mod.id}`} class="toc-link" data-toc-module={mod.id}>
+                      <span class="toc-dot" aria-hidden="true"></span>
+                      <span set:html={renderInlineMath(mod.title)} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+
+          {(hasCapstones || hasCareer) && (
+            <div class="toc-stage">
+              <div class="toc-stage-label">Synthesis</div>
+              <ul class="toc-list">
+                {hasCapstones && (
+                  <li>
+                    <a href="#capstones" class="toc-link" data-toc-section="capstones">
+                      <span class="toc-dot" aria-hidden="true"></span>
+                      <span>Capstone Projects</span>
+                    </a>
+                  </li>
+                )}
+                {hasCareer && (
+                  <li>
+                    <a href="#career-bridge" class="toc-link" data-toc-section="career-bridge">
+                      <span class="toc-dot" aria-hidden="true"></span>
+                      <span>Career &amp; Research Bridge</span>
+                    </a>
+                  </li>
+                )}
+              </ul>
+            </div>
+          )}
+        </aside>
+
+        <div class="reading-column">
+          {discipline.stages.map((stage) => (
+            <section id={stage.id} class="stage-section">
+              <header class="stage-header">
+                <div class="stage-kicker">Stage {stage.number}</div>
+                <h2>{stage.title.replace(/^Stage \d+\s*[—–-]\s*/i, "")}</h2>
+                <p set:html={renderInlineMath(stage.summary)} />
+              </header>
+
+              {stage.modules.map((mod) => (
+                <ModuleCard module={mod} disciplineId={discipline.id} />
+              ))}
+            </section>
+          ))}
+
+          {hasCapstones && (
+            <section id="capstones" class="stage-section">
+              <header class="stage-header">
+                <div class="stage-kicker">Portfolio Synthesis</div>
+                <h2>Capstone Projects</h2>
+                <p>End-to-end artifacts that unify multiple modules into verifiable engineering or research proof.</p>
+              </header>
+
+              {discipline.capstones!.map((cap) => (
+                <article class="capstone-item">
+                  <h3>
+                    {cap.url ? (
+                      <a href={cap.url} target="_blank" rel="noopener noreferrer" set:html={renderInlineMath(cap.title)} />
+                    ) : (
+                      <span set:html={renderInlineMath(cap.title)} />
+                    )}
+                  </h3>
+                  <div class="lab-stack">Stack: {cap.stack}</div>
+                  <p class="lab-desc" set:html={renderInlineMath(cap.goal)} />
+                  {cap.resume_signal && (
+                    <div class="lab-deliverable">
+                      <strong>Why it stands out:</strong> {cap.resume_signal}
+                    </div>
+                  )}
+                </article>
+              ))}
+            </section>
+          )}
+
+          {hasCareer && (
+            <section id="career-bridge" class="stage-section">
+              <header class="stage-header">
+                <div class="stage-kicker">Pathways</div>
+                <h2>Career &amp; Research Bridge</h2>
+                <p>Target research groups, engineering teams, and entry pathways aligned to this discipline.</p>
+              </header>
+
+              <div class="prose" style="overflow-x:auto;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Specialty</th>
+                      <th>Key Prerequisites</th>
+                      <th>Target Organizations</th>
+                      <th>Entry Pathways</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {discipline.career_bridges!.map((cb) => (
+                      <tr>
+                        <td><strong>{cb.specialty}</strong></td>
+                        <td>{cb.key_prerequisites}</td>
+                        <td>
+                          <ul style="margin:0;padding-left:1.1rem;">
+                            {cb.target_orgs.map((org) => <li>{org}</li>)}
+                          </ul>
+                        </td>
+                        <td>{cb.entry_pathways ?? "Direct Application / Research Internship"}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- Compact Workspace Tabs (Eliminates Endless Vertical Scrolling!) -->
-  <div class="tabs-bar no-print" role="tablist" aria-label="Discipline views">
-    <button class="tab-btn is-active" role="tab" data-tab="graph" type="button">
-      Graph &amp; Inspector
-    </button>
-    {discipline.stages.map((st) => (
-      <button class="tab-btn" role="tab" data-tab={st.id} type="button">
-        Stage {st.number} ({st.modules.length})
-      </button>
-    ))}
-    {hasExtras && (
-      <button class="tab-btn" role="tab" data-tab="capstones-career" type="button">
-        Capstones &amp; Career
-      </button>
-    )}
+    <!-- View 2: Full-Width Interactive Prerequisite Map -->
+    <div class="view-panel" data-view-panel="map">
+      <DagViewer discipline={discipline} />
+    </div>
   </div>
-
-  <!-- Tab 1: Split DAG + Live Inspector (Zero-Scroll Default View) -->
-  <div class="tab-panel is-active" data-panel="graph">
-    <DagViewer discipline={discipline} />
-  </div>
-
-  <!-- Stage Tabs: Compact 2-Column Collapsible Accordions -->
-  {discipline.stages.map((stage) => (
-    <section class="tab-panel" data-panel={stage.id}>
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.85rem;">
-        <div>
-          <h2 style="margin:0;font-size:1.25rem;">{stage.title}</h2>
-          <p style="margin:0.2rem 0 0;color:var(--subtext1);font-size:0.88rem;">{stage.summary}</p>
-        </div>
-        <div style="display:flex;gap:0.4rem;" class="no-print">
-          <button class="btn stage-expand-all" data-stage-panel={stage.id} type="button">Expand All</button>
-          <button class="btn stage-collapse-all" data-stage-panel={stage.id} type="button">Collapse All</button>
-        </div>
-      </div>
-
-      <div class="grid-2" style="align-items:start;">
-        {stage.modules.map((mod) => (
-          <ModuleCard module={mod} disciplineId={discipline.id} mode="accordion" />
-        ))}
-      </div>
-    </section>
-  ))}
-
-  <!-- Capstones & Career Bridge Tab -->
-  {hasExtras && (
-    <section class="tab-panel" data-panel="capstones-career">
-      {discipline.capstones && discipline.capstones.length > 0 && (
-        <div style="margin-bottom:1.5rem;">
-          <div class="section-label" style="margin-top:0;">Resume-Grade Capstone Projects</div>
-          <div class="grid-2">
-            {discipline.capstones.map((cap) => (
-              <article class="card">
-                <h3 style="margin:0 0 0.3rem;font-size:1.05rem;">
-                  {cap.url ? (
-                    <a href={cap.url} target="_blank" rel="noopener noreferrer" set:html={renderInlineMath(cap.title)} />
-                  ) : (
-                    <span set:html={renderInlineMath(cap.title)} />
-                  )}
-                </h3>
-                <div class="mono" style="font-size:0.76rem;color:var(--teal);margin-bottom:0.45rem;">
-                  Stack: {cap.stack}
-                </div>
-                <p style="margin:0 0 0.5rem;color:var(--subtext1);font-size:0.88rem;" set:html={renderInlineMath(cap.goal)} />
-                {cap.resume_signal && (
-                  <div class="bridge-box" style="margin-top:0.4rem;">
-                    <strong style="color:var(--green);">Resume Signal:</strong> {cap.resume_signal}
-                  </div>
-                )}
-              </article>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {discipline.career_bridges && discipline.career_bridges.length > 0 && (
-        <div>
-          <div class="section-label">Career &amp; Technical Bridge</div>
-          <div class="card prose" style="overflow-x:auto;">
-            <table>
-              <thead>
-                <tr>
-                  <th>Specialty</th>
-                  <th>Key Prerequisites</th>
-                  <th>Target Organizations &amp; Groups</th>
-                  <th>Entry Pathways</th>
-                </tr>
-              </thead>
-              <tbody>
-                {discipline.career_bridges.map((cb) => (
-                  <tr>
-                    <td><strong>{cb.specialty}</strong></td>
-                    <td>{cb.key_prerequisites}</td>
-                    <td>
-                      <ul style="margin:0;padding-left:1rem;">
-                        {cb.target_orgs.map((org) => <li>{org}</li>)}
-                      </ul>
-                    </td>
-                    <td>{cb.entry_pathways ?? "Direct Application / Research Internship"}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
-    </section>
-  )}
 
   <script is:inline define:vars={{ allModIds }}>
     (() => {
-      // Tab switching
-      const setTab = (tabId) => {
-        document.querySelectorAll(".tab-btn").forEach((b) => {
-          b.classList.toggle("is-active", b.getAttribute("data-tab") === tabId);
+      const setView = (viewName) => {
+        document.querySelectorAll(".view-switch-btn").forEach((b) => {
+          b.classList.toggle("is-active", b.getAttribute("data-view") === viewName);
         });
-        document.querySelectorAll(".tab-panel").forEach((p) => {
-          p.classList.toggle("is-active", p.getAttribute("data-panel") === tabId);
+        document.querySelectorAll(".view-panel").forEach((p) => {
+          p.classList.toggle("is-active", p.getAttribute("data-view-panel") === viewName);
         });
-        window.dispatchEvent(new CustomEvent("polymath:tab-changed", { detail: { tab: tabId } }));
+        window.dispatchEvent(new CustomEvent("polymath:view-changed", { detail: { view: viewName } }));
       };
 
-      document.querySelectorAll(".tab-btn").forEach((btn) => {
-        btn.addEventListener("click", () => setTab(btn.getAttribute("data-tab")));
+      document.querySelectorAll(".view-switch-btn").forEach((btn) => {
+        btn.addEventListener("click", () => setView(btn.getAttribute("data-view")));
       });
 
-      document.querySelectorAll(".stage-expand-all").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const id = btn.getAttribute("data-stage-panel");
-          document.querySelectorAll(`[data-panel="${id}"] details.module-accordion`).forEach((d) => (d.open = true));
-        });
+      // Jump from Prerequisite Map straight back to Reading View at that module
+      window.addEventListener("polymath:jump-to-module", (e) => {
+        const modId = e.detail?.moduleId;
+        setView("reading");
+        if (modId) {
+          requestAnimationFrame(() => {
+            const target = document.getElementById(modId);
+            if (target) {
+              target.scrollIntoView({ behavior: "smooth", block: "start" });
+              history.replaceState(null, "", `#${modId}`);
+            }
+          });
+        }
       });
 
-      document.querySelectorAll(".stage-collapse-all").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const id = btn.getAttribute("data-stage-panel");
-          document.querySelectorAll(`[data-panel="${id}"] details.module-accordion`).forEach((d) => (d.open = false));
-        });
-      });
+      // Scroll-spy for left Table of Contents
+      const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+      const sections = Array.from(
+        document.querySelectorAll(".module-article, #capstones, #career-bridge")
+      );
+      if ("IntersectionObserver" in window && sections.length > 0) {
+        const setCurrentToc = (id) => {
+          tocLinks.forEach((link) => {
+            const href = link.getAttribute("href");
+            link.classList.toggle("is-current", href === `#${id}`);
+          });
+        };
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries
+              .filter((en) => en.isIntersecting)
+              .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+            if (visible.length > 0) {
+              setCurrentToc(visible[0].target.id);
+            }
+          },
+          { rootMargin: "-88px 0px -65% 0px", threshold: 0.01 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
 
-      // Synchronize checkboxes across both Inspector panel and Stage accordions
+      // Sync progress checkboxes & TOC completion dots
       const syncUi = () => {
         const state = window.polymathProgress?.read?.() || { modules: {}, labs: {} };
-        const seenCompleted = new Set();
+        let completed = 0;
 
         document.querySelectorAll(".module-complete-checkbox").forEach((el) => {
           const id = el.getAttribute("data-module-id");
           const isDone = Boolean(state.modules?.[id]);
           el.checked = isDone;
-          const acc = el.closest(".module-accordion");
-          if (acc) acc.classList.toggle("is-complete", isDone);
-          if (isDone && allModIds.includes(id)) seenCompleted.add(id);
+          const article = el.closest(".module-article");
+          if (article) article.classList.toggle("is-complete", isDone);
+          if (isDone && allModIds.includes(id)) completed++;
+        });
+
+        document.querySelectorAll(".toc-link[data-toc-module]").forEach((el) => {
+          const id = el.getAttribute("data-toc-module");
+          el.classList.toggle("is-done", Boolean(state.modules?.[id]));
         });
 
         document.querySelectorAll(".lab-complete-checkbox").forEach((el) => {
@@ -211,11 +274,10 @@ const hasExtras = Boolean(
           el.checked = Boolean(state.labs?.[id]);
         });
 
-        const completed = seenCompleted.size;
         const pct = allModIds.length > 0 ? Math.round((completed / allModIds.length) * 100) : 0;
         const summary = document.getElementById("disc-progress-summary");
         const bar = document.getElementById("disc-progress-bar");
-        if (summary) summary.textContent = `${completed} / ${allModIds.length} mastered (${pct}%)`;
+        if (summary) summary.textContent = `${completed} of ${allModIds.length} modules mastered (${pct}%)`;
         if (bar) bar.style.width = `${pct}%`;
       };
 

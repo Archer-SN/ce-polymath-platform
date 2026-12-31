@@ -1,0 +1,449 @@
+id: ai-ml-systems
+title: AI, ML Systems & Distributed LLM Inference
+subtitle: From Modern Deep Learning & CUDA Kernels to MLIR Compilers, 3D Parallelism & Disaggregated Inference
+category: stem
+status: flagship
+accent: green
+summary: >-
+  A systems-first 4-stage AI & ML Engineering roadmap unifying mathematical deep learning and frontier LLMs with bare-metal CUDA/PTX kernel engineering, FlashAttention, LLVM/MLIR compilers, 3D distributed training, and disaggregated KV-cache LLM inference serving.
+target_audience: >-
+  Computer Engineering students targeting GPU kernel engineering, ML compiler, distributed training, and LLM inference roles at NVIDIA, AMD, Anthropic, OpenAI, Google DeepMind, and AI infrastructure startups.
+
+stages:
+  - id: mlsys-stage-0
+    number: 0
+    title: Stage 0 — Modern AI Foundations & GPU / CUDA Architecture
+    summary: >-
+      Builds rigorous mathematical fluency in modern deep learning and transformer architectures alongside bare-metal GPU microarchitecture, SIMT execution, and CUDA memory hierarchies.
+    modules:
+      - id: mlsys-s0-ml-math
+        code: MLSYS-0.1
+        title: Modern AI, Deep Learning & Frontier LLM Foundations
+        why_it_matters: >-
+          You cannot optimize what you do not understand mathematically. Backpropagation, attention scaling, rotary embeddings, Chinchilla compute-optimal frontiers, and RL/DPO post-training dictate every memory and FLOP bottleneck in modern AI systems.
+        prerequisites:
+          - phys-s0-linalg-hilbert
+          - phys-s0-hep-stats
+          - ce-s0-systems-c
+        courses:
+          - title: Stanford CS336 — Language Modeling from Scratch
+            institution: Stanford University
+            instructor: Percy Liang & Tatsunori Hashimoto
+            url: https://stanford-cs336.github.io/spring2025/
+            note: Unrivaled systems-aware LLM course building tokenizers, transformers, Triton kernels, scaling laws, and distributed training from scratch.
+          - title: Stanford CS224n — Natural Language Processing with Deep Learning
+            institution: Stanford University
+            url: https://web.stanford.edu/class/cs224n/
+          - title: Stanford CS229 — Machine Learning
+            institution: Stanford University
+            url: https://cs229.stanford.edu/
+        books:
+          - tier: intuitive
+            title: "Understanding Deep Learning"
+            author: Simon J. D. Prince
+            url: https://udlbook.github.io/udlbook/
+          - tier: standard
+            title: "Deep Learning: Foundations and Concepts"
+            author: Christopher M. Bishop & Hugh Bishop
+            edition_or_year: "2024"
+        papers:
+          - title: "Attention Is All You Need"
+            authors: Ashish Vaswani et al.
+            year: 2017
+            venue: NeurIPS
+            url: https://arxiv.org/abs/1706.03762
+          - title: "Training Compute-Optimal Large Language Models (Chinchilla)"
+            authors: Jordan Hoffmann et al.
+            year: 2022
+            venue: NeurIPS
+            url: https://arxiv.org/abs/2203.15556
+          - title: "Direct Preference Optimization (DPO)"
+            authors: Rafael Rafailov et al.
+            year: 2023
+            venue: NeurIPS
+            url: https://arxiv.org/abs/2305.18290
+        labs:
+          - title: From-Scratch Transformer, BPE Tokenizer & Scaling-Law Study
+            kind: coding
+            stack: Python, PyTorch (bare `nn.Module` tensors), wandb/matplotlib
+            description: >-
+              Implement a byte-pair encoder, RoPE + SwiGLU + RMSNorm Transformer, AdamW optimizer, and cosine LR schedule without high-level wrappers, then fit empirical compute-optimal loss curves across three model sizes.
+            deliverable: Clean training codebase + FLOP-counted scaling curve analysis.
+        anki_decks:
+          status: available
+          decks:
+            - title: Machine Learning by Brian Spiering
+              url: https://ankiweb.net/shared/info/42614021
+              source: ankiweb
+              access: free
+              card_count: 1602
+              evidence: "AnkiWeb: 16 thumbs up, 0 thumbs down (16 reviews); 1,602 notes covering ML foundations, optimization, kernels, and neural networks (also mirrored in MilesCranmer/anki_science with 267 GitHub stars)."
+              note: Broad mathematical and conceptual ML bedrock covering supervised learning, loss functions, regularization, and neural networks.
+            - title: Machine Learning Engineering
+              url: https://ankiweb.net/shared/info/1575034413
+              source: ankiweb
+              access: free
+              card_count: 5342
+              evidence: "AnkiWeb: 7 thumbs up, 0 thumbs down (7 reviews); 5,342 notes curated by a Google DeepMind SWE covering ML, mathematics, programming, and computer systems."
+              note: High-volume engineering-oriented deck with syntax-highlighted code cards linking ML math to systems implementation.
+            - title: Anki Decks for DeepLearning.ai Specialization
+              url: https://github.com/ViiSkor/Anki-decks-deeplearning.ai
+              source: github
+              access: free
+              card_count: 661
+              evidence: "GitHub: 85 stars; 5 .apkg decks totaling 661 cards covering Neural Networks, Optimization/BatchNorm, CNNs, and Sequence Models & Attention."
+              note: Structured chapter-by-chapter deep learning decks covering backpropagation, Adam/RMSProp, BatchNorm, CNNs, RNNs, and attention.
+            - title: "MLRF: Machine Learning Research Flashcards"
+              url: https://github.com/Mxbonn/MLRF
+              source: github
+              access: free
+              evidence: "GitHub: 96 stars; 55 paper-grounded flashcard sets (including Attention Is All You Need, LoRA, BatchNorm, Mixture-of-Experts, and Switch Transformers) with source_to_anki.py Anki exporter."
+              note: Research-paper flashcards generated for Anki/Obsidian; ideal for retaining transformer, scaling, and efficiency paper mechanics.
+
+      - id: mlsys-s0-parallel-cuda
+        code: MLSYS-0.2
+        title: Parallel Computing & GPU / CUDA Architecture
+        why_it_matters: >-
+          Modern AI and scientific computing live on SIMT warps, shared-memory bank layout, tensor cores, warp specialization, async global-to-shared copies (`cp.async`), and HBM arithmetic intensity ceilings.
+        prerequisites:
+          - ce-s0-perf-modeling
+          - ce-s1-arch
+        courses:
+          - title: Stanford CS149 — Parallel Computing
+            institution: Stanford University
+            instructor: Kayvon Fatahalian & Kunle Olukotun
+            url: https://gfxcourses.stanford.edu/cs149/fall24/
+          - title: UIUC ECE 408 / CS 483 — Applied Parallel Programming (PMPP)
+            institution: University of Illinois Urbana-Champaign
+            instructor: Wen-mei Hwu
+            url: https://www.nvidia.com/en-us/on-demand/playlist/playList-86b779b1-94dc-4c0c-a552-55a45f900f15/
+        books:
+          - tier: standard
+            title: "Programming Massively Parallel Processors (4th Ed.)"
+            author: Wen-mei W. Hwu, David B. Kirk & Izzat El Hajj
+            note: Definitive GPU architecture and CUDA optimization textbook.
+          - tier: advanced
+            title: NVIDIA CUDA C++ Programming Guide & PTX ISA Reference
+            author: NVIDIA
+            url: https://docs.nvidia.com/cuda/cuda-c-programming-guide/
+        labs:
+          - title: Tiled Shared-Memory & Register-Blocked CUDA GEMM Reaching 80%+ cuBLAS
+            kind: coding
+            stack: CUDA C++, Nsight Compute (ncu), Roofline analysis
+            description: >-
+              Progressively optimize FP32/FP16 matrix multiplication from naive global memory through 2D thread tiling, vectorized `float4` loads, double buffering, and warp-level WMMA Tensor Cores, profiling every bottleneck with Nsight Compute.
+            deliverable: Kernel progression table (GFLOP/s, HBM utilization, % of cuBLAS) with annotated Nsight Compute screenshots.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Checked AnkiWeb ("CUDA", "Parallel Computing", "PMPP", "GPU architecture") and GitHub ("anki cuda" returned 0 repos; awesome-anki); no community-approved Anki deck covers SIMT execution, CUDA memory hierarchies, or GPU kernel optimization.
+
+  - id: mlsys-stage-1
+    number: 1
+    title: Stage 1 — High-Performance ML Kernels & Compilers
+    summary: >-
+      Bridges raw GPU hardware to real deep learning workloads via IO-aware fused kernels (FlashAttention, Triton), low-bit quantization, and LLVM/MLIR compiler stacks.
+    modules:
+      - id: mlsys-s1-kernels
+        code: MLSYS-1.1
+        title: High-Performance ML Kernels, FlashAttention & Quantization
+        why_it_matters: >-
+          Memory bandwidth—not peak FLOPs—throttles attention and decoding. Tiling online softmax in SRAM (FlashAttention) and fusing INT4/FP8 dequantization into GEMMs yields 3–10x real-world speedups.
+        prerequisites:
+          - mlsys-s0-ml-math
+          - mlsys-s0-parallel-cuda
+        courses:
+          - title: CMU 10-414 / 10-714 — Deep Learning Systems
+            institution: Carnegie Mellon University
+            instructor: Tianqi Chen & Zico Kolter
+            url: https://dlsyscourse.org/
+          - title: GPU MODE — Open CUDA/Triton Kernel Engineering Lectures
+            institution: GPU MODE Community
+            url: https://github.com/gpu-mode/lectures
+        books:
+          - tier: standard
+            title: "Triton Language & Tutorials (Official Docs)"
+            author: OpenAI / Triton Contributors
+            url: https://triton-lang.org/main/getting-started/tutorials/index.html
+        papers:
+          - title: "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness"
+            authors: Tri Dao, Daniel Y. Fu, Stefano Ermon, Atri Rudra & Christopher Ré
+            year: 2022
+            venue: NeurIPS
+            url: https://arxiv.org/abs/2205.14135
+          - title: "FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning"
+            authors: Tri Dao
+            year: 2023
+            venue: ICLR
+            url: https://arxiv.org/abs/2307.08691
+          - title: "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration"
+            authors: Ji Lin et al.
+            year: 2024
+            venue: MLSys
+            url: https://arxiv.org/abs/2306.00978
+        labs:
+          - title: From-Scratch FlashAttention Forward Kernel in CUDA & Triton
+            kind: coding
+            stack: CUDA C++, Triton, PyTorch C++ extension, Nsight Compute
+            description: >-
+              Implement IO-aware tiled FlashAttention forward pass with online softmax rescaling in both CUDA and Triton, verifying numerical parity against eager PyTorch and profiling HBM bytes read/written.
+            deliverable: Fused attention benchmark reporting memory reduction ($O(N)$ vs. $O(N^2)$) and wall-clock speedup.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Checked AnkiWeb ("FlashAttention", "Triton", "quantization", "CMU 10-714") and GitHub (loruorg/cogore-anki has 0 stars; Mxbonn/MLRF lacks kernel-level CUDA/Triton decks); no qualifying community-approved deck exists.
+
+      - id: mlsys-s1-compilers
+        code: MLSYS-1.2
+        title: ML Compilers, LLVM/MLIR & Graph Optimization
+        why_it_matters: >-
+          Every AI accelerator (NVIDIA, AMD, TPU, custom ASICs) relies on multi-level IRs (LLVM/MLIR), operator fusion, polyhedral/loop scheduling, and dynamic tracing (`torch.compile`) to translate models into fast machine code.
+        prerequisites:
+          - ce-s1-arch
+          - mlsys-s0-parallel-cuda
+        courses:
+          - title: "Cornell CS 6120 — Advanced Compilers: The Self-Guided Online Course"
+            institution: Cornell University
+            instructor: Adrian Sampson
+            url: https://www.cs.cornell.edu/courses/cs6120/2020fa/self-guided/
+          - title: LLVM / MLIR Official Toy Tutorial
+            institution: LLVM Project
+            url: https://mlir.llvm.org/docs/Tutorials/Toy/
+        books:
+          - tier: standard
+            title: "Engineering a Compiler (3rd Ed.)"
+            author: Keith D. Cooper & Linda Torczon
+        papers:
+          - title: "MLIR: Scaling Compiler Infrastructure for Domain Specific Computation"
+            authors: Chris Lattner et al.
+            year: 2021
+            venue: CGO
+            url: https://arxiv.org/abs/2002.11054
+          - title: "Triton: An Intermediate Language and Compiler for Tiled Neural Network Computations"
+            authors: Philippe Tillet, H. T. Kung & David Cox
+            year: 2019
+            venue: MAPL
+            url: https://www.eecs.harvard.edu/~htk/publication/2019-mapl-tillet-kung-cox.pdf
+          - title: "PyTorch 2: Faster Machine Learning Through Dynamic Python Bytecode Transformation and Graph Compilation"
+            authors: Jason Ansel et al.
+            year: 2024
+            venue: ASPLOS
+            url: https://pytorch.org/assets/pytorch2-2.pdf
+        labs:
+          - title: SSA Operator-Fusion Pass Lowering MatMul+Bias+GELU to Triton/CUDA
+            kind: coding
+            stack: C++20 / Python, MLIR or custom SSA IR
+            description: >-
+              Write a graph-level fusion compiler pass detecting elementwise epilogue chains after matrix multiplication, emitting fused Triton or CUDA kernels, and measuring kernel-launch overhead elimination.
+            deliverable: Compiler pass repository with automated IR rewrite tests and end-to-end latency speedup.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Checked AnkiWeb ("LLVM", "MLIR", "Compiler", "CS 421") and GitHub (alsan1997/CS421 has no .apkg; AnkiWeb 26642145 UIUC CS 421 has only 1 thumbs up and covers PL/Haskell rather than LLVM/MLIR/SSA ML compilers); no qualifying deck exists.
+
+  - id: mlsys-stage-2
+    number: 2
+    title: Stage 2 — Distributed Training & LLM Inference Engineering
+    summary: >-
+      Scales models across clusters: collective communication (NCCL, RDMA), 3D/EP training parallelism, PagedAttention KV-cache management, continuous batching, and prefill-decode disaggregation.
+    modules:
+      - id: mlsys-s2-distributed-training
+        code: MLSYS-2.1
+        title: Distributed Training, 3D Parallelism & Collective Communication
+        why_it_matters: >-
+          Frontier models exceed single-GPU VRAM by orders of magnitude. Mastering data, tensor, pipeline, context, and expert parallelism alongside NCCL ring/tree collectives and NVLink/RDMA overlap defines hyperscale ML systems.
+        prerequisites:
+          - mlsys-s1-kernels
+          - ce-s1-networking
+        courses:
+          - title: CMU 11-868 — Large Language Model Systems
+            institution: Carnegie Mellon University
+            url: https://llmsystem.github.io/llmsystem2025spring/
+          - title: NVIDIA NCCL Architecture & Collectives Documentation
+            institution: NVIDIA
+            url: https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/index.html
+        books:
+          - tier: standard
+            title: "The Ultra-Scale Playbook: Training LLMs on GPU Clusters"
+            author: Hugging Face Systems Team
+            url: https://huggingface.co/spaces/nanotron/ultrascale-playbook
+        papers:
+          - title: "Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism"
+            authors: Mohammad Shoeybi et al.
+            year: 2019
+            venue: arXiv
+            url: https://arxiv.org/abs/1909.08053
+          - title: "ZeRO: Memory Optimizations Toward Training Trillion Parameter Models"
+            authors: Samyam Rajbhandari, Jeff Rasley, Olatunji Ruwase & Yuxiong He
+            year: 2020
+            venue: SC20
+            url: https://arxiv.org/abs/1910.02054
+          - title: "DeepSeek-V3 Technical Report (DualPipe, FP8 & Communication Overlap)"
+            authors: DeepSeek-AI
+            year: 2024
+            venue: arXiv
+            url: https://arxiv.org/abs/2412.19437
+        labs:
+          - title: Analytical Memory/MFU Calculator & Multi-Process FSDP/TP Benchmark
+            kind: coding
+            stack: PyTorch Distributed (NCCL/Gloo), Python
+            description: >-
+              Build a first-principles simulator calculating activation, parameter, gradient, and optimizer memory plus bubble fraction across DP/TP/PP configurations, then validate communication-compute overlap empirically with multi-rank PyTorch DDP/FSDP.
+            deliverable: Interactive MFU/memory roofline analyzer + empirical collective bandwidth report.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Checked AnkiWeb ("ZeRO", "distributed training", "multi-GPU", "NCCL") and GitHub (loruorg/cogore-anki has 0 stars; AnkiWeb 699301218 has 0 reviews/ratings); no community-approved deck covers 3D parallelism or NCCL collectives.
+
+      - id: mlsys-s2-llm-inference
+        code: MLSYS-2.2
+        title: Distributed LLM Inference Engineering & KV-Cache Systems
+        why_it_matters: >-
+          Production LLM serving splits into compute-bound prefill (TTFT) and memory-bandwidth-bound decode (ITL). PagedAttention, continuous batching, speculative decoding, prefix caching, and prefill-decode disaggregation drive unit economics.
+        prerequisites:
+          - mlsys-s1-kernels
+          - mlsys-s1-compilers
+        courses:
+          - title: MIT 6.5940 — TinyML and Efficient Deep Learning Computing
+            institution: MIT
+            instructor: Song Han
+            url: https://efficientml.ai/
+          - title: vLLM Architecture & Engine Internals Documentation
+            institution: UC Berkeley / vLLM Project
+            url: https://docs.vllm.ai/en/latest/
+        books:
+          - tier: standard
+            title: "AI Engineering: Building Applications with Foundation Models"
+            author: Chip Huyen
+            edition_or_year: "2025"
+        papers:
+          - title: "Orca: A Distributed Serving System for Transformer-Based Generative Models"
+            authors: Gyeong-In Yu et al.
+            year: 2022
+            venue: OSDI
+            url: https://www.usenix.org/conference/osdi22/presentation/yu
+          - title: "Efficient Memory Management for Large Language Model Serving with PagedAttention (vLLM)"
+            authors: Woosuk Kwon et al.
+            year: 2023
+            venue: SOSP
+            url: https://arxiv.org/abs/2309.06180
+          - title: "DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving"
+            authors: Yinmin Zhong et al.
+            year: 2024
+            venue: OSDI
+            url: https://arxiv.org/abs/2401.09670
+          - title: "Fast Inference from Transformers via Speculative Decoding"
+            authors: Yaniv Leviathan, Matan Kalman & Yossi Matias
+            year: 2023
+            venue: ICML
+            url: https://arxiv.org/abs/2211.17192
+        labs:
+          - title: Paged-KV Block Allocator & Continuous-Batching Inference Engine
+            kind: coding
+            stack: C++20 / CUDA or Python/Triton, OpenTelemetry
+            description: >-
+              Implement a paged virtual-memory KV-cache block table with copy-on-write prefix sharing and iteration-level continuous batching, benchmarking TTFT, TPOT, and token goodput against static batching under bursty Poisson prompts.
+            deliverable: Benchmark report demonstrating KV-cache fragmentation elimination and p99 TTFT/ITL Pareto curves.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Checked AnkiWeb ("vLLM", "PagedAttention", "KV-cache", "LLM inference") and GitHub (awesome-anki, MLRF); no community-approved Anki deck covers PagedAttention, continuous batching, or disaggregated LLM inference serving.
+
+  - id: mlsys-stage-3
+    number: 3
+    title: Stage 3 — GPU Cluster Scheduling, Serving SLOs & Fleet Operations
+    summary: >-
+      Connects single-engine inference internals to multi-node production GPU clusters, power/cooling economics, Kubernetes GPU orchestration, and tail-latency SLO autoscaling.
+    modules:
+      - id: mlsys-s3-gpu-fleet-ops
+        code: MLSYS-3.1
+        title: GPU Cluster Scheduling, Serving SLOs & Datacenter Economics
+        why_it_matters: >-
+          Operating AI fleets means balancing GPU utilization, KV-cache-aware routing, power envelopes, thermal/NVLink failure recovery, and cost per million tokens across Kubernetes and bare-metal clusters.
+        prerequisites:
+          - mlsys-s2-llm-inference
+          - dist-s0-foundations
+          - infra-s2-k8s-internals
+        courses:
+          - title: Kubernetes GPU Operator & Kueue Batch Scheduling Architecture
+            institution: NVIDIA / CNCF
+            url: https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/
+          - title: NVIDIA Dynamo Distributed Inference Serving Architecture
+            institution: NVIDIA
+            url: https://github.com/ai-dynamo/dynamo
+        books:
+          - tier: standard
+            title: "The Datacenter as a Computer (3rd Ed.)"
+            author: Luiz André Barroso, Urs Hölzle & Parthasarathy Ranganathan
+            url: https://research.google/pubs/the-datacenter-as-a-computer-designing-warehouse-scale-machines-third-edition/
+        papers:
+          - title: "Splitwise: Efficient Generative LLM Inference Using Phase Splitting"
+            authors: Pratyush Patel et al.
+            year: 2024
+            venue: ISCA
+            url: https://arxiv.org/abs/2311.18677
+          - title: "SGLang: Efficient Execution of Structured Language Model Programs"
+            authors: Lianmin Zheng et al.
+            year: 2024
+            venue: NeurIPS
+            url: https://arxiv.org/abs/2312.07104
+        labs:
+          - title: KV-Cache-Aware Router & SLO-Driven Inference Load Test Suite
+            kind: infrastructure
+            stack: Go, Kubernetes (kind/k3s), Prometheus, Grafana, Locust/k6
+            description: >-
+              Build a Go reverse-proxy router implementing prefix-aware consistent hashing and queue-depth backpressure across simulated prefill/decode workers, exporting TTFT/ITL histograms to Prometheus with autoscaling SLO alerts.
+            deliverable: Full dashboard + load-test report proving goodput gain under skewed shared-prefix traffic.
+        cross_domain_bridge: >-
+          Feeds directly into Distributed Systems geo-distributed Neocloud GPU scheduling (DIST-3.1) and Infrastructure Internals production GitOps delivery (INFRA-3.1).
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Checked AnkiWeb and GitHub for GPU cluster scheduling, NVIDIA GPU Operator/Dynamo, and LLM serving SLOs; no community-approved Anki deck exists for AI datacenter fleet operations.
+
+capstones:
+  - id: cap-mlsys-cuda-llm
+    title: From-Scratch CUDA GEMM + FlashAttention + Paged-KV LLM Inference Engine
+    stack: C++20, CUDA, Triton, Nsight Compute, PyTorch C++ Extensions
+    goal: >-
+      Run a quantized Llama-family model using custom tiled GEMM, fused FlashAttention, and paged virtual-memory KV-cache scheduling—benchmarked with Nsight Compute against cuBLAS and vLLM baselines.
+    resume_signal: Flagship portfolio proof for NVIDIA, AMD, Anthropic, OpenAI, and AI systems compiler/kernel teams.
+    modules_synthesized:
+      - mlsys-s0-parallel-cuda
+      - mlsys-s1-kernels
+      - mlsys-s2-llm-inference
+
+  - id: cap-mlsys-disagg-serving
+    title: Multi-Node Prefill-Decode Disaggregated LLM Serving Platform with SLO Autoscaling
+    stack: Go, Python (vLLM/SGLang), Kubernetes, Argo CD, Prometheus, Grafana
+    goal: >-
+      Deploy a production-grade disaggregated inference platform featuring prefix-aware routing, automated Argo CD rollouts, TTFT/ITL multi-burn-rate SLO alerting, and cost-per-token dashboards.
+    resume_signal: Direct synthesis of DevOps/Platform Engineering and frontier Distributed LLM Inference Engineering.
+    modules_synthesized:
+      - mlsys-s2-llm-inference
+      - mlsys-s3-gpu-fleet-ops
+      - infra-s2-observability
+
+career_bridges:
+  - specialty: GPU / CUDA Kernel & Performance Engineering
+    key_prerequisites: CUDA/PTX, Roofline Modeling, FlashAttention, Quantization, Nsight Compute
+    target_orgs:
+      - NVIDIA (CUDA, CUTLASS, TensorRT-LLM, cuBLAS)
+      - AMD (ROCm / Composable Kernel), Meta, Google DeepMind, Anthropic
+    entry_pathways: GPU Kernel Engineering Internships, Open-Source PRs to CUTLASS / Triton / FlashAttention
+  - specialty: Distributed LLM Inference & ML Infrastructure
+    key_prerequisites: PagedAttention, Continuous Batching, NCCL/RDMA, Kubernetes GPU Orchestration, Go/C++
+    target_orgs:
+      - OpenAI, Anthropic, Google DeepMind, Together AI, Fireworks, vLLM / SGLang Core Teams
+    entry_pathways: Inference Systems Internships, Published Engine Benchmarks & vLLM/SGLang Contributions
+  - specialty: ML Compilers & AI Accelerator Toolchains
+    key_prerequisites: LLVM/MLIR, SSA Optimizations, Computer Architecture, CUDA/Triton Codegen
+    target_orgs:
+      - NVIDIA, AMD, Apple Silicon, Modular, Google (XLA/OpenXLA), Qualcomm
+    entry_pathways: Compiler Engineering Internships, Upstream MLIR/LLVM/Triton Commits

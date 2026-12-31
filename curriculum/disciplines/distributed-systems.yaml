@@ -1,0 +1,520 @@
+id: distributed-systems
+title: Distributed Systems, BFT & Cloud Control
+subtitle: From State-Machine Replication & Arbitrary-Topology BFT to Live VM Migration & Geo-Distributed Neocloud Scheduling
+category: stem
+status: flagship
+accent: blue
+summary: >-
+  A research-grade 4-stage Distributed Systems curriculum spanning crash-fault-tolerant consensus (Raft, Paxos, Spanner), queueing theory & deterministic network calculus, Byzantine Fault Tolerance (BFT) over arbitrary and dynamic directed topologies, zero-disruption live VM migration with hypervisor-SDN joint control (PCJMC), and trust-aware geo-distributed Neocloud GPU scheduling.
+target_audience: >-
+  Advanced Computer Engineering students and systems researchers targeting top distributed systems labs (MIT PDOS, ETH Zürich, EPFL, Stanford), hyperscaler/cloud infrastructure teams, and AI Neocloud scheduling roles.
+
+stages:
+  - id: dist-stage-0
+    number: 0
+    title: Stage 0 — Consensus Foundations, Queueing & Control Theory
+    summary: >-
+      Establishes state-machine replication, logical time, crash-fault-tolerant consensus, and the mathematical control tools (queueing theory, network calculus, MPC, robust optimization) required for formal systems research.
+    modules:
+      - id: dist-s0-foundations
+        code: DIST-0.1
+        title: Distributed Systems, Time & Crash-Fault-Tolerant Consensus
+        why_it_matters: >-
+          Partial failures, clock skew, linearizability, vector clocks, and crash-fault-tolerant replication (Raft, Paxos, Spanner) form the bedrock underneath every storage engine, orchestrator, and consensus protocol.
+        prerequisites:
+          - ce-s1-os
+          - ce-s1-networking
+        courses:
+          - title: MIT 6.5840 (formerly 6.824) — Distributed Systems
+            institution: MIT
+            instructor: Robert Morris & Frans Kaashoek
+            url: https://pdos.csail.mit.edu/6.824/
+            note: Canonical Go-based lab sequence covering MapReduce, Raft, and sharded linearizable KV stores.
+          - title: University of Cambridge — Distributed Systems (Lecture Series)
+            institution: University of Cambridge
+            instructor: Martin Kleppmann
+            url: https://www.cl.cam.ac.uk/teaching/2122/ConcDisSys/dist-sys-notes.pdf
+        books:
+          - tier: standard
+            title: "Designing Data-Intensive Applications (2nd Ed.)"
+            author: Martin Kleppmann & Chris Riccomini
+            edition_or_year: "2026"
+            url: https://dataintensive.net/
+            note: Essential bridge from engineering practice to consensus, consistency models, and replication internals.
+          - tier: standard
+            title: "Distributed Systems (4th Ed.)"
+            author: Maarten van Steen & Andrew S. Tanenbaum
+            url: https://www.distributed-systems.net/index.php/books/ds4/
+        papers:
+          - title: "In Search of an Understandable Consensus Algorithm (Raft)"
+            authors: Diego Ongaro & John Ousterhout
+            year: 2014
+            venue: USENIX ATC
+            url: https://raft.github.io/raft.pdf
+          - title: "Dynamo: Amazon's Highly Available Key-value Store"
+            authors: Giuseppe DeCandia et al.
+            year: 2007
+            venue: SOSP
+            url: https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf
+          - title: "Spanner: Google's Globally-Distributed Database"
+            authors: James C. Corbett et al.
+            year: 2012
+            venue: OSDI
+            url: https://research.google/pubs/spanner-googles-globally-distributed-database/
+          - title: "The Part-Time Parliament (Paxos)"
+            authors: Leslie Lamport
+            year: 1998
+            venue: ACM TOCS
+            url: https://lamport.azurewebsites.net/pubs/lamport-paxos.pdf
+        labs:
+          - title: Linearizable Sharded Raft KV Store with Jepsen-Style Fault Injection
+            kind: coding
+            stack: Go, gRPC/net/rpc, Porcupine linearizability checker
+            description: >-
+              Implement Raft leader election, log compaction snapshots, and a sharded key-value state machine passing randomized network partitions, dropped/reordered RPCs, and crash-recovery checks verified with linearizability history testing.
+            deliverable: Passing race-free Raft KV test suite + linearizability visualization traces.
+        anki_decks:
+          status: available
+          decks:
+            - title: Designing Data-Intensive Applications
+              url: https://ankiweb.net/shared/info/648324831
+              source: ankiweb
+              access: free
+              card_count: 460
+              evidence: "AnkiWeb: 5 thumbs up, 0 thumbs down (5 reviews); 460 notes based on Martin Kleppmann's Designing Data-Intensive Applications."
+              note: Covers DDIA Chapters 7-12 (transactions, distributed systems trouble, consistency & consensus, batch/stream processing); Chapters 1-6 are omitted by the author.
+            - title: System Design
+              url: https://ankiweb.net/shared/info/1839895306
+              source: ankiweb
+              access: free
+              card_count: 1256
+              evidence: "AnkiWeb: 6 thumbs up, 0 thumbs down (6 reviews); 1,256 notes synthesizing System Design Interview and Designing Data-Intensive Applications."
+              note: Comprehensive coverage of replication, partitioning, consensus tradeoffs, and fault-tolerant storage systems.
+            - title: System Design Primer Flashcards
+              url: https://github.com/donnemartin/system-design-primer/tree/master/resources/flash_cards
+              source: github
+              access: open
+              card_count: 50
+              evidence: "GitHub: 382k stars, CC-BY-4.0 licensed; includes System Design.apkg (42 cards) and System Design Exercises.apkg (8 cards), featured in awesome-anki and awesome-ankis."
+              note: Concise open-licensed cards on scalability, replication, sharding, and consistency models.
+            - title: Computer Systems ETH HS 2022
+              url: https://ankiweb.net/shared/info/1292165856
+              source: ankiweb
+              access: free
+              card_count: 481
+              evidence: "AnkiWeb: 6 thumbs up, 0 thumbs down (6 reviews); 481 notes from ETH Zürich Computer Systems and Distributed Systems."
+              note: University lecture deck covering distributed systems fundamentals alongside OS mechanisms.
+
+      - id: dist-s0-queueing-control
+        code: DIST-0.2
+        title: Queueing Theory, Deterministic Network Calculus & Control Theory for Systems
+        why_it_matters: >-
+          Proving strict continuity bounds for live VM migration and tail-latency guarantees ($\text{CVaR}_\alpha$) for geo-distributed GPU schedulers requires formal queueing models, $(\min, +)$ network calculus, Lyapunov stability, and Model Predictive Control (MPC).
+        prerequisites:
+          - ce-s0-perf-modeling
+          - phys-s0-ode-pde
+          - phys-s0-hep-stats
+        courses:
+          - title: MIT OCW 6.262 — Discrete Stochastic Processes
+            institution: MIT
+            instructor: Robert Gallager
+            url: https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/
+          - title: Stanford EE363 — Linear Dynamical Systems
+            institution: Stanford University
+            instructor: Stephen Boyd
+            url: https://stanford.edu/class/ee363/
+        books:
+          - tier: standard
+            title: "Queueing Systems, Vol. 1: Theory"
+            author: Leonard Kleinrock
+          - tier: standard
+            title: "Network Calculus: A Theory of Deterministic Queuing Systems for the Internet"
+            author: Jean-Yves Le Boudec & Patrick Thiran
+            url: https://leboudec.github.io/netcal/
+          - tier: advanced
+            title: "Model Predictive Control (2nd Ed.)"
+            author: Eduardo F. Camacho & Carlos Bordons Alba
+          - tier: advanced
+            title: "Robust Optimization"
+            author: Aharon Ben-Tal, Laurent El Ghaoui & Arkadi Nemirovski
+        labs:
+          - title: Deterministic Network Calculus & MPC Queue-Stabilization Simulator
+            kind: simulation
+            stack: Python (NumPy, CVXPY, SimPy)
+            description: >-
+              Model a bursty arrival curve $\alpha(t)$ through a rate-latency server $\beta(t)$, compute worst-case delay/backlog bounds numerically, and build a receding-horizon MPC controller that caps p99 queueing latency under sudden workload spikes.
+            deliverable: Benchmark notebook comparing open-loop throttling, PID, and MPC under correlated burst arrivals.
+        cross_domain_bridge: >-
+          Connects directly to Quantitative Trading optimal execution (stochastic control & CVaR) and Physics ODE/PDE dynamical stability.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Checked AnkiWeb ("Queueing", "Network Calculus", "Control Theory", "Lyapunov", "Model Predictive Control") and GitHub (taivop/anki-decks, MilesCranmer/anki_science, awesome-anki); no community-approved Anki deck covers queueing theory, deterministic network calculus, or MPC/robust control.
+
+  - id: dist-stage-1
+    number: 1
+    title: Stage 1 — Byzantine Fault Tolerance & Modern Consensus Protocols
+    summary: >-
+      Transitions from crash faults to adversarial Byzantine actors—covering fundamental impossibility theorems, partial synchrony, PBFT, and modern responsive/asynchronous BFT protocols.
+    modules:
+      - id: dist-s1-bft-foundations
+        code: DIST-1.1
+        title: Byzantine Fault Tolerance & Distributed Impossibility Foundations
+        why_it_matters: >-
+          Every BFT protocol and security claim is bounded by tight impossibility theorems (FLP, DLS, $n \ge 3f+1$, connectivity $\kappa \ge 2f+1$). Knowing these proofs prevents designing impossible systems.
+        prerequisites:
+          - dist-s0-foundations
+        courses:
+          - title: ETH Zürich — Principles of Distributed Computing (PODC Lecture Notes)
+            institution: ETH Zürich
+            instructor: Roger Wattenhofer
+            url: https://disco.ethz.ch/courses/podc_allstars/
+          - title: Decentralized Thoughts — Foundations of BFT & SMR Blog Course
+            institution: VMware Research / a16z Crypto Research
+            instructor: Ittai Abraham et al.
+            url: https://decentralizedthoughts.github.io/start-here/
+        books:
+          - tier: standard
+            title: "Introduction to Reliable and Secure Distributed Programming (2nd Ed.)"
+            author: Christian Cachin, Rachid Guerraoui & Luís Rodrigues
+        papers:
+          - title: "The Byzantine Generals Problem"
+            authors: Leslie Lamport, Robert Shostak & Marshall Pease
+            year: 1982
+            venue: ACM TOPLAS
+            url: https://lamport.azurewebsites.net/pubs/byz.pdf
+          - title: "The Byzantine Generals Strike Again"
+            authors: Danny Dolev
+            year: 1982
+            venue: Journal of Algorithms
+            url: https://www.cs.huji.ac.il/~dolev/pubs/byz-strike-again.pdf
+          - title: "Authenticated Algorithms for Byzantine Agreement"
+            authors: Danny Dolev & H. Raymond Strong
+            year: 1983
+            venue: SIAM J. Comput.
+            url: https://www.cs.huji.ac.il/~dolev/pubs/dolev-strong.pdf
+          - title: "Impossibility of Distributed Consensus with One Faulty Process (FLP)"
+            authors: Michael J. Fischer, Nancy A. Lynch & Michael S. Paterson
+            year: 1985
+            venue: JACM
+            url: https://groups.csail.mit.edu/tds/papers/Lynch/jacm85.pdf
+          - title: "Consensus in the Presence of Partial Synchrony (DLS)"
+            authors: Cynthia Dwork, Nancy Lynch & Larry Stockmeyer
+            year: 1988
+            venue: JACM
+            url: https://groups.csail.mit.edu/tds/papers/Lynch/jacm88.pdf
+          - title: "Practical Byzantine Fault Tolerance (PBFT)"
+            authors: Miguel Castro & Barbara Liskov
+            year: 1999
+            venue: OSDI
+            url: https://pmg.csail.mit.edu/papers/osdi99.pdf
+        labs:
+          - title: Deterministic BFT & PBFT View-Change Adversarial Simulator
+            kind: coding
+            stack: Go or Rust, deterministic event-driven network simulator
+            description: >-
+              Implement both Dolev-Strong (synchronous authenticated) and PBFT (partially synchronous) over a controllable network simulator with equivocating leaders, delayed votes, and view-change attacks, verifying safety and liveness invariants.
+            deliverable: Property-based invariant test harness demonstrating $f < n/3$ safety and $f = \lceil n/3 \rceil$ split-brain counterexample.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Checked AnkiWeb ("Byzantine", "PBFT", "FLP", "Dolev-Strong", "Byzantine Fault Tolerance") and GitHub (awesome-anki, r/AnkiComputerScience); while DDIA decks briefly introduce Byzantine faults, no community-approved deck covers FLP/DLS impossibility proofs or PBFT protocol mechanics.
+
+      - id: dist-s1-modern-bft
+        code: DIST-1.2
+        title: Modern Responsive, Leaderless & Asynchronous BFT Protocols
+        why_it_matters: >-
+          Classical PBFT suffers $O(n^2)$ view-change communication. Modern chained protocols (HotStuff) achieve linear responsiveness, while asynchronous BFT (HoneyBadgerBFT, Dumbo) eliminates timing assumptions altogether.
+        prerequisites:
+          - dist-s1-bft-foundations
+        courses:
+          - title: Stanford CS251 — Cryptocurrencies and Blockchain Technologies (Consensus Module)
+            institution: Stanford University
+            instructor: Dan Boneh
+            url: https://cs251.stanford.edu/
+          - title: CMU 15-749 — Engineering Distributed Systems
+            institution: Carnegie Mellon University
+            url: https://www.cs.cmu.edu/~dga/15-749/
+        books:
+          - tier: standard
+            title: "Foundations of Distributed Consensus and Blockchains"
+            author: Elaine Shi
+            url: https://elaineshi.com/docs/blockchain-book.pdf
+        papers:
+          - title: "HotStuff: BFT Consensus with Linearity and Responsiveness"
+            authors: Maofan Yin, Dahlia Malkhi, Michael K. Reiter, Guy Golan Gueta & Ittai Abraham
+            year: 2019
+            venue: PODC
+            url: https://arxiv.org/abs/1803.05069
+          - title: "The Honey Badger of BFT Protocols"
+            authors: Andrew Miller, Yu Xia, Kyle Croman, Elaine Shi & Dawn Song
+            year: 2016
+            venue: CCS
+            url: https://eprint.iacr.org/2016/199.pdf
+          - title: "Dumbo: Faster Asynchronous BFT Protocols"
+            authors: Bingyong Guo, Zhenliang Lu, Qiang Tang, Jing Xu & Zhenfeng Zhang
+            year: 2020
+            venue: CCS
+            url: https://eprint.iacr.org/2020/841.pdf
+          - title: "Tendermint: Byzantine Fault Tolerance in the Age of Blockchains"
+            authors: Ethan Buchman
+            year: 2016
+            venue: MSc Thesis
+            url: https://atrium.lib.uoguelph.ca/items/54592023-2c13-48f3-a6c9-310588d87346
+        labs:
+          - title: Pipelined Chained-HotStuff Prototype with Threshold Signatures
+            kind: coding
+            stack: Rust or Go, Ed25519 / BLS threshold signatures
+            description: >-
+              Implement a 3-chain pipelined HotStuff state machine with Pacemaker leader rotation and compare commit latency and message bytes per block against classical PBFT under $n = 4, 16, 64$ nodes.
+            deliverable: Scaling benchmark comparing $O(n)$ vs. $O(n^2)$ view-change overhead.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Checked AnkiWeb and GitHub for HotStuff, HoneyBadgerBFT, Dumbo, Tendermint, and asynchronous BFT; no community-approved Anki deck exists for modern responsive or asynchronous BFT protocols.
+
+  - id: dist-stage-2
+    number: 2
+    title: "Stage 2 — Research Frontiers: Arbitrary-Topology BFT & Joint-Control Live Migration"
+    summary: >-
+      Engages directly with open distributed-systems research: relaxing complete-graph assumptions in Byzantine consensus and designing zero-disruption live VM migration across hypervisor and SDN layers.
+    modules:
+      - id: dist-s2-arbitrary-topology-bft
+        code: DIST-2.1
+        title: Byzantine Consensus over Arbitrary & Dynamic Directed Topologies
+        why_it_matters: >-
+          Real wide-area networks, mesh overlays, and Neocloud interconnects are not complete graphs. Reaching agreement over arbitrary directed/dynamic graphs $G(t)$ depends on Menger's connectivity bound ($\kappa(G) \ge 2f+1$) and hybrid point-to-point + local-broadcast communication models.
+        prerequisites:
+          - dist-s1-modern-bft
+        courses:
+          - title: MIT 6.852 / 18.437 — Distributed Algorithms
+            institution: MIT
+            instructor: Nancy Lynch
+            url: https://ocw.mit.edu/courses/6-852j-distributed-algorithms-fall-2009/
+          - title: ETH Zürich — Distributed Computing & Graph Algorithms
+            institution: ETH Zürich
+            url: https://disco.ethz.ch/courses/
+        books:
+          - tier: advanced
+            title: "Distributed Algorithms"
+            author: Nancy A. Lynch
+        papers:
+          - title: "Fault-Tolerant Consensus in Directed Graphs"
+            authors: Lewis Tseng & Nitin H. Vaidya
+            year: 2015
+            venue: PODC
+            url: https://arxiv.org/abs/1208.5075
+          - title: "Exact Byzantine Consensus on Arbitrary Directed Graphs under Local Broadcast Model"
+            authors: Muhammad Samir Khan, Syed Shalan Naqvi & Nitin H. Vaidya
+            year: 2019
+            venue: PODC
+            url: https://arxiv.org/abs/1903.00560
+          - title: "Fast Agreement in Directed Graphs"
+            authors: Lewis Tseng, Nitin Vaidya & Vijay Garg
+            year: 2020
+            venue: DISC
+            url: https://arxiv.org/abs/2008.05749
+          - title: "Reaching Consensus in the Presence of Byzantine Faults: A Survey"
+            authors: Shenglong Zhang et al.
+            year: 2024
+            venue: arXiv Survey
+            url: https://arxiv.org/abs/2402.07572
+        labs:
+          - title: Arbitrary-Topology Hybrid-Communication BFT Simulator & Connectivity Analyzer
+            kind: simulation
+            stack: Rust or Go, Python (NetworkX for $\kappa(G)$ checks)
+            description: >-
+              Build a graph-topology BFT testbed implementing $S = (G(t), T, A, F, C)$ with hybrid point-to-point + local-broadcast channels over directed, scale-free, and dynamic churn topologies, verifying exact feasibility boundaries against Menger vertex-connectivity cuts.
+            deliverable: Experimental evaluation report measuring round complexity and resilience vs. graph density and churn rate.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Checked AnkiWeb and GitHub for arbitrary-topology BFT, directed-graph consensus (Tseng/Vaidya), and Menger connectivity bounds; this graduate research-frontier topic has no community-approved Anki deck.
+
+      - id: dist-s2-live-vm-migration
+        code: DIST-2.2
+        title: Zero-Disruption Live VM Migration & Hypervisor-SDN Joint Control
+        why_it_matters: >-
+          Achieving strict-bounded continuity during same-datacenter live VM migration requires co-designing compute-state transfer (hypervisor dirty-page throttling, pre-copy/post-copy) with network-state migration (SDN/OVS/eBPF forwarding updates) under closed-loop MPC and Lyapunov control.
+        prerequisites:
+          - ce-s2-virtualization
+          - dist-s0-foundations
+          - dist-s0-queueing-control
+        courses:
+          - title: Stanford CS244 — Advanced Topics in Networking (SDN & Datacenter Control)
+            institution: Stanford University
+            url: https://cs244.stanford.edu/
+          - title: Linux KVM / QEMU Live Migration Architecture Documentation
+            institution: QEMU Project
+            url: https://www.qemu.org/docs/master/devel/migration/main.html
+        books:
+          - tier: advanced
+            title: "Software-Defined Networks: A Systems Approach"
+            author: Larry Peterson, Carmelo Cascone, Brian O'Connor, Thomas Vachuska & Bruce Davie
+            url: https://sdn.systemsapproach.org/
+        papers:
+          - title: "Live Migration of Virtual Machines"
+            authors: Christopher Clark, Keir Fraser, Steven Hand, Jacob Gorm Hansen, Eric Jul, Christian Limpach, Ian Pratt & Andrew Warfield
+            year: 2005
+            venue: NSDI
+            url: https://www.usenix.org/legacy/events/nsdi05/tech/full_papers/clark/clark.pdf
+          - title: "Post-Copy Live Migration of Virtual Machines"
+            authors: Michael R. Hines, Umesh Deshpande & Kartik Gopalan
+            year: 2009
+            venue: ACM SIGOPS OSR
+            url: https://dl.acm.org/doi/10.1145/1618525.1618528
+          - title: "Transparent, Live Migration of a Software-Defined Network (LIME)"
+            authors: Soudeh Ghorbani, Cole Schlesinger, Matthew Monaco, Eric Keller, Matthew Caesar, Jennifer Rexford & David Walker
+            year: 2014
+            venue: SoCC
+            url: https://www.cs.princeton.edu/~jrex/papers/lime14.pdf
+          - title: "Virtual Machine Migration in Cloud Computing: A Survey"
+            authors: Tuan Le
+            year: 2020
+            venue: arXiv
+            url: https://arxiv.org/abs/2003.00143
+        labs:
+          - title: PCJMC Prototype — Joint Hypervisor Dirty-Page Throttling & OVS/eBPF Migration Control
+            kind: infrastructure
+            stack: KVM/QEMU, libvirt, Open vSwitch / eBPF, Linux netns, tc/netem, iperf3, wrk
+            description: >-
+              Construct a two-host emulated datacenter using Linux network namespaces and `tc`, run baseline pre-copy live migration under synthetic TCP/RPC client load, and implement a joint MPC controller coordinating QEMU bandwidth caps with SDN flow cutover to bound tail latency.
+            deliverable: Reproducible migration benchmark reporting p50/p99 client latency dip, total migration time, and downtime vs. vanilla pre-copy.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Checked AnkiWeb ("live VM migration", "KVM", "QEMU", "SDN", "Open vSwitch") and GitHub (awesome-anki, awesome-ankis); no community-approved Anki deck covers hypervisor-SDN joint control or live VM migration.
+
+  - id: dist-stage-3
+    number: 3
+    title: Stage 3 — Trust-Aware Geo-Distributed Neocloud GPU Scheduling
+    summary: >-
+      Unifies distributed systems, BFT trust models, online learning under uncertainty, and GPU serving into a rigorous geo-distributed Neocloud scheduling research track.
+    modules:
+      - id: dist-s3-neocloud-scheduling
+        code: DIST-3.1
+        title: Trust-Aware Geo-Distributed Neocloud GPU Scheduling
+        why_it_matters: >-
+          Dispatching mixed ML/compute workloads across independent, geographically dispersed Neocloud operators demands optimizing $\text{CVaR}_\alpha$ tail latency under partial queue observability, correlated regional outages, overload, and potentially malicious/Byzantine providers.
+        prerequisites:
+          - dist-s0-queueing-control
+          - dist-s1-bft-foundations
+          - mlsys-s2-llm-inference
+        courses:
+          - title: Stanford CS249r / UC Berkeley CS262a — Advanced Topics in Computer Systems
+            institution: UC Berkeley
+            url: https://people.eecs.berkeley.edu/~kubitron/courses/cs262a-F21/
+          - title: MIT 6.7900 — Machine Learning & Online Bandits / Decision-Making Foundations
+            institution: MIT
+            url: https://ocw.mit.edu/courses/
+        books:
+          - tier: advanced
+            title: "Bandit Algorithms"
+            author: Tor Lattimore & Csaba Szepesvári
+            url: https://tor-lattimore.com/downloads/book/book.pdf
+          - tier: standard
+            title: "The Datacenter as a Computer (3rd Ed.)"
+            author: Luiz André Barroso, Urs Hölzle & Parthasarathy Ranganathan
+            url: https://research.google/pubs/the-datacenter-as-a-computer-designing-warehouse-scale-machines-third-edition/
+        papers:
+          - title: "The Tail at Scale"
+            authors: Jeffrey Dean & Luiz André Barroso
+            year: 2013
+            venue: Communications of the ACM
+            url: https://research.google/pubs/the-tail-at-scale/
+          - title: "Sparrow: Distributed, Low Latency Scheduling"
+            authors: Kay Ousterhout, Patrick Wendell, Matei Zaharia & Ion Stoica
+            year: 2013
+            venue: SOSP
+            url: https://people.eecs.berkeley.edu/~matei/papers/2013/sosp_sparrow.pdf
+          - title: "Flutter: Scheduling Tasks Closer to Data Across Geo-Distributed Datacenters"
+            authors: Zhiming Hu, Baochun Li & Jun Luo
+            year: 2016
+            venue: IEEE INFOCOM
+            url: https://iqua.ece.toronto.edu/papers/zhu-infocom16.pdf
+          - title: "Gandiva: Introspective Cluster Scheduling for Deep Learning"
+            authors: Wencong Xiao et al.
+            year: 2018
+            venue: OSDI
+            url: https://www.usenix.org/conference/osdi18/presentation/xiao
+          - title: "Tiresias: A GPU Cluster Manager for Distributed Deep Learning"
+            authors: Juncheng Gu et al.
+            year: 2019
+            venue: NSDI
+            url: https://www.usenix.org/conference/nsdi19/presentation/gu
+          - title: "Themis: Fair and Efficient GPU Cluster Scheduling"
+            authors: Kshiteej Mahajan et al.
+            year: 2020
+            venue: NSDI
+            url: https://www.usenix.org/conference/nsdi20/presentation/mahajan
+        labs:
+          - title: Geo-Distributed Neocloud Discrete-Event Simulator with 6 Failure Modes
+            kind: simulation
+            stack: Python (SimPy) or Rust, NumPy, Matplotlib
+            description: >-
+              Simulate heterogeneous Neocloud regions under overload, crash, network partition, straggler/slow, correlated regional failure, and malicious result-tampering modes. Benchmark hedged requests, Sparrow-style probing, contextual bandits, and DRO-CVaR scheduling with spot-verification checks.
+            deliverable: Research paper-style evaluation matrix comparing 6 schedulers across p99/CVaR95 latency, goodput, cost, and Byzantine integrity rate.
+        cross_domain_bridge: >-
+          Connects directly to Security Research verifiable computation (Pinocchio/VC3) for untrusted Neocloud execution integrity and AI/ML Systems disaggregated inference routing.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Checked AnkiWeb and GitHub for GPU cluster scheduling, Neocloud dispatching, contextual bandits, and DRO-CVaR scheduling; no community-approved Anki deck exists for this specialized research-frontier track.
+
+capstones:
+  - id: cap-dist-arbitrary-bft
+    title: Hybrid-Communication BFT Protocol & Simulator over Arbitrary Directed Topologies
+    stack: Rust / Go, BLS Signatures, NetworkX, Property-Based Testing
+    goal: >-
+      Design, formally specify, and evaluate a Byzantine consensus protocol using hybrid point-to-point + local-broadcast channels over arbitrary dynamic directed graphs $G(t)$, measuring exact resilience vs. Menger connectivity bounds.
+    resume_signal: Publication-ready research artifact for top PhD applications (MIT, ETH Zürich, EPFL, Stanford, CMU) and protocol engineering teams.
+    modules_synthesized:
+      - dist-s1-bft-foundations
+      - dist-s1-modern-bft
+      - dist-s2-arbitrary-topology-bft
+
+  - id: cap-dist-pcjmc-migration
+    title: PCJMC KVM/QEMU + Open vSwitch/eBPF Zero-Disruption Live VM Migration Testbed
+    stack: C/Python, KVM/QEMU, libvirt, Open vSwitch, eBPF, tc/netem, Prometheus
+    goal: >-
+      Build an end-to-end joint hypervisor-SDN migration controller driven by MPC/network-calculus constraints that provably bounds client-observed throughput drop and tail latency during same-datacenter live migration.
+    resume_signal: Demonstrates rare kernel + networking + formal control mastery for cloud providers (AWS Nitro, Google Borg/Andromeda, Cloudflare, NVIDIA DGX Cloud).
+    modules_synthesized:
+      - ce-s2-virtualization
+      - dist-s0-queueing-control
+      - dist-s2-live-vm-migration
+
+  - id: cap-dist-neocloud-scheduler
+    title: Trust-Aware Geo-Distributed Neocloud GPU Scheduler & Failure-Injection Simulator
+    stack: Rust / Python (SimPy), CVXPY, OpenTelemetry, Grafana
+    goal: >-
+      Architect a decentralized adaptive GPU job dispatcher optimizing CVaR tail latency and integrity across multi-region Neoclouds under correlated outages, partial observability, and Byzantine workers.
+    resume_signal: Directly targets frontier AI infrastructure and multi-region GPU cloud companies (CoreWeave, Modal, Together, NVIDIA, Google Cloud).
+    modules_synthesized:
+      - dist-s0-queueing-control
+      - dist-s1-bft-foundations
+      - dist-s3-neocloud-scheduling
+
+career_bridges:
+  - specialty: Distributed Systems & BFT Consensus Research
+    key_prerequisites: State-Machine Replication, FLP/DLS Proofs, Arbitrary-Topology BFT, Formal Verification
+    target_orgs:
+      - ETH Zürich / EPFL / MIT PDOS / Stanford Systems Groups
+      - Commonware / Mysten Labs / Aptos Labs / Informal Systems / Cloudflare
+    entry_pathways: MS/PhD Research Assistantships, Systems Symposium (OSDI/SOSP/PODC/DISC) Artifact Evaluation
+  - specialty: Virtualization, Hypervisor & SDN Systems Engineering
+    key_prerequisites: KVM/QEMU, Linux Kernel Networking, Open vSwitch/eBPF, Control Theory
+    target_orgs:
+      - AWS (Nitro/Firecracker), Google (Borg/Andromeda), Meta (Infra), Red Hat, Cloudflare
+    entry_pathways: Systems Engineering Internships, Upstream KVM/QEMU/Cilium Open-Source PRs
+  - specialty: AI Infrastructure & Geo-Distributed GPU Scheduling
+    key_prerequisites: Queueing/CVaR Control, Distributed Consensus, LLM Inference Serving, Kubernetes
+    target_orgs:
+      - NVIDIA (DGX Cloud/Dynamo), CoreWeave, Modal, Anyscale, Together AI, Google Cloud
+    entry_pathways: AI Systems / Infrastructure Internships, Published Scheduling Simulators & Benchmarks

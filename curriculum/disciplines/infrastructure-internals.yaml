@@ -48,6 +48,11 @@ stages:
             description: >-
               Manually isolate a shell process using clone/unshare (PID, NET, MNT, UTS), assemble a merged OverlayFS rootfs, enforce a 64 MB memory.max via cgroups v2, and wire a veth pair into a private network namespace with NAT.
             deliverable: Reproducible isolation script + kernel /proc/<pid>/ns and cgroup verification log.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Searched AnkiWeb, GitHub, and Reddit for Linux namespaces, cgroups v2, OverlayFS, eBPF, and Linux kernel isolation decks; AnkiWeb Linux/kernel decks (139736516, 353829032, 2107745456) have 0 thumbs-up ratings, and GitHub bash decks (Odin94/linux-terminal-anki-deck) cover shell CLI commands rather than kernel primitives.
         cross_domain_bridge: >-
           Directly applies Operating Systems process isolation and virtual filesystem concepts from CE Stage 1 to production cloud runtime security.
 
@@ -76,8 +81,12 @@ stages:
             title: "Docker: Up & Running (3rd Ed.)"
             author: Sean P. Kane & Karl Matthias
           - tier: standard
-            title: Container Security
+            title: "Container Security (2nd Ed.)"
             author: Liz Rice
+            edition_or_year: "2026"
+          - tier: advanced
+            title: "Systems Performance: Enterprise and the Cloud (2nd Ed.)"
+            author: Brendan Gregg
         labs:
           - title: Build a Minimal OCI-Style Container Runtime in Go from Scratch
             kind: coding
@@ -85,6 +94,23 @@ stages:
             description: >-
               Write a ~300-line Go binary (`minirun`) that unpacks a rootfs tarball, configures PID/UTS/MNT/NET namespaces, applies cgroup v2 CPU/RAM caps, drops Linux capabilities, and execs an isolated command.
             deliverable: Tested Go runtime repo with rootless/capability-drop verification tests.
+        anki_decks:
+          status: available
+          decks:
+            - title: Docker
+              url: https://ankiweb.net/shared/info/1348756236
+              source: ankiweb
+              access: free
+              card_count: 97
+              evidence: "AnkiWeb: 5 thumbs-up, 0 thumbs-down; 5 positive user reviews covering Docker containers and cgroups"
+              note: Covers Docker container runtime concepts, virtualization, and cgroups; low-level OCI manifest DAGs and containerd/runc Go internals are not covered.
+            - title: Ultimate Docker
+              url: https://ankiweb.net/shared/info/1482469041
+              source: ankiweb
+              access: free
+              card_count: 55
+              evidence: "AnkiWeb: 4 thumbs-up, 0 thumbs-down; 4 positive user reviews"
+              note: Practical Docker and Podman CLI reference deck covering volumes, bridge networking, and container inspection.
 
       - id: infra-s1-prod-net
         code: INFRA-1.2
@@ -119,6 +145,30 @@ stages:
             description: >-
               Stand up a zero-inbound-port web service behind Cloudflare Tunnel, lock SSH/admin interfaces strictly to Tailscale WireGuard interfaces with ufw/nftables, and inspect TLS 1.3 handshakes and WireGuard Noise packets with tcpdump.
             deliverable: Hardened firewall/ingress runbook with verified nmap zero-open-port scan.
+        anki_decks:
+          status: available
+          decks:
+            - title: ETH Zürich Computer Networks (eth-anki)
+              url: https://github.com/XYQuadrat/eth-anki
+              source: github
+              access: open
+              card_count: 78
+              evidence: "GitHub: 18 stars; MIT license; CrowdAnki deck with 78 cards under tag eth::sem4::cn"
+              note: Covers TCP congestion control, Karn/Partridge RTT estimation, DNS, BGP, and routing from ETH Zürich's Computer Networks course.
+            - title: Cisco CCNA 200-301
+              url: https://ankiweb.net/shared/info/591991787
+              source: ankiweb
+              access: free
+              card_count: 884
+              evidence: "AnkiWeb: 266 thumbs-up, 4 thumbs-down; widely recommended on r/ITCareerQuestions and r/ccna"
+              note: Canonical TCP/IP, subnetting, routing, NAT, DNS, ACL, and VPN fundamentals; WireGuard Noise protocol and nftables internals are not covered.
+            - title: CompTIA Network+ N10-009 COMPLETE
+              url: https://ankiweb.net/shared/info/1667201337
+              source: ankiweb
+              access: free
+              card_count: 422
+              evidence: "AnkiWeb: 7 thumbs-up, 0 thumbs-down"
+              note: Covers ports, protocols, NAT gateways, DNS, and network troubleshooting CLI tools.
 
   - id: infra-stage-2
     number: 2
@@ -134,7 +184,7 @@ stages:
         prerequisites:
           - infra-s1-containers
           - infra-s1-prod-net
-          - ce-s2-distributed
+          - dist-s0-foundations
         courses:
           - title: University of Helsinki — DevOps with Kubernetes
             institution: University of Helsinki
@@ -149,6 +199,10 @@ stages:
           - tier: standard
             title: "Kubernetes: Up and Running (3rd Ed.)"
             author: Brendan Burns, Joe Beda, Kelsey Hightower & Lachlan Evenson
+          - tier: standard
+            title: "The Datacenter as a Computer (3rd Ed.)"
+            author: Luiz André Barroso, Urs Hölzle & Parthasarathy Ranganathan
+            url: https://research.google/pubs/the-datacenter-as-a-computer-designing-warehouse-scale-machines-third-edition/
           - tier: advanced
             title: "Programming Kubernetes: Developing Cloud-Native Applications"
             author: Michael Hausenblas & Stefan Schimanski
@@ -158,6 +212,11 @@ stages:
             year: 2015
             venue: EuroSys
             url: https://research.google/pubs/large-scale-cluster-management-at-google-with-borg/
+          - title: "Omega: Flexible, Scalable Schedulers for Large Compute Clusters"
+            authors: Malte Schwarzkopf, Andy Konwinski, Michael Abd-El-Malek & John Wilkes
+            year: 2013
+            venue: EuroSys
+            url: https://research.google/pubs/omega-flexible-scalable-schedulers-for-large-compute-clusters/
         labs:
           - title: Kubernetes the Hard Way + Custom Go Controller via controller-runtime
             kind: coding
@@ -165,6 +224,23 @@ stages:
             description: >-
               Bootstrap TLS PKI, etcd, apiserver, scheduler, and kubelet by hand once, then write a real Go Kubernetes Operator with a CustomResourceDefinition that reconciles status conditions idempotently using Informer caches.
             deliverable: Tested Go Kubernetes Operator with unit tests (envtest) and reconciliation metrics.
+        anki_decks:
+          status: available
+          decks:
+            - title: KCNA Certification Anki Deck (CertificationMaterials)
+              url: https://github.com/chlebik/CertificationMaterials
+              source: github
+              access: free
+              card_count: 322
+              evidence: "GitHub: 22 stars; includes KCNA_certification.apkg (322 notes)"
+              note: Covers Kubernetes control-plane components (API server, etcd, kubelet, scheduler), CRI/containerd, CNI/Cilium, and eBPF fundamentals; Go Operator internals are not covered.
+            - title: CKAD preparation exercises
+              url: https://ankiweb.net/shared/info/959373608
+              source: ankiweb
+              access: free
+              card_count: 103
+              evidence: "AnkiWeb: 5 thumbs-up, 0 thumbs-down; based on dgkanatsios/CKAD-exercises"
+              note: Hands-on Kubernetes workload, pod, ReplicaSet, and kubectl configuration drills.
 
       - id: infra-s2-iac-terraform
         code: INFRA-2.2
@@ -191,6 +267,23 @@ stages:
             description: >-
               Author modular, idempotent Terraform stacks provisioning an 8 GB CloudStack k3s Runtime Cluster, a stoppable 16 GB GCP Build VM, and an ephemeral GKE cluster with remote state locking and `terraform graph` DAG inspection.
             deliverable: Clean `terraform validate` / `plan` IaC repository powering this platform.
+        anki_decks:
+          status: available
+          decks:
+            - title: Terraform Associate Study Guide Anki Deck
+              url: https://github.com/allister-grange/terraform-associate-guide-003
+              source: github
+              access: open
+              card_count: 170
+              evidence: "GitHub: 94 stars; GPL-3.0 license; includes terraform-anki-deck.apkg (170 notes)"
+              note: Covers Terraform state, providers, modules, declarative resource graphs, and HashiCorp Terraform Associate concepts.
+            - title: Terraform fundamentals
+              url: https://ankiweb.net/shared/info/519359512
+              source: ankiweb
+              access: free
+              card_count: 160
+              evidence: "AnkiWeb: 4 thumbs-up, 0 thumbs-down; 4 positive written reviews"
+              note: Cloze-deletion deck covering HCL configuration language, dynamic blocks, expressions, and Terraform CLI.
 
       - id: infra-s2-observability
         code: INFRA-2.3
@@ -214,12 +307,21 @@ stages:
           - tier: advanced
             title: "Prometheus: Up & Running (2nd Ed.)"
             author: Julien Pivotto & Brian Brazil
+          - tier: standard
+            title: "Observability Engineering (2nd Ed.)"
+            author: Charity Majors, Liz Fong-Jones & George Miranda
+            edition_or_year: "2026"
         papers:
           - title: "Gorilla: A Fast, Scalable, In-Memory Time Series Database"
             authors: Tuomas Pelkonen et al.
             year: 2015
             venue: VLDB
             url: https://www.vldb.org/pvldb/vol8/p1816-teller.pdf
+          - title: "Dapper, a Large-Scale Distributed Systems Tracing Infrastructure"
+            authors: Benjamin H. Sigelman et al.
+            year: 2010
+            venue: Google Technical Report
+            url: https://research.google/pubs/dapper-a-large-scale-distributed-systems-tracing-infrastructure/
         labs:
           - title: Instrument a Go Microservice with RED Metrics, SLO Burn-Rate Alerts & Grafana Dashboards
             kind: coding
@@ -227,6 +329,11 @@ stages:
             description: >-
               Expose custom Prometheus histograms/gauges from `services/prober`, configure ServiceMonitor scraping within an 8 GB RAM budget, write multi-window SLO error-budget alerts, and version-control Grafana dashboards as code.
             deliverable: Provisioned Grafana dashboard + firing alert test under synthetic latency injection.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Searched AnkiWeb, GitHub, and Reddit for Prometheus TSDB, PromQL, Grafana, OpenTelemetry, and Google SRE Anki decks; AnkiWeb SRE decks (36912554 with +2/-0, 1014055110 with +1/-0) fall below the >=3 thumbs-up threshold, and no >=10-star GitHub repository covers Prometheus TSDB or SLO error-budget math.
 
   - id: infra-stage-3
     number: 3
@@ -258,8 +365,14 @@ stages:
             title: "GitOps and Kubernetes"
             author: Billy Yuen, Alexander Matyushentsev, Todd Ekenstam & Jesse Suen
           - tier: standard
-            title: "Team Topologies: Organizing Business and Technology Teams for Fast Flow"
+            title: "Team Topologies (2nd Ed.): Organizing Business and Technology Teams for Fast Flow"
             author: Matthew Skelton & Manuel Pais
+        papers:
+          - title: "in-toto: Providing Farm-to-Table Guarantees for Bits and Bytes"
+            authors: Santiago Torres-Arias et al.
+            year: 2019
+            venue: USENIX Security
+            url: https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias
         labs:
           - title: End-to-End Signed Supply Chain (GitLab CI -> Harbor/Trivy -> Cosign -> Kyverno -> Argo CD)
             kind: infrastructure
@@ -267,6 +380,11 @@ stages:
             description: >-
               Wire a pipeline that rejects CRITICAL CVEs in Harbor, signs passing digests with cosign, replicates signed images to GHCR, verifies signatures at Kubernetes admission via Kyverno, and reconciles deployments via Argo CD.
             deliverable: Verified rejection of an unsigned test Pod by Kyverno + green signed Argo CD rollout.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Searched AnkiWeb and GitHub for Argo CD, GitOps, Harbor, Trivy, Sigstore/cosign, Kyverno, and SOPS Anki decks; no qualifying deck covers cloud-native supply-chain security or GitOps reconciliation (AnkiWeb 821083087 has +6/-1 but only 15 generic CI/CD interview trivia cards, and 1466380469 has 0 thumbs-up).
         cross_domain_bridge: >-
           Directly exercises distributed systems reconciliation (CE Stage 2) and mirrors CERN IT's real production infrastructure (GitLab + Harbor + Kubernetes + Prometheus/Grafana).
 
@@ -297,6 +415,18 @@ capstones:
       - infra-s1-containers
       - infra-s2-k8s-internals
       - infra-s2-observability
+
+  - id: cap-infra-llm-platform
+    title: Progressive Distributed Go App to GitOps-Managed Distributed LLM Inference Platform
+    stack: Go, Docker, Terraform, Kubernetes, Argo CD, OpenTelemetry, Prometheus, vLLM/SGLang
+    goal: >-
+      Evolve a single distributed Go microservice step-by-step through Linux isolation, containerization, Terraform provisioning, Kubernetes orchestration, Argo CD GitOps, SLO observability, and finally GPU-aware distributed LLM inference serving with batching and cost telemetry.
+    resume_signal: Directly unifies DevOps/Platform/SRE certification mastery with frontier AI infrastructure engineering.
+    modules_synthesized:
+      - infra-s2-k8s-internals
+      - infra-s2-observability
+      - infra-s3-supply-chain-gitops
+      - mlsys-s2-llm-inference
 
 career_bridges:
   - specialty: Platform Engineering, SRE & Cloud-Native Infrastructure

@@ -2,7 +2,7 @@ id: economics
 title: Economics & Economic History
 subtitle: Quantitative Micro/Macro, Econometrics, Monetary History & Political Economy of Compute
 category: humanities
-status: flagship
+status: seeded
 accent: peach
 summary: >-
   A 4-stage analytical curriculum combining MIT/Yale/Stanford microeconomics, macroeconomics, game theory, and causal econometrics with deep economic history—putting Graeber's anthropological critique in direct dialogue with orthodox monetary historians, institutionalists, and semiconductor industrial economics.
@@ -48,6 +48,21 @@ stages:
             description: >-
               Simulate multi-agent first-price vs. second-price (Vickrey) GPU-cluster spot auctions with asymmetric valuations to verify truthful bidding dominance and revenue equivalence empirically.
             deliverable: Reproducible Python notebook with bidder strategy payoff curves.
+        anki_decks:
+          status: available
+          decks:
+            - title: "AP Microeconomics and AP Macroeconomics"
+              url: https://ankiweb.net/shared/info/124249847
+              source: ankiweb
+              access: free
+              evidence: "AnkiWeb: 33 thumbs up, 0 thumbs down (33 reviews, 763 notes); endorsed on r/Anki"
+              note: "Covers microeconomic supply/demand, elasticity, market structures, and introductory oligopoly payoff matrices; standalone game-theory decks on AnkiWeb/GitHub lacked >=3 ratings or >=10 stars."
+            - title: "Principles of Economics Part 1"
+              url: https://ankiweb.net/shared/info/1336898813
+              source: ankiweb
+              access: free
+              evidence: "AnkiWeb: 3 thumbs up, 0 thumbs down (3 reviews, 56 notes)"
+              note: "Vocabulary deck compiled for Johns Hopkins Online Principles of Economics (Mankiw Chapters 1-6)."
 
       - id: econ-s0-econometrics
         code: ECON-0.2
@@ -82,6 +97,27 @@ stages:
             description: >-
               Estimate a synthetic-control or difference-in-differences causal impact on regional GDP/exports following an actual trade or tariff shock, including parallel-trends placebo checks.
             deliverable: Clean econometrics notebook with robustness checks and confidence bands.
+        anki_decks:
+          status: available
+          decks:
+            - title: "Econometrics - Introductory econometrics (Wooldridge)"
+              url: https://ankiweb.net/shared/info/330887766
+              source: ankiweb
+              access: free
+              evidence: "AnkiWeb: 3 thumbs up, 0 thumbs down (3 reviews, 108 notes)"
+              note: "Covers OLS assumptions, heteroskedasticity tests (Breusch-Pagan), endogeneity (Durbin-Wu-Hausman), and instrumental variables from Wooldridge."
+            - title: "Basic statistical terms and intuition"
+              url: https://ankiweb.net/shared/info/1910277426
+              source: ankiweb
+              access: free
+              evidence: "AnkiWeb: 4 thumbs up, 0 thumbs down (3 reviews, 186 notes)"
+              note: "Intuition-focused statistics deck covering linear regression, independence, cross-validation, and causality."
+            - title: "Statistics by Brian Spiering"
+              url: https://ankiweb.net/shared/info/1185285155
+              source: ankiweb
+              access: free
+              evidence: "AnkiWeb: 3 thumbs up, 0 thumbs down (3 reviews, 830 notes)"
+              note: "Broad statistical foundations, probability distributions, regression, and Bayesian inference."
 
   - id: econ-stage-1
     number: 1
@@ -121,6 +157,15 @@ stages:
             description: >-
               Track M2, Fed/BoT/ECB balance-sheet expansion, policy rates, and CPI across 2008–2025 to empirically test quantity-theory velocity breakdowns and exchange-rate pass-through.
             deliverable: Quantitative macro notebook with annotated regime-shift charts.
+        anki_decks:
+          status: available
+          decks:
+            - title: "AP Microeconomics and AP Macroeconomics"
+              url: https://ankiweb.net/shared/info/124249847
+              source: ankiweb
+              access: free
+              evidence: "AnkiWeb: 33 thumbs up, 0 thumbs down (33 reviews, 763 notes); endorsed on r/Anki"
+              note: "Macroeconomics subdecks cover AD/AS, money creation, central bank monetary policy tools, and open-economy FX; no standalone Perry Mehrling Money View deck passed community thresholds."
 
   - id: econ-stage-2
     number: 2
@@ -167,6 +212,10 @@ stages:
             description: >-
               Analyze debt-to-GDP, foreign-currency vs. domestic-currency debt share, real yields, and post-crisis recovery across Thailand (1997), Argentina, Japan, and the US to evaluate Graeber vs. orthodox sovereign risk models.
             deliverable: Reproducible dataset audit + 1,500-word critical comparison memo.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: "Searched AnkiWeb, Reddit (r/Economics, r/Anki), and GitHub for monetary history, sovereign debt, Graeber, Reinhart-Rogoff, Friedman-Schwartz, and Eichengreen; no qualifying community-approved deck exists."
 
       - id: econ-s2-institutions
         code: ECON-2.2
@@ -201,6 +250,10 @@ stages:
             description: >-
               Compare Economic Complexity Index (ECI), manufacturing value-add, and R&D % of GDP trajectories for Taiwan, South Korea, Singapore, Thailand, and Malaysia from 1980–2024.
             deliverable: Quantitative comparative development report with reproducible charts.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: "Searched AnkiWeb, Reddit, and GitHub for development economics, comparative institutions, Acemoglu & Robinson, and East Asian industrial state capacity; no qualifying community-approved deck exists."
 
   - id: econ-stage-3
     number: 3
@@ -238,6 +291,10 @@ stages:
             deliverable: Interactive Python financial model & industry economics brief.
         cross_domain_bridge: >-
           Directly informs Computer Engineering hardware/cloud economics and International Relations semiconductor geopolitics.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: "Searched AnkiWeb, Reddit, and GitHub for semiconductor supply-chain economics, data-center capex, and energy economics; only device-physics semiconductor decks exist, with no qualifying economics deck."
 
 capstones:
   - id: cap-econ-compute-ipe

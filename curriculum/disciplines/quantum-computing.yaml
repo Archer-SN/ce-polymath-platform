@@ -55,6 +55,11 @@ stages:
             deliverable: Unit-tested simulator verified against analytical Bloch-sphere $T_1$/$T_2$ relaxation curves.
         cross_domain_bridge: >-
           Extends Physics Stage 1 Quantum Mechanics into tensor-product Hilbert spaces ($\mathcal{H}^{\otimes n}$) and connects directly to Philosophy's quantum foundations (Bell-CHSH).
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Checked AnkiWeb, GitHub, HN, and r/QuantumComputing/r/Anki; RWTH Aachen Quantum Information Theory (1717583279) has only 2 thumbs up (< 3 threshold) without external citation, QCVC AnkiWeb upload (1799825685) has 0 ratings, and quantum.country/qcvc is a standalone web mnemonic essay rather than a verified Anki deck.
 
       - id: qc-s0-complexity
         code: QC-0.2
@@ -87,6 +92,11 @@ stages:
             description: >-
               Build a 24–28 qubit statevector simulator in C++20 applying single- and two-qubit gates via bit-indexed cache-blocked loops, then add 2-qubit gate fusion to cut DRAM traffic and benchmark against Roofline memory bandwidth.
             deliverable: Scaling benchmark ($n = 16\text{ to }26$ qubits) reporting GB/s memory roof utilization.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Checked AnkiWeb, GitHub, HN, and r/QuantumComputing for quantum circuits, Clifford+T universality, Solovay-Kitaev, and BQP/QMA complexity Anki decks; QCVC AnkiWeb upload (1799825685) has 0 ratings and no GitHub repo >= 10 stars hosts a verified Anki deck for quantum complexity.
 
   - id: qc-stage-1
     number: 1
@@ -132,6 +142,11 @@ stages:
             description: >-
               Implement Quantum Fourier Transform, controlled-unitary QPE, and Beauregard-style modular arithmetic to factor small composites ($N=15, 21$) and measure phase precision scaling vs. ancilla count $t$.
             deliverable: Reproducible gate-count ($T$-count and CNOT depth) resource estimation table.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Checked AnkiWeb, GitHub, HN, and r/QuantumComputing for QFT, QPE, Shor's algorithm, Grover amplification, and Nielsen & Chuang Ch. 4-6 Anki decks; only 0-rated AnkiWeb ports (1799825685) or unstarred Qiskit prep repos (JanLahmann/qiskit-developer-certification-prep, 1 star) were found.
 
       - id: qc-s1-qsvt
         code: QC-1.2
@@ -168,6 +183,11 @@ stages:
             description: >-
               Simulate real-time evolution $e^{-iHt}$ of a 1D transverse-field Ising spin chain using 1st/2nd-order Trotter-Suzuki product formulas and compare operator-norm error and circuit depth against QSP polynomial approximations.
             deliverable: Convergence plot verifying $\mathcal{O}(t^2/r)$ vs. $\mathcal{O}(t^3/r^2)$ scaling and QSP phase-angle synthesis.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Checked AnkiWeb, GitHub, and r/QuantumComputing/r/Anki for Hamiltonian simulation, Trotter-Suzuki, Quantum Signal Processing (QSP), and QSVT Anki decks; no community-approved Anki deck exists for these graduate quantum algorithms topics.
 
   - id: qc-stage-2
     number: 2
@@ -221,6 +241,11 @@ stages:
               Simulate distance $d = 3, 5, 7, 9$ rotated surface codes under circuit-level depolarizing noise using Stim, decode syndromes with Minimum-Weight Perfect Matching (PyMatching), and extract the empirical error-correction threshold $p_{\text{th}} \approx 0.7\text{--}1\%$.
             deliverable: Logical vs. physical error-rate crossing plot + decoding latency histogram.
             url: https://github.com/quantumlib/Stim
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Checked AnkiWeb, GitHub, and r/QuantumComputing for stabilizer codes, surface codes, qLDPC, Stim, and Gottesman QEC Anki decks; RWTH QIT (1717583279, 2 thumbs up) only touches basic QEC conditions and no dedicated QEC Anki deck meets community-approval thresholds.
 
       - id: qc-s2-hardware-control
         code: QC-2.2
@@ -257,7 +282,12 @@ stages:
               Design a fixed-point IQ digital down-converter, matched filter discriminator for dispersive qubit readout, and deterministic cycle-accurate AWG pulse sequencer in SystemVerilog verified in Verilator under a $<500\text{ ns}$ feedback latency budget.
             deliverable: Synthesizable RTL module + Verilator timing/fidelity verification testbench.
         cross_domain_bridge: >-
-          Directly mirrors CERN's Level-1 FPGA trigger and RF cavity electronics (Physics 3.3 & CE 1.3)—identical low-latency DSP, high-speed transceivers, and cryogenic thermal engineering.
+          Directly parallels low-latency FPGA datapaths in Quantitative Trading (QUANT-2.2) and Computer Engineering RTL co-design (CE-1.3)—identical deterministic DSP, high-speed transceivers, and strict cycle-accurate latency budgets.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Checked AnkiWeb, GitHub, and r/QuantumComputing for superconducting qubits, circuit QED, cryo-CMOS, and FPGA quantum readout/control Anki decks; no community-approved Anki decks exist for quantum hardware control systems.
 
   - id: qc-stage-3
     number: 3
@@ -273,8 +303,8 @@ stages:
         prerequisites:
           - qc-s1-qsvt
           - qc-s2-qec
-          - ce-s2-gpu-parallel
-          - ce-s2-compilers-mlsys
+          - mlsys-s0-parallel-cuda
+          - mlsys-s1-compilers
         courses:
           - title: NVIDIA CUDA-Q & cuQuantum Academic Training Curriculum
             institution: NVIDIA
@@ -305,7 +335,12 @@ stages:
               Implement a SABRE heuristic SWAP router targeting a heavy-hex coupling map to minimize two-qubit gate overhead, and build a custom CUDA batched statevector/contraction kernel benchmarked against NVIDIA cuStateVec on Google Colab/GPU.
             deliverable: Compiler pass benchmark (CNOT depth reduction) + GPU roofline throughput report.
         cross_domain_bridge: >-
-          Unifies GPU/CUDA kernel optimization (CE 2.2), LLVM/MLIR compiler design (CE 2.3), and CERN QTI's hybrid classical-quantum supercomputing architecture.
+          Unifies GPU/CUDA kernel optimization (MLSYS-0.2), LLVM/MLIR compiler design (MLSYS-1.2), and hybrid classical-quantum supercomputing architecture.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Checked AnkiWeb, GitHub, and r/QuantumComputing for ZX-calculus, quantum qubit routing (SABRE), QIR/MLIR compilers, and cuQuantum/CUDA-Q tensor-network simulation Anki decks; no community-approved Anki decks exist for quantum compiler/GPU simulation engineering.
 
 capstones:
   - id: cap-qc-cuda-sim

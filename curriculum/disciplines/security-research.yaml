@@ -1,0 +1,381 @@
+id: security-research
+title: Computer & Systems Security Research
+subtitle: From Binary/Kernel Isolation & Hardware Side-Channels to Supply-Chain Provenance & Verifiable Computation
+category: stem
+status: flagship
+accent: red
+summary: >-
+  A research-driven 4-stage Computer Security curriculum built from systems internals upward—covering memory safety and automated vulnerability discovery, applied cryptography, Linux kernel/eBPF and network hardening, microarchitectural side-channels, software supply-chain provenance, execution integrity via TEEs/verifiable computation, and Byzantine/AI adversarial systems.
+target_audience: >-
+  Advanced Computer Engineering students pursuing security research, systems/kernel hardening, applied cryptography, confidential computing, or cloud supply-chain security roles.
+
+stages:
+  - id: sec-stage-0
+    number: 0
+    title: Stage 0 — Systems Security & Applied Cryptography Foundations
+    summary: >-
+      Builds dual fluency in offensive/defensive binary & OS security alongside rigorous modern cryptography and protocol verification.
+    modules:
+      - id: sec-s0-systems-binary
+        code: SEC-0.1
+        title: Systems Security, Memory Safety & Automated Vulnerability Discovery
+        why_it_matters: >-
+          Memory corruption, confused-deputy bugs, type confusion, and logic flaws persist across critical C/C++ infrastructure. Understanding exploit primitives, sanitizers, coverage-guided fuzzing, and CFI builds real security intuition.
+        prerequisites:
+          - ce-s1-os
+          - ce-s1-arch
+        courses:
+          - title: MIT 6.858 (6.5660) — Computer Systems Security
+            institution: MIT
+            instructor: Nickolai Zeldovich
+            url: https://css.csail.mit.edu/6.858/
+          - title: Arizona State University — pwn.college (Systems Security Dojo)
+            institution: Arizona State University
+            instructor: Yan Shoshitaishvili & Connor Nelson
+            url: https://pwn.college/
+        books:
+          - tier: standard
+            title: "Security Engineering (3rd Ed.)"
+            author: Ross Anderson
+            url: https://www.cl.cam.ac.uk/archive/rja14/book.html
+          - tier: advanced
+            title: "The Fuzzing Book"
+            author: Andreas Zeller, Rahul Gopinath, Marcel Böhme, Gordon Fraser & Christian Holler
+            url: https://www.fuzzingbook.org/
+        labs:
+          - title: Coverage-Guided AFL++/libFuzzer Harness & ASan Audit of a C Parser
+            kind: coding
+            stack: C/C++, AFL++ / libFuzzer, AddressSanitizer, UBSan, GDB
+            description: >-
+              Write a persistent-mode fuzzing harness against an open-source C binary/protocol parser, triage crashes under ASan/UBSan, classify root causes, and author a minimal regression-tested security patch.
+            deliverable: Crash-reproducer writeup, root-cause advisory, and verified patch diff.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Searched AnkiWeb, GitHub, and Reddit (r/oscp, r/netsec, r/AnkiComputerScience) for MIT 6.858, pwn.college, fuzzing, memory safety, and binary exploitation decks; CompTIA Pentest+ (1871664917) has 0 thumbs-up, PhisherFTW/Security-Anki-Notes has 1 GitHub star, and no community-approved deck covers vulnerability discovery.
+
+      - id: sec-s0-applied-crypto
+        code: SEC-0.2
+        title: Applied Cryptography, Threshold Schemes & Protocol Security
+        why_it_matters: >-
+          Modern distributed systems, Sigstore signing, WireGuard tunnels, TLS 1.3, and BFT consensus depend on AEAD, signatures, Merkle trees, threshold cryptography, and rigorous reduction-based security assumptions.
+        prerequisites:
+          - ce-s0-systems-c
+          - phys-s0-hep-stats
+        courses:
+          - title: Stanford CS255 — Introduction to Cryptography
+            institution: Stanford University
+            instructor: Dan Boneh
+            url: https://crypto.stanford.edu/~dabo/courses/cs255/
+          - title: Stanford CS355 — Topics in Cryptography (Threshold, MPC & ZK)
+            institution: Stanford University
+            url: https://cs355.stanford.edu/
+        books:
+          - tier: standard
+            title: "A Graduate Course in Applied Cryptography"
+            author: Dan Boneh & Victor Shoup
+            url: https://toc.cryptobook.us/
+          - tier: advanced
+            title: "Introduction to Modern Cryptography (3rd Ed.)"
+            author: Jonathan Katz & Yehuda Lindell
+        papers:
+          - title: "The Transport Layer Security (TLS) Protocol Version 1.3 (RFC 8446)"
+            authors: Eric Rescorla
+            year: 2018
+            venue: IETF RFC
+            url: https://datatracker.ietf.org/doc/html/rfc8446
+        labs:
+          - title: Authenticated Noise-Inspired Handshake & Merkle Transparency Log Verifier
+            kind: coding
+            stack: Go or Rust (`x/crypto`, Ed25519, HKDF, ChaCha20-Poly1305)
+            description: >-
+              Implement an ephemeral X25519 + AEAD encrypted channel with replay protection and a verifiable append-only Merkle inclusion-proof checker modeled on Sigstore Rekor / Certificate Transparency.
+            deliverable: Protocol state-machine specification + adversarial unit tests (bit-flip, replay, downgrade attacks).
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Searched AnkiWeb, GitHub, and Reddit for Stanford CS255/CS355, Boneh & Shoup, Katz & Lindell, TLS 1.3, and applied cryptography Anki decks; WGU D334 Intro to Cryptography (481413336) has 0 thumbs-up and Cryptographic Algorithms (94061311, 13 cards) has +2/-0 ratings, below the >=3 threshold.
+
+  - id: sec-stage-1
+    number: 1
+    title: Stage 1 — Kernel/Network Hardening & Microarchitectural Security
+    summary: >-
+      Moves down into Linux kernel isolation boundaries (seccomp, LSM, eBPF), BGP/SDN network security, and speculative-execution / DRAM hardware attacks.
+    modules:
+      - id: sec-s1-network-kernel
+        code: SEC-1.1
+        title: Kernel Isolation, eBPF/LSM Hardening & Network Security
+        why_it_matters: >-
+          Multi-tenant cloud clusters and container hosts survive or fall on namespace isolation, seccomp-bpf syscall filtering, Linux Security Modules (LSM/AppArmor/SELinux), eBPF runtime enforcement, and authenticated routing (BGP/RPKI).
+        prerequisites:
+          - sec-s0-systems-binary
+          - ce-s1-networking
+          - infra-s0-kernel-primitives
+        courses:
+          - title: UC Berkeley CS 161 — Computer Security
+            institution: UC Berkeley
+            url: https://cs161.org/
+          - title: Linux Kernel Security & eBPF LSM Documentation
+            institution: Linux Kernel Organization
+            url: https://docs.kernel.org/bpf/prog_lsm.html
+        books:
+          - tier: standard
+            title: "Learning eBPF"
+            author: Liz Rice
+            url: https://isovalent.com/books/learning-ebpf/
+        papers:
+          - title: "eBPF Security: Opportunities and Challenges (Systematization)"
+            authors: Jinghao Jia et al.
+            year: 2023
+            venue: USENIX / arXiv
+            url: https://arxiv.org/abs/2308.05589
+        labs:
+          - title: eBPF LSM Syscall-Anomaly Monitor & Container-Escape Defense Policy
+            kind: infrastructure
+            stack: C (libbpf/CO-RE), Go (cilium/ebpf), Linux namespaces, seccomp
+            description: >-
+              Attach an eBPF LSM/tracepoint monitor detecting anomalous `execve`, `ptrace`, raw socket, and mount operations inside isolated container namespaces, and enforce least-privilege seccomp profiles.
+            deliverable: Tested eBPF sensor emitting structured JSON alerts with measured per-syscall overhead.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Searched AnkiWeb, GitHub, and Reddit for UC Berkeley CS 161, Linux kernel seccomp/eBPF/LSM hardening, and network security engineering decks; Information Security ETH (1713368629) has 0 thumbs-up, Security+ decks (2012142972, 310786246) have 0-2 thumbs-up, and CISSP/CyberOps decks cover management/SOC operations rather than kernel isolation.
+
+      - id: sec-s1-microarch-hw
+        code: SEC-1.2
+        title: Microarchitectural & Hardware Security
+        why_it_matters: >-
+          Software isolation fails when speculative execution, cache timing, branch predictors, or DRAM Rowhammer leak secrets across privilege rings, VMs, and tenants sharing silicon.
+        prerequisites:
+          - ce-s1-arch
+          - sec-s0-systems-binary
+        courses:
+          - title: ETH Zürich — Hardware Security & Microarchitectural Attacks
+            institution: ETH Zürich
+            instructor: Kaveh Razavi & Onur Mutlu (SAFARI)
+            url: https://comsec.ethz.ch/teaching/
+          - title: MIT 6.888 — Secure Hardware Design
+            institution: MIT
+            instructor: Mengjia Yan
+            url: https://people.csail.mit.edu/mengjia/
+        books:
+          - tier: standard
+            title: "Hardware Security: A Hands-on Learning Approach"
+            author: Swarup Bhunia & Mark Tehranipoor
+        papers:
+          - title: "Spectre Attacks: Exploiting Speculative Execution"
+            authors: Paul Kocher et al.
+            year: 2019
+            venue: IEEE S&P
+            url: https://spectreattack.com/spectre.pdf
+          - title: "Meltdown: Reading Kernel Memory from User Space"
+            authors: Moritz Lipp et al.
+            year: 2018
+            venue: USENIX Security
+            url: https://meltdownattack.com/meltdown.pdf
+          - title: "Flipping Bits in Memory Without Accessing Them (Rowhammer)"
+            authors: Yoongu Kim et al.
+            year: 2014
+            venue: ISCA
+            url: https://users.ece.cmu.edu/~omutlu/pub/dram-rowhammer_isca14.pdf
+        labs:
+          - title: Flush+Reload Cache Timing Side-Channel & Constant-Time Mitigation Lab
+            kind: coding
+            stack: C, x86-64/ARM assembly, Linux `perf`
+            description: >-
+              Reproduce a controlled user-space Flush+Reload timing channel on a lookup table, quantify bit-recovery accuracy across cache-line strides, and verify signal collapse after replacing with constant-time bit-sliced logic.
+            deliverable: Latency histogram report + reproducible side-channel mitigation benchmark.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Searched AnkiWeb, GitHub, and Reddit for microarchitectural attacks, Spectre, Meltdown, Rowhammer, cache timing side-channels, and hardware security Anki decks; no qualifying shared decks exist on AnkiWeb or GitHub.
+
+  - id: sec-stage-2
+    number: 2
+    title: Stage 2 — Supply-Chain Provenance & Verifiable Computation
+    summary: >-
+      Addresses the trust crisis of modern cloud and multi-provider compute: securing CI/CD build graphs end-to-end and verifying untrusted remote execution integrity.
+    modules:
+      - id: sec-s2-supply-chain
+        code: SEC-2.1
+        title: Container, Cloud-Native & Software Supply-Chain Security
+        why_it_matters: >-
+          Compromising the compiler, CI runner, or container registry bypasses application-level defenses completely. Cryptographic provenance (in-toto, SLSA, Sigstore/cosign, SBOMs) guarantees every running image came from verified source and build steps.
+        prerequisites:
+          - sec-s0-applied-crypto
+          - infra-s1-containers
+          - infra-s2-k8s-internals
+        courses:
+          - title: SLSA Framework Specification (Supply-chain Levels for Software Artifacts)
+            institution: OpenSSF / Linux Foundation
+            url: https://slsa.dev/spec/v1.0/
+          - title: Sigstore Architecture & Cosign Transparency Docs
+            institution: OpenSSF / Sigstore
+            url: https://docs.sigstore.dev/
+        books:
+          - tier: standard
+            title: "Container Security (2nd Ed.)"
+            author: Liz Rice
+            edition_or_year: "2026"
+        papers:
+          - title: "in-toto: Providing Farm-to-Table Guarantees for Bits and Bytes"
+            authors: Santiago Torres-Arias, Hammad Afzali, Trishank Karthik Kuppusamy, Reza Curtmola & Justin Cappos
+            year: 2019
+            venue: USENIX Security
+            url: https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias
+          - title: "Reflections on Trusting Trust"
+            authors: Ken Thompson
+            year: 1984
+            venue: Communications of the ACM
+            url: https://www.cs.cmu.edu/~rdriley/487/papers/Thompson_1984_ReflectionsonTrustingTrust.pdf
+        labs:
+          - title: Reproducible Build + in-toto/SLSA Attestation & Kyverno Admission Gate
+            kind: infrastructure
+            stack: GitLab CI / GitHub Actions, Trivy, cosign, Kyverno, Syft SBOM
+            description: >-
+              Generate signed SPDX SBOMs and SLSA provenance predicates alongside container digests, then configure Kyverno cluster policies rejecting both unsigned images and tampered build-step attestations.
+            deliverable: Verified rejection transcript for unsigned, tampered-SBOM, and CRITICAL-CVE test images.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Searched AnkiWeb and GitHub for SLSA, in-toto, Sigstore/cosign, SBOM, CKS, and container supply-chain security Anki decks; no qualifying AnkiWeb deck exists, and application-security-projects/owasp-application-security-verification-standard-anki-deck has only 2 GitHub stars (<10 threshold).
+
+      - id: sec-s2-verifiable-compute
+        code: SEC-2.2
+        title: Execution Integrity, TEEs & Verifiable Computation
+        why_it_matters: >-
+          When outsourcing sensitive workloads to independent Neocloud GPU providers, clients need cryptographic proofs (SNARKs/STARKs) or hardware-attested Confidential Computing (Intel TDX, AMD SEV-SNP) to verify computations ran honestly.
+        prerequisites:
+          - sec-s0-applied-crypto
+          - sec-s1-microarch-hw
+          - dist-s1-bft-foundations
+        courses:
+          - title: ZK Learning MOOC — Zero-Knowledge Proofs & Verifiable Computation
+            institution: UC Berkeley (RDI)
+            instructor: Dan Boneh, Shafi Goldwasser, Dawn Song & Justin Thaler
+            url: https://zk-learning.org/
+          - title: Confidential Computing Consortium Technical Architecture
+            institution: Linux Foundation / CCC
+            url: https://confidentialcomputing.io/
+        books:
+          - tier: advanced
+            title: "Proofs, Arguments, and Zero-Knowledge"
+            author: Justin Thaler
+            url: https://people.cs.georgetown.edu/jthaler/ProofsArgsAndZK.pdf
+        papers:
+          - title: "Pinocchio: Nearly Practical Verifiable Computation"
+            authors: Bryan Parno, Jon Howell, Craig Gentry & Mariana Raykova
+            year: 2013
+            venue: IEEE S&P
+            url: https://eprint.iacr.org/2013/279.pdf
+          - title: "VC3: Trustworthy Data Analytics in the Cloud Using SGX"
+            authors: Felix Schuster et al.
+            year: 2015
+            venue: IEEE S&P
+            url: https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/vc3.pdf
+        labs:
+          - title: Remote-Worker Integrity Verifier (Spot-Checking vs. ZK Proof Prototype)
+            kind: coding
+            stack: Rust or Python, cryptographic commitments / zkVM prototype
+            description: >-
+              Compare three execution-integrity mechanisms for outsourced matrix/inference jobs: redundant quorum execution ($2f+1$), probabilistic Freivalds spot-checking ($O(n^2)$ for matmul), and a compact SNARK/STARK proof prototype.
+            deliverable: Overhead benchmark (prover time, verifier time, proof size, detection probability).
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Searched AnkiWeb and GitHub for zero-knowledge proofs, SNARKs/STARKs, Justin Thaler, Intel SGX/TDX, AMD SEV-SNP, and verifiable computation Anki decks; no qualifying community-approved deck exists for this graduate topic.
+
+  - id: sec-stage-3
+    number: 3
+    title: Stage 3 — Byzantine Adversarial Systems & AI Security Research
+    summary: >-
+      Synthesizes distributed trust, hardware/kernel security, and ML systems into threat modeling for adversarial multi-region clouds and modern foundation-model pipelines.
+    modules:
+      - id: sec-s3-adversarial-systems
+        code: SEC-3.1
+        title: Byzantine Adversarial Systems & AI/ML Security Research
+        why_it_matters: >-
+          Frontier security research spans Sybil/Eclipse resistance, malicious scheduler manipulation in geo-distributed Neoclouds, weight/supply-chain tampering, and adversarial robustness of deployed ML systems.
+        prerequisites:
+          - sec-s1-network-kernel
+          - sec-s2-verifiable-compute
+          - mlsys-s0-ml-math
+        courses:
+          - title: UC Berkeley / Stanford Security Seminar & Adversarial ML Reading Group
+            institution: Stanford / UC Berkeley
+            url: https://nicholas.carlini.com/writing/2024/my-favorite-papers.html
+        books:
+          - tier: standard
+            title: "Adversarial Machine Learning"
+            author: Yevgeniy Vorobeychik & Murat Kantarcioglu
+        papers:
+          - title: "Eclipse Attacks on Bitcoin's Peer-to-Peer Network"
+            authors: Ethan Heilman, Alison Kendler, Aviv Zohar & Sharon Goldberg
+            year: 2015
+            venue: USENIX Security
+            url: https://www.usenix.org/conference/usenixsecurity15/technical-sessions/presentation/heilman
+          - title: "Poisoning Web-Scale Training Datasets is Practical"
+            authors: Nicholas Carlini et al.
+            year: 2024
+            venue: IEEE S&P
+            url: https://arxiv.org/abs/2302.10149
+        labs:
+          - title: Threat Model & Red-Team Audit of a Geo-Distributed Inference Pipeline
+            kind: simulation
+            stack: Python, Markdown threat-model matrix (STRIDE + Byzantine), PyTorch
+            description: >-
+              Produce a formal adversary model covering untrusted Neocloud workers, compromised registries, network Eclipse attackers, and poisoned prompts/weights, paired with a reproducible attack/defense experiment.
+            deliverable: Publication-style security evaluation report mapping attack cost, blast radius, and verified mitigations.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Searched AnkiWeb and GitHub for adversarial machine learning, dataset poisoning, Eclipse attacks, and Byzantine adversarial systems Anki decks; no qualifying community-approved deck exists for this research-frontier module.
+        cross_domain_bridge: >-
+          Directly grounds the malicious-provider threat model of Distributed Systems Neocloud scheduling (DIST-3.1) and the Kyverno/Trivy/cosign gates of Infrastructure Internals (INFRA-3.1).
+
+capstones:
+  - id: cap-sec-verifiable-neocloud
+    title: Attested & Verifiable Remote Computation Prototype for Untrusted Neocloud Workers
+    stack: Rust / Go, Freivalds / ZK Proofs, Merkle Commitments, gRPC, TLS 1.3
+    goal: >-
+      Build a job-dispatch client and worker verifying outsourced compute correctness and result provenance across untrusted remote nodes, benchmarking quorum replication vs. cryptographic/probabilistic verification.
+    resume_signal: High-signal systems-security research artifact directly bridging BFT, confidential computing, and AI Neocloud trust.
+    modules_synthesized:
+      - sec-s0-applied-crypto
+      - sec-s2-verifiable-compute
+      - dist-s1-bft-foundations
+
+  - id: cap-sec-ebpf-supply-chain
+    title: End-to-End SLSA/in-toto/cosign Provenance & eBPF Kernel Runtime Anomaly Detector
+    stack: C (libbpf/CO-RE), Go, GitLab CI, Harbor, Trivy, cosign, Kyverno
+    goal: >-
+      Combine build-time cryptographic provenance enforcement (rejecting unsigned/unattested OCI artifacts) with an eBPF LSM runtime sensor detecting anomalous process/network behavior inside Kubernetes Pods.
+    resume_signal: Directly aligned with Cloud Security, Container Security, and Platform/SRE security teams (Cloudflare, Google, AWS, Trail of Bits).
+    modules_synthesized:
+      - sec-s1-network-kernel
+      - sec-s2-supply-chain
+      - infra-s3-supply-chain-gitops
+
+career_bridges:
+  - specialty: Systems, Kernel & Hardware Security Research
+    key_prerequisites: Memory Safety/Fuzzing, Linux Kernel/eBPF, Microarchitectural Side-Channels, Computer Architecture
+    target_orgs:
+      - ETH Zürich COMSEC / MIT CSAIL / Trail of Bits / Google Project Zero / Intel & AMD Security
+    entry_pathways: MS/PhD Research Positions, Vulnerability Disclosures & CVEs, Upstream Security Tooling PRs
+  - specialty: Cloud-Native & Supply-Chain Security Engineering
+    key_prerequisites: OCI Internals, Applied Crypto, in-toto/SLSA/Sigstore, Kubernetes/Kyverno, Go
+    target_orgs:
+      - Chainguard, Cloudflare, Google Cloud Security, AWS, CERN Computer Security Team
+    entry_pathways: Security Engineering Internships, CKS Certification backed by live eBPF/Kyverno repos
+  - specialty: Applied Cryptography & Verifiable Computing
+    key_prerequisites: Modern Crypto, Threshold Schemes, SNARKs/STARKs, TEEs, Distributed Consensus
+    target_orgs:
+      - NVIDIA Confidential Computing, Google, Meta, Mysten/Succinct/RISC Zero
+    entry_pathways: Cryptography Research Fellowships, Open-Source zkVM / Protocol Audit Reports

@@ -1,0 +1,304 @@
+id: meta-learning
+title: Polymathic Meta-Learning, Memory & Problem-Solving
+subtitle: A General Theory of Deep Learning, von Neumann Problem-Solving, High-Volume Memory & Multi-Language Acquisition
+category: humanities
+status: flagship
+accent: teal
+summary: >-
+  A science-grounded 4-stage meta-curriculum for acquiring mastery across wildly disparate hard domains—General Relativity, Distributed Systems, Quant Finance, Medicine-scale factual retention, and multiple human languages—modeled on cognitive science (Bjork, Sweller, Ericsson, Dunlosky), Pólya/von Neumann problem-solving, FSRS spaced repetition, and Krashen/Nation language acquisition.
+target_audience: >-
+  Ambitious polymaths and engineers who reject passive re-reading and highlighting, seeking systematic frameworks to think deeply, solve novel problems, retain vast technical knowledge, and synthesize across fields.
+
+stages:
+  - id: meta-stage-0
+    number: 0
+    title: Stage 0 — Cognitive Science of Deep Learning
+    summary: >-
+      Replaces intuition-based study myths with empirical cognitive psychology: desirable difficulties, retrieval practice, interleaving, cognitive load limits, and deliberate practice.
+    modules:
+      - id: meta-s0-cognitive-learning
+        code: META-0.1
+        title: Cognitive Science of Deep Learning, Cognitive Load & Desirable Difficulties
+        why_it_matters: >-
+          Fluency from passive reading creates a dangerous illusion of competence. Empirical research shows that spacing, retrieval testing, interleaving, and managing working-memory load drive durable, transferable mastery.
+        prerequisites: []
+        courses:
+          - title: Cognitive Load Theory & Retrieval Practice Primary Review (Dunlosky et al. / APS)
+            institution: Association for Psychological Science
+            url: https://journals.sagepub.com/doi/10.1177/1529100612453266
+          - title: Bjork Learning and Forgetting Lab — Research Publications Archive
+            institution: UCLA
+            instructor: Robert A. Bjork & Elizabeth Ligon Bjork
+            url: https://bjorklab.psych.ucla.edu/research/
+        books:
+          - tier: intuitive
+            title: "Make It Stick: The Science of Successful Learning"
+            author: Peter C. Brown, Henry L. Roediger III & Mark A. McDaniel
+          - tier: standard
+            title: "Peak: Secrets from the New Science of Expertise"
+            author: K. Anders Ericsson & Robert Pool
+          - tier: advanced
+            title: "Cognitive Load Theory"
+            author: John Sweller, Paul Ayres & Slava Kalyuga
+        papers:
+          - title: "Improving Students' Learning With Effective Learning Techniques"
+            authors: John Dunlosky, Katherine A. Rawson, Elizabeth J. Marsh, Mitchell J. Nathan & Daniel T. Willingham
+            year: 2013
+            venue: Psychological Science in the Public Interest
+            url: https://journals.sagepub.com/doi/10.1177/1529100612453266
+        labs:
+          - title: Personal Study-Technique Audit & Desirable-Difficulty Experiment
+            kind: applied-inquiry
+            stack: Markdown / Time-Logged Retrieval Experiment
+            description: >-
+              Audit your current weekly study workflow across one STEM course (e.g., Physics or Distributed Systems) against Dunlosky's 10 techniques. Replace passive re-reading with interleaved closed-book retrieval drills for two weeks and measure delayed-recall accuracy.
+            deliverable: Before/after retention log quantifying passive exposure vs. problem-solving transfer.
+        anki_decks:
+          status: available
+          decks:
+            - title: "Coursera: Learning How to Learn"
+              url: https://ankiweb.net/shared/info/1266436294
+              source: ankiweb
+              access: free
+              evidence: "AnkiWeb: 27 thumbs up, 0 thumbs down (27 reviews, 426 notes); recommended in r/Anki"
+              note: "Covers working memory limits, chunking, illusions of competence, spacing, interleaving, and retrieval practice."
+
+  - id: meta-stage-1
+    number: 1
+    title: Stage 1 — Problem-Solving Theory & High-Volume Memory Systems
+    summary: >-
+      Builds both pillars of von Neumann-class intellectual output: generative mathematical/systems problem-solving and durable Medicine-scale factual retention via FSRS spaced repetition.
+    modules:
+      - id: meta-s1-problem-solving
+        code: META-1.1
+        title: General Theory of Problem-Solving & Mathematical Thinking
+        why_it_matters: >-
+          Solving hard problems in General Relativity, BFT consensus, or proofs requires explicit heuristic machinery: invariant hunting, extreme-case reduction, working backward, analogical mapping, and structured failure analysis.
+        prerequisites:
+          - meta-s0-cognitive-learning
+          - phil-s0-logic
+        courses:
+          - title: Terence Tao — Career & Mathematical Problem-Solving Notes
+            institution: UCLA
+            instructor: Terence Tao
+            url: https://terrytao.wordpress.com/advice-on-solving-mathematical-problems/
+          - title: MIT OCW — Street-Fighting Mathematics (18.098)
+            institution: MIT
+            instructor: Sanjoy Mahajan
+            url: https://ocw.mit.edu/courses/18-098-street-fighting-mathematics-january-iap-2008/
+        books:
+          - tier: standard
+            title: "How to Solve It"
+            author: George Pólya
+          - tier: standard
+            title: "Solving Mathematical Problems: A Personal Perspective"
+            author: Terence Tao
+          - tier: advanced
+            title: "Human Problem Solving"
+            author: Allen Newell & Herbert A. Simon
+          - tier: primary
+            title: "Science and Method (Mathematical Creation)"
+            author: Henri Poincaré
+        labs:
+          - title: Post-Mortem Problem-Solving Heuristic Journal (10 Hard Problems)
+            kind: applied-inquiry
+            stack: Markdown / Structured Proof & Derivation Post-Mortems
+            description: >-
+              Select 10 difficult problems from Morin (*Classical Mechanics*), Purcell (*E&M*), or FLP/BFT proofs. For every stuck point, record the exact missing representation, heuristic trigger (symmetry, dimensional analysis, extremal principle), and generalized retrieval rule.
+            deliverable: Indexed personal heuristic playbook separating technique gaps from conceptual blind spots.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: "Searched AnkiWeb, Reddit (r/Anki), HN, and GitHub for Pólya's How to Solve It, Terence Tao, Street-Fighting Mathematics, and problem-solving heuristics; community consensus favors personal heuristic post-mortems and no qualifying pre-made deck exists."
+
+      - id: meta-s1-memory-systems
+        code: META-1.2
+        title: High-Volume Memory, Spaced Repetition (FSRS) & Knowledge Graphs
+        why_it_matters: >-
+          Retaining thousands of definitions, theorems, APIs, anatomical facts, and proof steps permanently—like top medical students and polymaths—is solved engineering once you pair atomic prompt design with modern memory models (FSRS).
+        prerequisites:
+          - meta-s0-cognitive-learning
+        courses:
+          - title: Andy Matuschak — How to Write Good Prompts (Spaced Repetition Design)
+            institution: Independent Research Notes
+            instructor: Andy Matuschak
+            url: https://andymatuschak.org/prompts/
+          - title: Open-Spaced-Repetition — FSRS Algorithm & DSR Memory Model Docs
+            institution: Open-Spaced-Repetition
+            url: https://github.com/open-spaced-repetition/fsrs4anki/wiki/The-Algorithm
+        books:
+          - tier: standard
+            title: "Fluent Forever (Memory & Card Design Mechanics)"
+            author: Gabriel Wyner
+          - tier: advanced
+            title: "Memory: A Contribution to Experimental Psychology"
+            author: Hermann Ebbinghaus
+        papers:
+          - title: "A Stochastic Shortest Path Algorithm for Optimizing Spaced Repetition Scheduling"
+            authors: Jarrett Ye et al.
+            year: 2022
+            venue: KDD
+            url: https://github.com/open-spaced-repetition/fsrs4anki
+        labs:
+          - title: Atomic Concept-Card & Derivation-Prompt Deck for One Core Discipline
+            kind: applied-inquiry
+            stack: Anki + FSRS, Markdown/Obsidian, LaTeX
+            description: >-
+              Distill one completed module (e.g., `DIST-1.1` BFT theorems or `PHYS-1.1` Lagrangian mechanics) into 50 atomic, interference-resistant FSRS prompts covering definitions, counterexamples, proof skeletons, and intuition—tuning desired retention vs. daily review load.
+            deliverable: Verified FSRS deck with 30-day lapse-rate analysis and card-refactoring audit.
+        anki_decks:
+          status: available
+          decks:
+            - title: "Effective learning: Twenty rules of formulating knowledge"
+              url: https://ankiweb.net/shared/info/1039979733
+              source: ankiweb
+              access: free
+              evidence: "AnkiWeb: 7 thumbs up, 0 thumbs down (7 reviews, 20 notes)"
+              note: "Atomic prompt-design deck distilled from Piotr Wozniak's 20 rules, complementing FSRS scheduling and Matuschak's prompt craft."
+
+  - id: meta-stage-2
+    number: 2
+    title: Stage 2 — Multi-Language Acquisition & Primary-Literature Craft
+    summary: >-
+      Operationalizes two high-leverage polymath skills: systematic acquisition of multiple human languages via comprehensible input + SRS, and rapid deep reading of primary academic papers.
+    modules:
+      - id: meta-s2-languages
+        code: META-2.1
+        title: Accelerated Multi-Language Acquisition & Immersion Pipelines
+        why_it_matters: >-
+          Reading philosophy, physics, history, and engineering in original languages unlocks untranslated perspectives and builds cognitive flexibility. Paul Nation's Four Strands plus Krashen's comprehensible input outperform textbook grinding.
+        prerequisites:
+          - meta-s1-memory-systems
+        courses:
+          - title: Paul Nation — What Should Every EFL/Language Teacher Know (Free Resource Archive)
+            institution: Victoria University of Wellington
+            instructor: I. S. P. Nation
+            url: https://www.wgtn.ac.nz/lals/resources/paul-nations-resources
+          - title: Stephen Krashen — Comprehensible Input & Language Acquisition Papers
+            institution: USC (Emeritus)
+            instructor: Stephen D. Krashen
+            url: https://www.sdkrashen.com/
+        books:
+          - tier: standard
+            title: "Learning Vocabulary in Another Language (3rd Ed.)"
+            author: I. S. P. Nation
+          - tier: intuitive
+            title: "Fluent in 3 Months / Phonetics & Articulatory IPA Companion"
+            author: Benny Lewis & International Phonetic Association
+        labs:
+          - title: Four-Strands Multi-Language Immersion Pipeline Blueprint
+            kind: applied-inquiry
+            stack: Anki/FSRS sentence mining, IPA charts, audio shadowing log
+            description: >-
+              Design a sustainable 45-minute/day protocol balancing Nation's Four Strands (meaning-focused input, output, language-focused study, fluency development) for a target language, tracking comprehensible-input hours and active vocabulary coverage.
+            deliverable: 90-day acquisition tracker with weekly phonology/listening comprehension checkpoints.
+        anki_decks:
+          status: available
+          decks:
+            - title: "International Phonetic Alphabet (IPA), with definitions"
+              url: https://ankiweb.net/shared/info/81778780
+              source: ankiweb
+              access: free
+              evidence: "AnkiWeb: 13 thumbs up, 2 thumbs down (15 reviews, 192 notes)"
+              note: "Articulatory IPA phonetics and phonology deck based on Ladefoged & Johnson's A Course in Phonetics, directly matching the module's IPA companion study track."
+
+      - id: meta-s2-research-craft
+        code: META-2.2
+        title: Primary-Literature Mastery, Citation-Graph Navigation & Research Methodology
+        why_it_matters: >-
+          Jumping from textbooks to research papers (OSDI, SOSP, PODC, SIGCOMM, Physical Review) requires three-pass reading, backward/forward citation-graph traversal, critical assumption auditing, and taste for important open problems.
+        prerequisites:
+          - meta-s1-problem-solving
+        courses:
+          - title: Richard Hamming — You and Your Research (Transcript & Lecture)
+            institution: Bellcore / Naval Postgraduate School
+            instructor: Richard W. Hamming
+            url: https://www.cs.virginia.edu/~robins/YouAndYourResearch.html
+        books:
+          - tier: standard
+            title: "The Art of Doing Science and Engineering"
+            author: Richard W. Hamming
+          - tier: standard
+            title: "The Craft of Research (5th Ed.)"
+            author: Wayne C. Booth, Gregory G. Colomb, Joseph M. Williams, Joseph Bizup & William T. FitzGerald
+        papers:
+          - title: "How to Read a Paper"
+            authors: S. Keshav
+            year: 2007
+            venue: ACM SIGCOMM CCR
+            url: https://web.stanford.edu/class/ee384m/Handouts/HowtoReadPaper.pdf
+        labs:
+          - title: Three-Pass Critical Audit & Citation Lineage Map (5 Landmark Papers)
+            kind: applied-inquiry
+            stack: Markdown, Mermaid / Graphviz citation DAG, Zotero
+            description: >-
+              Choose one research thread (e.g., BFT over directed graphs, live VM migration, or FlashAttention), apply Keshav's three-pass method to 5 chronologically linked papers, and map each paper's exact system-model assumptions, hidden weaknesses, and open gap.
+            deliverable: Literature synthesis memo identifying one crisp, falsifiable research question.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: "Searched AnkiWeb, Reddit (r/Anki), HN, and GitHub for Keshav's How to Read a Paper, Hamming, and primary-literature research craft; no community-approved pre-made deck exists."
+
+  - id: meta-stage-3
+    number: 3
+    title: Stage 3 — Polymathic Synthesis & Cross-Domain Architecture
+    summary: >-
+      Turns isolated disciplines into a compounding latticework of structural analogies—connecting physics, computer systems, probability, economics, and contemplative clarity.
+    modules:
+      - id: meta-s3-polymath-synthesis
+        code: META-3.1
+        title: Polymathic Synthesis & Cross-Domain Intellectual Architecture
+        why_it_matters: >-
+          Breakthroughs happen when deep invariants transfer cleanly across fields (e.g., statistical physics → ML/Ising models; control theory → live VM migration; queueing theory → LLM KV-cache serving; Menger graph cuts → BFT consensus).
+        prerequisites:
+          - meta-s1-memory-systems
+          - meta-s2-languages
+          - meta-s2-research-craft
+        courses:
+          - title: Michael Nielsen — Augmenting Long-term Memory & Thinking Tools
+            institution: Independent Research Essays
+            instructor: Michael Nielsen
+            url: https://augmentingcognition.com/ltm.html
+        books:
+          - tier: standard
+            title: "The Man from the Future: The Visionary Life of John von Neumann"
+            author: Ananyo Bhattacharya
+          - tier: advanced
+            title: "A Mind at Play: How Claude Shannon Invented the Information Age"
+            author: Jimmy Soni & Rob Goodman
+        labs:
+          - title: Cross-Domain Structural Isomorphism Essay (3 Disciplines)
+            kind: applied-inquiry
+            stack: Markdown / LaTeX / Mermaid
+            description: >-
+              Write a rigorous technical essay demonstrating an exact mathematical or structural isomorphism connecting three distinct disciplines in this portal (e.g., Lyapunov stability across control theory, live VM migration, and market-making inventory control).
+            deliverable: 2,500-word synthesis monograph linked into your personal knowledge graph.
+        cross_domain_bridge: >-
+          Acts as the operating system for all 11 other disciplines in the CE Polymath Platform, converting raw study hours into durable, creative synthesis.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: "Searched AnkiWeb, Reddit, HN, and GitHub for Michael Nielsen's Augmenting Long-term Memory, polymathic synthesis, and cross-domain structural isomorphisms; no qualifying pre-made deck exists."
+
+capstones:
+  - id: cap-meta-fsrs-engine
+    title: Personal Polymath FSRS Spaced-Repetition & Problem-Solving Knowledge Graph
+    stack: Obsidian / Markdown, Anki + FSRS, LaTeX, Python retention analytics
+    goal: >-
+      Operate a unified evergreen note graph and FSRS review pipeline covering definitions, proof skeletons, failure post-mortems, and cross-domain bridges across STEM and philosophy—keeping daily review sustainable under 35 minutes.
+    resume_signal: Compounding personal intellectual infrastructure supporting graduate-level self-study across multiple disciplines.
+    modules_synthesized:
+      - meta-s0-cognitive-learning
+      - meta-s1-problem-solving
+      - meta-s1-memory-systems
+
+  - id: cap-meta-polymath-protocol
+    title: Multi-Language Acquisition & Primary-Literature Synthesis System
+    stack: Zotero, Citation DAGs, Four-Strands Tracker, Research Memos
+    goal: >-
+      Maintain a repeatable research pipeline combining paper citation-graph synthesis (producing quarterly literature reviews) with a steady daily comprehensible-input language-acquisition cadence.
+    resume_signal: Bridges independent self-study directly to publishable research taste and global scholarly fluency.
+    modules_synthesized:
+      - meta-s2-languages
+      - meta-s2-research-craft
+      - meta-s3-polymath-synthesis

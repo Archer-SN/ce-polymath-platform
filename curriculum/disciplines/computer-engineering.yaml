@@ -1,11 +1,11 @@
 id: computer-engineering
 title: Computer Engineering & Systems Architecture
-subtitle: From Silicon Microarchitecture & Kernels to GPU Systems and Distributed Consensus
+subtitle: From Silicon Microarchitecture, OS Kernels & Virtualization to Hardware-Software Co-Design
 category: stem
 status: flagship
 accent: blue
 summary: >-
-  An uncompromising 4-stage Computer Engineering roadmap spanning low-level C/C++ memory models, OS kernels, superscalar CPU & RISC-V RTL design, distributed consensus, CUDA/GPU kernel engineering, compilers, ML inference systems, and systems security.
+  An uncompromising 4-stage Computer Engineering bedrock spanning low-level C/C++ memory models, OS kernels, superscalar CPU & RISC-V RTL design, TCP/IP networking, and hardware virtualization/programmable dataplanes (KVM/QEMU, OVS, eBPF). Distributed Systems/BFT, AI/ML Systems, and Security Research graduate into their own dedicated flagship disciplines.
 target_audience: >-
   4th-year Computer Engineering students targeting NVIDIA, AMD, CERN IT/openlab, systems/hardware startups, or top MS/PhD programs (MIT, Stanford, ETH Zürich, UC Berkeley, CMU).
 
@@ -49,6 +49,11 @@ stages:
             description: >-
               Implement a thread-local segregated free-list allocator using mmap/madvise, then profile L1/LLC cache misses and TLB shootdowns with Linux perf stat/record against glibc malloc and jemalloc.
             deliverable: Benchmark report demonstrating throughput and fragmentation across multi-threaded workloads.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Checked AnkiWeb ("CS:APP", "CSAPP", "C++20", "C++ memory model", "Linux Programming") and GitHub (awesome-anki, r/AnkiComputerScience); existing decks either target C++03 (1219517843), beginner C syntax (1020916831), or shell commands (1746200008), with no community-approved deck covering C++20 memory models, atomics, or Linux syscall internals.
 
       - id: ce-s0-perf-modeling
         code: CE-0.2
@@ -85,6 +90,11 @@ stages:
             description: >-
               Write microbenchmarks measuring L1/L2/L3/DRAM bandwidth and peak SIMD FLOP/s on your local CPU, plot the machine's empirical Roofline, and optimize a sparse matrix-vector kernel (SpMV) to hit the memory roof.
             deliverable: Automated Roofline plotting tool and optimization breakdown.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Checked AnkiWeb ("Systems Performance", "Brendan Gregg", "Roofline", "HPC", "High Performance Computing") and GitHub (taivop/anki-decks, MilesCranmer/anki_science, awesome-anki); no community-approved Anki deck covers Roofline modeling, NUMA bandwidth analysis, or quantitative performance engineering.
 
   - id: ce-stage-1
     number: 1
@@ -126,6 +136,23 @@ stages:
               Complete the full MIT 6.1810 lab sequence in xv6: implement copy-on-write fork via Sv39 page-fault traps, redesign kalloc/buffer-cache locks to eliminate multi-core contention, and add mmap support.
             deliverable: Passing xv6 automated kernel test suite + lock-contention profiling metrics.
             url: https://pdos.csail.mit.edu/6.828/
+        anki_decks:
+          status: available
+          decks:
+            - title: Operating System Concepts
+              url: https://ankiweb.net/shared/info/1394749108
+              source: ankiweb
+              access: free
+              card_count: 1007
+              evidence: "AnkiWeb: 21 thumbs up, 1 thumbs down (22 reviews); 1,007 notes covering Silberschatz Operating System Concepts chapters 2-11 (processes, threads, scheduling, synchronization, deadlocks, virtual memory, filesystems)."
+              note: Covers canonical OS kernel concepts; supplement with xv6/OSTEP code-level cards for lab implementation details.
+            - title: Computer Systems ETH HS 2022
+              url: https://ankiweb.net/shared/info/1292165856
+              source: ankiweb
+              access: free
+              card_count: 481
+              evidence: "AnkiWeb: 6 thumbs up, 0 thumbs down (6 reviews); 481 notes from ETH Zürich Computer Systems covering process hierarchies, system calls, user/kernel mode, and virtualized address spaces."
+              note: ETH Zürich lecture deck spanning OS kernel traps/syscalls and distributed systems foundations.
 
       - id: ce-s1-arch
         code: CE-1.2
@@ -166,6 +193,17 @@ stages:
             description: >-
               Model a 4-wide OoO pipeline (ROB, issue queue, store buffer, TAGE branch predictor) and evaluate IPC sensitivity to L2 latency and cache-coherence invalidation traffic using gem5 or a custom C++ trace simulator.
             deliverable: Quantitative microarchitecture design-space exploration report.
+        anki_decks:
+          status: available
+          decks:
+            - title: "Computer architecture (logic, RISC-V assembly & processor)"
+              url: https://ankiweb.net/shared/info/1737020042
+              source: ankiweb
+              access: free
+              card_count: 367
+              evidence: "AnkiWeb: 4 thumbs up, 0 thumbs down (4 reviews); 367 notes based on Patterson & Hennessy Computer Organization and Design (RISC-V Edition), shared and discussed on Reddit r/RISCV."
+              evidence_url: https://www.reddit.com/r/RISCV/comments/1l6au2n/riscv_knowledge_cards_for_learning_the/
+              note: Covers RISC-V ISA, datapath, control, and pipelining with SVG diagrams and embedded CPU simulators; pair with Hennessy & Patterson for superscalar OoO execution and cache coherence.
 
       - id: ce-s1-rtl-fpga
         code: CE-1.3
@@ -201,6 +239,17 @@ stages:
             deliverable: Open-source RTL repo passing riscv-tests with waveform & synthesis frequency report.
         cross_domain_bridge: >-
           Directly feeds into CERN EP-ESE front-end ASICs, Level-1 FPGA triggers (hls4ml), and AMD/NVIDIA RTL design & verification engineering.
+        anki_decks:
+          status: available
+          decks:
+            - title: "Computer architecture (logic, RISC-V assembly & processor)"
+              url: https://ankiweb.net/shared/info/1737020042
+              source: ankiweb
+              access: free
+              card_count: 367
+              evidence: "AnkiWeb: 4 thumbs up, 0 thumbs down (4 reviews); 367 notes including dedicated Logic Circuits (Boolean algebra, combinational/sequential logic, FSMs) and RISC-V processor datapath/pipelining subdecks."
+              evidence_url: https://www.reddit.com/r/RISCV/comments/1l6au2n/riscv_knowledge_cards_for_learning_the/
+              note: Aligns with the Boolean logic, FSM, and RISC-V datapath portion of Harris & Harris; SystemVerilog/VHDL syntax and FPGA timing/CDC lack dedicated community decks.
 
       - id: ce-s1-networking
         code: CE-1.4
@@ -236,199 +285,98 @@ stages:
               Implement a spec-compliant byte stream reassembler, TCP sender/receiver with congestion/retransmission timers, ARP network interface, and IPv4 longest-prefix-match router capable of talking to live Linux hosts.
             deliverable: Passing CS144 test harness achieving >1 Gbps loopback throughput.
             url: https://cs144.github.io/
+        anki_decks:
+          status: available
+          decks:
+            - title: Computer Networks TopDownApproach -ENGLISH
+              url: https://ankiweb.net/shared/info/225928375
+              source: ankiweb
+              access: free
+              card_count: 167
+              evidence: "AnkiWeb: 5 thumbs up, 0 thumbs down (5 reviews); 167 notes translating KarteilKasten's Kurose & Ross Computer Networking: A Top-Down Approach deck into English."
+              note: Directly aligned with Kurose & Ross (application through link layers, TCP RTT estimation, datagram and virtual-circuit networks).
+            - title: Cisco CCNA 200-301
+              url: https://ankiweb.net/shared/info/591991787
+              source: ankiweb
+              access: free
+              card_count: 884
+              evidence: "AnkiWeb: 266 thumbs up, 4 thumbs down (270 reviews); 884 notes covering TCP/IP networking, Ethernet switching, IPv4/IPv6 routing, OSPF, and BGP."
+              note: High-volume operational networking deck; complements protocol theory with practical routing, switching, and IP addressing internals.
 
   - id: ce-stage-2
     number: 2
-    title: Stage 2 — Distributed Systems, GPU/Parallel Computing, Compilers & Security
+    title: Stage 2 — Virtualization, Hypervisors & Kernel-Network Dataplanes
     summary: >-
-      Advanced graduate-level systems engineering: fault-tolerant consensus, SIMT GPU kernel optimization, LLVM/MLIR & LLM inference engines, and exploitation/defense internals.
+      Bridges OS kernels, CPU architecture, and networking into bare-metal virtualization (VT-x/EPT, KVM/QEMU, virtio) and programmable kernel-network dataplanes (Open vSwitch, eBPF/XDP)—feeding directly into Distributed Systems, Infrastructure, Security, and Low-Latency Trading.
     modules:
-      - id: ce-s2-distributed
+      - id: ce-s2-virtualization
         code: CE-2.1
-        title: Distributed Systems & Fault-Tolerant Consensus
+        title: Hypervisors, Hardware Virtualization (KVM/QEMU, VT-x/EPT) & Programmable Dataplanes (OVS/eBPF)
         why_it_matters: >-
-          Linearizability, Lamport/vector clocks, Raft, Paxos, Byzantine Fault Tolerance (PBFT/HotStuff), distributed transactions (Spanner/2PC), and warehouse-scale scheduling.
-        prerequisites:
-          - ce-s1-os
-          - ce-s1-networking
-        courses:
-          - title: MIT 6.5840 (formerly 6.824) — Distributed Systems
-            institution: MIT
-            instructor: Robert Morris
-            url: https://pdos.csail.mit.edu/6.824/
-          - title: Cambridge Distributed Systems Lectures
-            institution: University of Cambridge
-            instructor: Martin Kleppmann
-            url: https://www.cl.cam.ac.uk/teaching/2122/ConcDisSys/
-        books:
-          - tier: intuitive
-            title: Designing Data-Intensive Applications
-            author: Martin Kleppmann
-          - tier: standard
-            title: "The Datacenter as a Computer (3rd Ed.)"
-            author: Luiz André Barroso, Urs Hölzle & Parthasarathy Ranganathan
-            url: https://link.springer.com/book/10.1007/978-3-031-01761-2
-          - tier: advanced
-            title: Distributed Algorithms
-            author: Nancy A. Lynch
-            note: Rigorous formal proofs of consensus impossibility (FLP) and Byzantine bounds.
-        papers:
-          - title: "In Search of an Understandable Consensus Algorithm (Raft)"
-            authors: Diego Ongaro & John Ousterhout
-            year: 2014
-            venue: USENIX ATC
-            url: https://raft.github.io/raft.pdf
-          - title: "Practical Byzantine Fault Tolerance (PBFT)"
-            authors: Miguel Castro & Barbara Liskov
-            year: 1999
-            venue: OSDI
-            url: https://pmg.csail.mit.edu/papers/osdi99.pdf
-        labs:
-          - title: Sharded Linearizable Raft KV Store + Arbitrary-Topology BFT Prototype
-            kind: coding
-            stack: Go (MIT 6.5840 harness) / Rust
-            description: >-
-              Implement Raft leader election, log compaction snapshots, and a dynamically resharded linearizable KV store; then extend a discrete-event simulator to test Byzantine consensus resilience across non-clique topologies.
-            deliverable: Deterministic Jepsen-style partition/crash fault-injection test report.
-            url: https://pdos.csail.mit.edu/6.824/
-
-      - id: ce-s2-gpu-parallel
-        code: CE-2.2
-        title: Parallel Computing & GPU / CUDA Architecture
-        why_it_matters: >-
-          SIMT warp execution, coalesced global memory transactions, shared-memory bank conflicts, Tensor Core MMA instructions, occupancy vs. register pressure, and multi-GPU NVLink/NCCL collectives—core to NVIDIA & AMD.
-        prerequisites:
-          - ce-s0-perf-modeling
-          - ce-s1-arch
-        courses:
-          - title: Stanford CS 149 — Parallel Computing
-            institution: Stanford University
-            instructor: Kayvon Fatahalian & Kunle Olukotun
-            url: https://gfxcourses.stanford.edu/cs149/
-          - title: CMU 15-418 / 15-618 — Parallel Computer Architecture and Programming
-            institution: Carnegie Mellon University
-            url: https://www.cs.cmu.edu/~418/
-        books:
-          - tier: standard
-            title: "Programming Massively Parallel Processors: A Hands-on Approach (4th/5th Ed.)"
-            author: Wen-mei W. Hwu, David B. Kirk & Izzat El Hajj
-          - tier: advanced
-            title: CUDA C++ Programming Guide & PTX ISA Reference
-            author: NVIDIA
-            url: https://docs.nvidia.com/cuda/cuda-c-programming-guide/
-        labs:
-          - title: Progressive CUDA GEMM Optimization (Naive -> 90%+ cuBLAS Roofline)
-            kind: coding
-            stack: C++/CUDA, Nsight Compute (ncu), Google Colab T4 / GPU
-            description: >-
-              Optimize FP32/FP16 matrix multiplication step by step—global memory coalescing, shared-memory tiling, 2D register blocking, vectorized float4 loads, double buffering, and warp-level MMA—profiling every step with Nsight Compute.
-            deliverable: Reproducible TFLOP/s progression chart + Nsight Compute Roofline analysis.
-
-      - id: ce-s2-compilers-mlsys
-        code: CE-2.3
-        title: Compilers, LLVM/MLIR & ML Inference Systems
-        why_it_matters: >-
-          SSA IR, register allocation, loop polyhedral/tiling transforms, operator fusion, FlashAttention IO-awareness, KV-cache paging (vLLM), and INT8/FP8 quantization.
-        prerequisites:
-          - ce-s1-arch
-          - ce-s2-gpu-parallel
-        courses:
-          - title: Cornell CS 6120 — Advanced Compilers (Self-Guided Online)
-            institution: Cornell University
-            instructor: Adrian Sampson
-            url: https://www.cs.cornell.edu/courses/cs6120/2020fa/self-guided/
-          - title: Stanford CS 336 — Language Modeling from Scratch (Systems & Kernels)
-            institution: Stanford University
-            instructor: Percy Liang & Tatsu Hashimoto
-            url: https://stanford-cs336.github.io/spring2025/
-          - title: CMU 10-414 / 10-714 — Deep Learning Systems
-            institution: Carnegie Mellon University
-            instructor: Zico Kolter & Tianqi Chen
-            url: https://dlsyscourse.org/
-        books:
-          - tier: standard
-            title: "Compilers: Principles, Techniques, and Tools (2nd Ed. — Dragon Book)"
-            author: Alfred V. Aho, Monica S. Lam, Ravi Sethi & Jeffrey D. Ullman
-          - tier: standard
-            title: Understanding Deep Learning
-            author: Simon J. D. Prince
-            url: https://udlbook.github.io/udlbook/
-          - tier: advanced
-            title: "Engineering a Compiler (3rd Ed.)"
-            author: Keith D. Cooper & Linda Torczon
-        papers:
-          - title: "FlashAttention: Fast and Memory-Exact Attention with IO-Awareness"
-            authors: Tri Dao, Daniel Y. Fu, Stefano Ermon, Atri Rudra & Christopher Ré
-            year: 2022
-            venue: NeurIPS
-            url: https://arxiv.org/abs/2205.14135
-          - title: "Efficient Memory Management for Large Language Model Serving with PagedAttention"
-            authors: Woosuk Kwon et al.
-            year: 2023
-            venue: SOSP
-            url: https://arxiv.org/abs/2309.06180
-        labs:
-          - title: IO-Aware FlashAttention CUDA Kernel & Minimal Paged-KV Inference Engine
-            kind: coding
-            stack: C++/CUDA, Triton, PyTorch
-            description: >-
-              Implement tiled online-softmax FlashAttention in CUDA/Triton and integrate it into a minimal C++/Python Transformer decoder featuring paged KV-cache blocks and continuous batching.
-            deliverable: Latency (TTFT / TPOT) and HBM memory savings benchmark vs. eager PyTorch.
-
-      - id: ce-s2-security
-        code: CE-2.4
-        title: Computer & Hardware Security Internals
-        why_it_matters: >-
-          Memory corruption, capability/privilege separation, cryptographic protocol verification, side-channel microarchitectural attacks (Spectre/Meltdown), and container/kernel hardening.
+          Cloud infrastructure, multi-tenant isolation, zero-disruption live VM migration, and high-speed packet forwarding all live at the boundary between CPU virtualization extensions (Intel VT-x / AMD-V, EPT/NPT), KVM/QEMU, virtio queues, Open vSwitch, and eBPF/XDP.
         prerequisites:
           - ce-s1-os
           - ce-s1-arch
           - ce-s1-networking
         courses:
-          - title: MIT 6.858 — Computer Systems Security
-            institution: MIT
-            instructor: Nickolai Zeldovich
-            url: https://css.csail.mit.edu/6.858/
-          - title: UC Berkeley CS 161 — Computer Security
-            institution: UC Berkeley
-            url: https://cs161.org/
+          - title: Linux KVM Architecture & Virtualization Internals Documentation
+            institution: Linux Kernel Organization
+            url: https://docs.kernel.org/virt/kvm/api.html
+          - title: Stanford CS244 — Advanced Topics in Networking (Programmable Dataplanes & SDN)
+            institution: Stanford University
+            url: https://cs244.stanford.edu/
+          - title: Open vSwitch & eBPF / XDP Architecture Docs
+            institution: Linux Foundation / OVS & eBPF Projects
+            url: https://docs.openvswitch.org/en/latest/
         books:
           - tier: standard
-            title: "Security Engineering (3rd Ed.)"
-            author: Ross Anderson
-            url: https://www.cl.cam.ac.uk/~rja14/book.html
+            title: "Learning eBPF"
+            author: Liz Rice
+            url: https://isovalent.com/books/learning-ebpf/
           - tier: advanced
-            title: "Serious Cryptography (2nd Ed.)"
-            author: Jean-Philippe Aumasson
+            title: "Software-Defined Networks: A Systems Approach"
+            author: Larry Peterson et al.
+            url: https://sdn.systemsapproach.org/
         papers:
-          - title: "Spectre Attacks: Exploiting Speculative Execution"
-            authors: Paul Kocher et al.
-            year: 2019
-            venue: IEEE S&P
-            url: https://spectreattack.com/spectre.pdf
+          - title: "Firecracker: Lightweight Virtualization for Serverless Applications"
+            authors: Alexandru Agache et al.
+            year: 2020
+            venue: NSDI
+            url: https://www.usenix.org/conference/nsdi20/presentation/agache
+          - title: "The Design and Implementation of Open vSwitch"
+            authors: Ben Pfaff et al.
+            year: 2015
+            venue: NSDI
+            url: https://www.usenix.org/conference/nsdi15/technical-sessions/presentation/pfaff
         labs:
-          - title: Microarchitectural Flush+Reload Cache Timing & seccomp/eBPF Sandbox
+          - title: Minimal KVM VMM Launcher & XDP/OVS Packet-Steering Dataplane
             kind: coding
-            stack: C, x86-64/RISC-V Assembly, Linux seccomp-bpf
+            stack: C / Rust, Linux KVM ioctl API, eBPF/XDP, Open vSwitch, Linux netns
             description: >-
-              Reproduce a controlled Flush+Reload timing channel in a local test harness to measure L3 hit/miss separation, then build a minimal seccomp-bpf + user-namespace sandbox isolating untrusted binaries.
-            deliverable: Security writeup quantifying timing signal-to-noise and syscall filter verification.
+              Use Linux `/dev/kvm` ioctls directly to boot a minimal guest payload into protected/long mode with mapped guest RAM and serial I/O, then attach an XDP/OVS redirect path measuring packet forwarding latency under `iperf3` load.
+            deliverable: Minimal VMM repo + XDP vs. kernel-bridge forwarding latency benchmark.
+        cross_domain_bridge: >-
+          Direct foundation for zero-disruption live VM migration (DIST-2.2), container/OCI isolation (INFRA-1.1), and kernel/eBPF security hardening (SEC-1.1).
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Checked AnkiWeb ("KVM", "QEMU", "eBPF", "hypervisor", "Open vSwitch", "virtualization") and GitHub (awesome-anki, awesome-ankis); no community-approved Anki deck covers hardware virtualization (VT-x/EPT, KVM/QEMU) or OVS/eBPF programmable dataplanes.
 
   - id: ce-stage-3
     number: 3
     title: Stage 3 — Systems Capstones & Silicon/Lab Integration
     summary: >-
-      Synthesizes architecture, kernels, GPUs, and distributed systems into flagship resume artifacts targeted at NVIDIA, AMD, CERN, and top graduate labs.
+      Synthesizes architecture, RTL, OS, networking, and virtualization into flagship systems artifacts—while serving as the launchpad into Distributed Systems, AI/ML Systems, Security Research, Quantum Computing, and Quantitative Trading.
     modules:
       - id: ce-s3-synthesis
         code: CE-3.1
         title: Hardware-Software Co-Design & Research Engineering
         why_it_matters: >-
-          Real research and staff-level engineering happen at layer boundaries: hardware-aware scheduling, bounded-disruption live VM migration, custom accelerator kernels, and rigorous experimental methodology.
+          Real research and staff-level engineering happen at layer boundaries: silicon RTL/cache hierarchies, hypervisor-network dataplanes, hardware-aware scheduling, and rigorous experimental methodology.
         prerequisites:
           - ce-s1-rtl-fpga
-          - ce-s2-distributed
-          - ce-s2-compilers-mlsys
+          - ce-s2-virtualization
         courses:
           - title: MIT 6.5900 — Computer System Architecture
             institution: MIT
@@ -443,10 +391,15 @@ stages:
         labs:
           - title: Reproducible Systems Research Artifact & Tail-Latency Experiment
             kind: coding
-            stack: C++/Go/CUDA, Linux perf, Prometheus
+            stack: C++/Go/SystemVerilog, Linux perf, Prometheus
             description: >-
-              Design a controlled hypothesis-driven systems benchmark (e.g., pre-copy vs. post-copy KVM live migration pause bounds, or multi-region correlated-failure job scheduler) with p50/p99/p99.9 latency distributions and statistical confidence intervals.
+              Design a controlled hypothesis-driven systems benchmark (e.g., cache/TLB miss scaling, virtio vs. XDP packet steering, or RTL pipeline CPI validation) with p50/p99/p99.9 latency distributions and statistical confidence intervals.
             deliverable: Workshop-grade 6-page LaTeX technical report + reproducible artifact repo.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Checked AnkiWeb ("hardware-software co-design", "MIT 6.5900", "Raj Jain", "performance analysis") and GitHub (taivop/anki-decks, awesome-anki); no community-approved Anki deck exists for graduate hardware-software co-design and systems research methodology.
 
 capstones:
   - id: cap-ce-riscv
@@ -459,46 +412,32 @@ capstones:
       - ce-s1-arch
       - ce-s1-rtl-fpga
 
-  - id: cap-ce-cuda-llm
-    title: From-Scratch CUDA GEMM + FlashAttention + Paged-KV LLM Inference Engine
-    stack: C++20, CUDA, Nsight Compute, PyTorch
+  - id: cap-ce-kvm-dataplane
+    title: Custom Minimal KVM Virtual Machine Monitor with OVS/eBPF Fast Dataplane
+    stack: C / Rust, Linux KVM API, virtio, Open vSwitch, eBPF/XDP
     goal: >-
-      Achieve >85% of cuBLAS FP16 GEMM throughput and serve a real open-weights Llama/Qwen model with custom fused kernels, paged KV cache, and quantified TTFT/TPOT improvements.
-    resume_signal: Direct bullseye for NVIDIA TensorRT-LLM / CUTLASS, AMD ROCm/Composable Kernel, and AI inference labs.
+      Boot a minimal Linux/unikernel guest via raw `/dev/kvm` ioctls paired with a custom TAP/virtio-net interface accelerated by XDP/OVS flow steering and measured with p99 packet jitter histograms.
+    resume_signal: High-signal systems artifact for AWS Firecracker/Nitro, Google Borg/Andromeda, Cloudflare, and virtualization research groups.
     modules_synthesized:
-      - ce-s0-perf-modeling
-      - ce-s2-gpu-parallel
-      - ce-s2-compilers-mlsys
-
-  - id: cap-ce-dist-consensus
-    title: Sharded Raft KV Store + Topology-Aware Byzantine Fault Simulation
-    stack: Go, gRPC, Prometheus, Chaos Fault Injector
-    goal: >-
-      Build a linearizable, dynamically sharded Raft cluster surviving network partitions and crashes, paired with a simulator evaluating BFT safety/liveness over sparse non-clique network graphs.
-    resume_signal: Demonstrates graduate-ready distributed systems research and production Go systems fluency.
-    modules_synthesized:
+      - ce-s1-os
       - ce-s1-networking
-      - ce-s2-distributed
+      - ce-s2-virtualization
 
 career_bridges:
-  - specialty: GPU Architecture, CUDA Kernels & ML Inference
-    key_prerequisites: Quantitative Perf Modeling, Computer Architecture, CUDA/Parallel Computing, Compilers/MLIR
-    target_orgs:
-      - NVIDIA (TensorRT-LLM, CUTLASS, GPU Architecture, CUDA Compilers)
-      - AMD (ROCm, Instinct GPU Architecture, Composable Kernel)
-      - Top AI Systems Labs (Stanford Hazy, UC Berkeley Sky Computing, ETH SPCL)
-    entry_pathways: Technical Internships, MS/PhD Systems Admissions, Open-Source PRs to vLLM/CUTLASS/Triton
   - specialty: CPU Microarchitecture & RTL / Silicon Engineering
     key_prerequisites: Digital Logic & SystemVerilog, Superscalar Microarchitecture, Memory Consistency
     target_orgs:
       - AMD (Zen CPU Core & SoC Design/Verification)
       - NVIDIA (Grace CPU / Tensor Core RTL & Perf Modeling)
-      - Apple Silicon / SiFive / CERN EP-ESE
+      - Apple Silicon / SiFive / Quantum Hardware Control Groups
     entry_pathways: Silicon Design/Verification Internships, Tapeout Programs (TinyTapeout / OpenLane)
-  - specialty: Distributed Systems, OS & Systems Security
-    key_prerequisites: OS Kernels (xv6), Networking (CS144), Distributed Consensus (6.824), Systems Security (6.858)
+  - specialty: Operating Systems, Virtualization & Kernel Dataplanes
+    key_prerequisites: OS Kernels (xv6), Networking (CS144), KVM/QEMU, eBPF/XDP, Performance Modeling
     target_orgs:
-      - CERN IT / WLCG / openlab
-      - Hyperscale Infra Teams (Google Borg/Spanner, AWS Nitro, Cloudflare)
-      - Graduate Research Groups (MIT PDOS, Berkeley RISE/Sky, ETH Systems Group)
-    entry_pathways: Research Internships, USENIX/SOSP/OSDI Undergraduate Research Workshops
+      - AWS (Nitro/Firecracker), Google (Linux Kernel/Andromeda), Cloudflare, Red Hat
+    entry_pathways: Systems Engineering Internships, Upstream Linux/KVM/QEMU/Cilium Contributions
+  - specialty: Cross-Track Systems Launchpad (AI/ML, Distributed, Security, Quant)
+    key_prerequisites: C/C++20, Roofline Modeling, OS, Architecture, Networking, RTL/FPGA
+    target_orgs:
+      - NVIDIA, AMD, Jane Street/HRT, ETH Zürich, MIT PDOS, UC Berkeley Sky Lab
+    entry_pathways: Advance directly into the specialized flagship tracks for Distributed Systems, AI/ML Systems, Security Research, Quantum Computing, and Quantitative Trading

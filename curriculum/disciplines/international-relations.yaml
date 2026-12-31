@@ -2,7 +2,7 @@ id: international-relations
 title: International Relations & Geopolitics
 subtitle: Grand Strategy, International Political Economy, Technology Statecraft & Security Studies
 category: humanities
-status: flagship
+status: seeded
 accent: yellow
 summary: >-
   A 4-stage graduate-level curriculum in International Relations—mastering competing theoretical paradigms (Realism, Liberal Institutionalism, Constructivism), diplomatic history, international political economy, nuclear/cyber deterrence, and the geopolitics of energy and semiconductors.
@@ -54,6 +54,10 @@ stages:
             description: >-
               Select one strategic flashpoint (e.g., Taiwan Strait deterrence or South China Sea maritime disputes) and write three steelmanned 500-word explanations—strictly Realist, Liberal Institutionalist, and Constructivist—with distinct falsifiable predictions.
             deliverable: Comparative 3-lens policy brief.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: "Searched AnkiWeb, Reddit (r/Anki, r/IRstudies, r/PoliticalScience), and GitHub for IR theory decks (Realism, Liberal Institutionalism, Constructivism); Adi Rao's unrated personal PhD comps deck (adi-rao.me/anki-comps) lacks public ratings/citations and no >=3-rating AnkiWeb or >=10-star GitHub deck exists."
 
   - id: ir-stage-1
     number: 1
@@ -96,6 +100,10 @@ stages:
             description: >-
               Audit two popular historical analogies used in current foreign-policy commentary (e.g., "New Cold War" or "Thucydides Trap"), listing exact structural similarities and disanalogies using primary diplomatic timelines.
             deliverable: 1,500-word structural history critique.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: "Checked AnkiWeb Cold War/Diplomatic History decks (IDs 1518720751, 1864770205) which had 0-1 ratings or were removed, and rejected general world trivia decks (Ultimate Geography, Ultimate History) as off-topic for modern diplomatic history and order building."
 
   - id: ir-stage-2
     number: 2
@@ -141,6 +149,10 @@ stages:
             description: >-
               Build a directed weighted trade graph for HS-8542 (integrated circuits) or LNG shipping corridors and compute node betweenness centrality to quantify asymmetric panopticon and chokepoint leverage.
             deliverable: NetworkX centrality notebook + geopolitical vulnerability brief.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: "Searched AnkiWeb, Reddit (r/IRstudies, r/Economics), and GitHub for International Political Economy, energy chokepoints, and weaponized interdependence; no community-approved deck (>=3 positive AnkiWeb ratings or >=10 GitHub stars) exists."
 
   - id: ir-stage-3
     number: 3
@@ -184,6 +196,10 @@ stages:
             deliverable: Game-theoretic payoff analysis + 2,000-word governance policy memo.
         cross_domain_bridge: >-
           Explains the real-world regulatory and diplomatic environment governing CERN international memberships, NVIDIA/AMD export compliance, and sovereign cloud procurement.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: "Searched AnkiWeb, Reddit (r/IRstudies, r/Anki), and GitHub for nuclear/cyber deterrence theory (Schelling) and multilateral science/AI governance; no community-approved deck (>=3 positive AnkiWeb ratings or >=10 GitHub stars) exists."
 
 capstones:
   - id: cap-ir-grand-strategy

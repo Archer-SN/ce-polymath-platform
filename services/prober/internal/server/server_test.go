@@ -33,8 +33,8 @@ func TestServerEndpointsAndMetrics(t *testing.T) {
 	}
 
 	entries := []catalog.Entry{
-		{URL: "https://pdos.csail.mit.edu/6.824/", DisciplineID: "computer-engineering", ModuleID: "ce-s2-distributed", ModuleCode: "CE-2.1", Kind: "course", Title: "MIT 6.5840 Distributed Systems"},
-		{URL: "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/", DisciplineID: "physics", ModuleID: "phys-s1-qm", ModuleCode: "PHYS-1.5", Kind: "course", Title: "MIT 8.04 Quantum Physics I"},
+		{URL: "https://pdos.csail.mit.edu/6.824/", DisciplineID: "distributed-systems", ModuleID: "dist-s0-foundations", ModuleCode: "DIST-0.1", Kind: "course", Title: "MIT 6.5840 Distributed Systems"},
+		{URL: "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/", DisciplineID: "physics", ModuleID: "phys-s1-qm", ModuleCode: "PHYS-2.1", Kind: "course", Title: "MIT 8.04 Quantum Physics I"},
 	}
 	srv.UpdateCatalog(entries)
 	srv.UpdateSnapshot(probe.Snapshot{
@@ -43,8 +43,8 @@ func TestServerEndpointsAndMetrics(t *testing.T) {
 		HealthyLinks: 2,
 		DurationMS:   42,
 		Results: []probe.Result{
-			{URL: entries[0].URL, DisciplineID: "computer-engineering", ModuleCode: "CE-2.1", Title: entries[0].Title, Healthy: true, StatusCode: 200, LatencyMS: 20},
-			{URL: entries[1].URL, DisciplineID: "physics", ModuleCode: "PHYS-1.5", Title: entries[1].Title, Healthy: true, StatusCode: 200, LatencyMS: 22},
+			{URL: entries[0].URL, DisciplineID: "distributed-systems", ModuleCode: "DIST-0.1", Title: entries[0].Title, Healthy: true, StatusCode: 200, LatencyMS: 20},
+			{URL: entries[1].URL, DisciplineID: "physics", ModuleCode: "PHYS-2.1", Title: entries[1].Title, Healthy: true, StatusCode: 200, LatencyMS: 22},
 		},
 	})
 

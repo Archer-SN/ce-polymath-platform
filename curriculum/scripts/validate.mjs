@@ -39,12 +39,155 @@ const VALID_CATEGORIES = new Set(["stem", "infrastructure", "humanities"]);
 const VALID_STATUSES = new Set(["flagship", "seeded"]);
 const VALID_BOOK_TIERS = new Set(["intuitive", "standard", "advanced", "primary"]);
 const VALID_LAB_KINDS = new Set(["coding", "hardware", "simulation", "infrastructure", "applied-inquiry"]);
+const VALID_ANKI_STATUSES = new Set(["available", "gap"]);
+const VALID_ANKI_SOURCES = new Set(["ankiweb", "github", "university", "reddit", "hn", "community"]);
+const VALID_ANKI_ACCESS = new Set(["free", "open"]);
+const ALLOWED_ANKI_DECKS_KEYS = new Set(["status", "decks", "gap_reason"]);
+const ALLOWED_ANKI_DECK_KEYS = new Set(["title", "url", "source", "access", "evidence", "evidence_url", "card_count", "note"]);
+const PLACEHOLDER_RE = /^(tbd|todo|n\/a|none|unknown)$/i;
 const FORBIDDEN_HOST_FRAGMENTS = ["sci-hub", "libgen", "annas-archive", "z-lib"];
+
+function parseCliArgs(argv) {
+  let ankiOnlyIds = null;
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i];
+    if (arg === "--anki-only" || arg.startsWith("--anki-only=")) {
+      if (ankiOnlyIds !== null) {
+        console.error("ERROR: Duplicate --anki-only flag.");
+        process.exit(1);
+      }
+      let rawVal;
+      if (arg.startsWith("--anki-only=")) {
+        rawVal = arg.slice("--anki-only=".length);
+      } else {
+        rawVal = argv[i + 1];
+        i++;
+      }
+      if (!rawVal || rawVal.startsWith("--") || rawVal.trim().length === 0) {
+        console.error("ERROR: --anki-only requires a non-empty comma-separated list of discipline IDs.");
+        process.exit(1);
+      }
+      const parts = rawVal.split(",").map((s) => s.trim());
+      if (parts.some((p) => p.length === 0)) {
+        console.error(`ERROR: --anki-only contains an empty discipline ID in "${rawVal}".`);
+        process.exit(1);
+      }
+      ankiOnlyIds = new Set(parts);
+    } else {
+      console.error(`ERROR: Unknown CLI argument "${arg}". Usage: validate.mjs [--anki-only <id1,id2,...>]`);
+      process.exit(1);
+    }
+  }
+  return { ankiOnlyIds };
+}
+
+const { ankiOnlyIds } = parseCliArgs(process.argv.slice(2));
 
 const errors = [];
 const warnings = [];
 const allModules = new Map(); // moduleId -> { disciplineId, title, prerequisites[] }
 const allUrls = [];
+
+function isPlainObject(val) {
+  return val !== null && typeof val === "object" && !Array.isArray(val);
+}
+
+function validateAnkiDecks(anki, mCtx) {
+  if (!isPlainObject(anki)) {
+    errors.push(`${mCtx}: anki_decks must be an object`);
+    return;
+  }
+
+  for (const key of Object.keys(anki)) {
+    if (!ALLOWED_ANKI_DECKS_KEYS.has(key)) {
+      errors.push(`${mCtx} anki_decks: unknown key "${key}"`);
+    }
+  }
+
+  if (!VALID_ANKI_STATUSES.has(anki.status)) {
+    errors.push(`${mCtx} anki_decks: invalid status "${anki.status}" (expected "available" or "gap")`);
+  }
+
+  if (!Array.isArray(anki.decks)) {
+    errors.push(`${mCtx} anki_decks: decks must be an array`);
+  }
+
+  if (anki.status === "available") {
+    if (anki.gap_reason !== undefined) {
+      errors.push(`${mCtx} anki_decks: gap_reason is forbidden when status is "available"`);
+    }
+    if (Array.isArray(anki.decks)) {
+      if (anki.decks.length < 1 || anki.decks.length > 4) {
+        errors.push(`${mCtx} anki_decks: decks must contain 1 to 4 items when status is "available" (found ${anki.decks.length})`);
+      }
+      anki.decks.forEach((deck, idx) => {
+        const dCtx = `${mCtx} anki_decks.decks[${idx}]`;
+        if (!isPlainObject(deck)) {
+          errors.push(`${dCtx}: deck must be an object`);
+          return;
+        }
+        for (const key of Object.keys(deck)) {
+          if (!ALLOWED_ANKI_DECK_KEYS.has(key)) {
+            errors.push(`${dCtx}: unknown key "${key}"`);
+          }
+        }
+        if (typeof deck.title !== "string" || deck.title.trim().length < 2) {
+          errors.push(`${dCtx}: title must be a string with at least 2 characters`);
+        }
+        if (typeof deck.url !== "string" || deck.url.trim().length === 0) {
+          errors.push(`${dCtx}: url must be a non-empty string`);
+        } else if (deck.url !== deck.url.trim()) {
+          errors.push(`${dCtx}: url must not have leading or trailing whitespace`);
+        } else {
+          checkUrl(deck.url, dCtx);
+        }
+        if (!VALID_ANKI_SOURCES.has(deck.source)) {
+          errors.push(`${dCtx}: invalid source "${deck.source}"`);
+        }
+        if (!VALID_ANKI_ACCESS.has(deck.access)) {
+          errors.push(`${dCtx}: invalid access "${deck.access}"`);
+        }
+        if (
+          typeof deck.evidence !== "string" ||
+          deck.evidence.trim().length < 10 ||
+          PLACEHOLDER_RE.test(deck.evidence.trim())
+        ) {
+          errors.push(`${dCtx}: evidence must be a non-placeholder string of at least 10 characters`);
+        }
+        if (deck.evidence_url !== undefined) {
+          if (typeof deck.evidence_url !== "string" || deck.evidence_url.trim().length === 0) {
+            errors.push(`${dCtx}.evidence_url: must be a non-empty string when provided`);
+          } else if (deck.evidence_url !== deck.evidence_url.trim()) {
+            errors.push(`${dCtx}.evidence_url: must not have leading or trailing whitespace`);
+          } else {
+            checkUrl(deck.evidence_url, `${dCtx}.evidence_url`);
+          }
+        }
+        if (deck.card_count !== undefined) {
+          if (!Number.isInteger(deck.card_count) || deck.card_count < 1) {
+            errors.push(`${dCtx}: card_count must be a positive integer`);
+          }
+        }
+        if (deck.note !== undefined) {
+          if (typeof deck.note !== "string" || deck.note.trim().length < 1) {
+            errors.push(`${dCtx}: note must be a non-empty string when provided`);
+          }
+        }
+      });
+    }
+  } else if (anki.status === "gap") {
+    if (Array.isArray(anki.decks) && anki.decks.length !== 0) {
+      errors.push(`${mCtx} anki_decks: decks must be empty ([]) when status is "gap"`);
+    }
+    if (
+      typeof anki.gap_reason !== "string" ||
+      anki.gap_reason.trim().length < 15 ||
+      PLACEHOLDER_RE.test(anki.gap_reason.trim())
+    ) {
+      errors.push(`${mCtx} anki_decks: gap_reason must be a descriptive non-placeholder string of at least 15 characters when status is "gap"`);
+    }
+  }
+}
 
 function checkUrl(url, ctx) {
   if (!url) return;
@@ -193,6 +336,14 @@ for (const file of files) {
           if (lab.url) checkUrl(lab.url, `${mCtx} lab[${idx}]`);
         });
       }
+
+      if (!ankiOnlyIds || (doc.id && ankiOnlyIds.has(doc.id))) {
+        if (mod.anki_decks === undefined || mod.anki_decks === null) {
+          errors.push(`${mCtx}: missing required field "anki_decks"`);
+        } else {
+          validateAnkiDecks(mod.anki_decks, mCtx);
+        }
+      }
     }
   }
 
@@ -206,6 +357,14 @@ for (const file of files) {
         // Verified after all modules are loaded
       }
     });
+  }
+}
+
+if (ankiOnlyIds) {
+  for (const id of ankiOnlyIds) {
+    if (!disciplineIds.has(id)) {
+      errors.push(`--anki-only references unknown discipline id "${id}"`);
+    }
   }
 }
 

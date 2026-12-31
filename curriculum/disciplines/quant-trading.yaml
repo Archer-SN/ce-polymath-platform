@@ -1,0 +1,383 @@
+id: quant-trading
+title: Quantitative Trading & Low-Latency Systems
+subtitle: From Stochastic Calculus & Market Microstructure to Lock-Free C++20, Kernel-Bypass Networking & FPGA Execution
+category: stem
+status: flagship
+accent: peach
+summary: >-
+  A rigorous 4-stage Quantitative Finance & Electronic Trading roadmap engineered for Computer Engineers—combining measure-theoretic probability, stochastic calculus, time-series statistical arbitrage, limit order book microstructure, and optimal execution with ultra-low-latency C++20, kernel-bypass networking (DPDK), ITCH/OUCH protocols, and FPGA tick-to-trade pipelines.
+target_audience: >-
+  Mathematically sharp Computer Engineering students targeting Quantitative Research, Quantitative Development, Low-Latency C++, and FPGA trading engineering roles at Jane Street, Citadel Securities, Hudson River Trading, Jump Trading, Optiver, Two Sigma, and XTX Markets.
+
+stages:
+  - id: quant-stage-0
+    number: 0
+    title: Stage 0 — Stochastic Calculus, Time Series & Statistical Arbitrage
+    summary: >-
+      Builds mathematical mastery over probability spaces, martingales, Itô calculus, econometric time series, and disciplined statistical signal research.
+    modules:
+      - id: quant-s0-prob-stoch
+        code: QUANT-0.1
+        title: Probability Theory, Martingales & Stochastic Calculus
+        why_it_matters: >-
+          No-arbitrage pricing, Brownian motion, Itô's lemma, Girsanov's theorem, and martingale control underlie every rigorous model of risk, derivatives, and optimal market-making.
+        prerequisites:
+          - phys-s0-linalg-hilbert
+          - phys-s0-hep-stats
+          - phys-s0-ode-pde
+        courses:
+          - title: MIT 18.600 — Probability and Random Variables
+            institution: MIT
+            instructor: Scott Sheffield
+            url: https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/
+          - title: MIT 18.S096 — Topics in Mathematics with Applications in Finance
+            institution: MIT
+            instructor: Peter Kempthorne, Jake Xia & Vasily Strela
+            url: https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/
+        books:
+          - tier: intuitive
+            title: "Introduction to Probability"
+            author: Joseph K. Blitzstein & Jessica Hwang
+            url: https://projects.iq.harvard.edu/stat110/home
+          - tier: standard
+            title: "Stochastic Calculus for Finance I & II"
+            author: Steven E. Shreve
+            note: Canonical quant-interview and grad-level binomial + continuous-time stochastic calculus texts.
+          - tier: advanced
+            title: "Probability: Theory and Examples (5th Ed.)"
+            author: Rick Durrett
+            url: https://services.math.duke.edu/~rtd/PTE/pte.html
+        labs:
+          - title: Monte Carlo SDE Solver, Variance Reduction & Martingale Hedging Simulator
+            kind: simulation
+            stack: Python (NumPy, SciPy) or C++20
+            description: >-
+              Simulate Geometric Brownian Motion and Heston stochastic-volatility paths via Euler-Maruyama/Milstein schemes, implement antithetic and control-variate variance reduction, and measure discrete delta-hedging PnL variance vs. rebalancing frequency.
+            deliverable: Empirical convergence & hedging-error study matching analytical Black-Scholes Greeks.
+        anki_decks:
+          status: available
+          decks:
+            - title: MIT 6.3700 (6.041SC) Intro to Probability
+              url: https://ankiweb.net/shared/info/74486892
+              source: ankiweb
+              access: free
+              card_count: 420
+              evidence: "AnkiWeb: 28 thumbs-up, 0 thumbs-down; 28 positive reviews and r/Anki community endorsement"
+              note: Rigorous MathJax deck covering MIT 6.041SC/6.3700 probability spaces, distributions, conditional expectation, limit theorems, and Markov processes; continuous-time Ito calculus and Girsanov theorem are not covered.
+            - title: Probability Theory and Mathematical Statistics (anki_science)
+              url: https://github.com/MilesCranmer/anki_science
+              source: github
+              access: free
+              card_count: 254
+              evidence: "GitHub: 267 stars; hosts Probability_Theory_and_Mathematical_Statistics.apkg (254 notes) and Bayesian_Statistics.apkg (48 notes)"
+              note: Covers formal probability axioms, distributions, expectations, and mathematical statistics with MathJax.
+            - title: Probability Distributions
+              url: https://ankiweb.net/shared/info/264225465
+              source: ankiweb
+              access: free
+              card_count: 8
+              evidence: "AnkiWeb: 4 thumbs-up, 0 thumbs-down; 4 positive user reviews"
+              note: Concise reference deck for PDF, CDF, mean, variance, median, mode, and MGF of core probability distributions.
+
+      - id: quant-s0-stat-ts
+        code: QUANT-0.2
+        title: Time-Series Econometrics, Factor Models & Statistical Arbitrage
+        why_it_matters: >-
+          Financial data is non-stationary, heavy-tailed, low-SNR, and adversarial. Rigorous time-series inference, factor neutralization, and purged cross-validation prevent mistaking noise for alpha.
+        prerequisites:
+          - quant-s0-prob-stoch
+          - mlsys-s0-ml-math
+        courses:
+          - title: MIT 18.S096 — Volatility Modeling, Factor Models & Time Series Modules
+            institution: MIT
+            url: https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/
+          - title: Stanford STATS 240 — Statistical Methods in Finance
+            institution: Stanford University
+            url: https://statistics.stanford.edu/academics/courses
+        books:
+          - tier: standard
+            title: "Analysis of Financial Time Series (3rd Ed.)"
+            author: Ruey S. Tsay
+          - tier: standard
+            title: "Active Portfolio Management (2nd Ed.)"
+            author: Richard C. Grinold & Ronald N. Kahn
+          - tier: advanced
+            title: "Time Series Analysis"
+            author: James D. Hamilton
+          - tier: standard
+            title: "Advances in Financial Machine Learning"
+            author: Marcos López de Prado
+        labs:
+          - title: Cointegrated Pairs & Multi-Factor Neutralization Backtest with Purged CV
+            kind: coding
+            stack: Python (NumPy, pandas, statsmodels, scikit-learn)
+            description: >-
+              Test Engle-Granger/Johansen cointegration on historical equity/ETF returns, model Ornstein-Uhlenbeck mean reversion half-life, neutralize market beta, and evaluate strictly out-of-sample using purged/embargoed k-fold cross-validation.
+            deliverable: Statistical signal research memo with transaction-cost decay curve and rolling Sharpe stability.
+        anki_decks:
+          status: available
+          decks:
+            - title: Econometrics - Introductory econometrics (Wooldridge)
+              url: https://ankiweb.net/shared/info/330887766
+              source: ankiweb
+              access: free
+              card_count: 108
+              evidence: "AnkiWeb: 3 thumbs-up, 0 thumbs-down; 3 positive user reviews"
+              note: Covers foundational econometric regression, heteroskedasticity tests (Breusch-Pagan), and IV/endogeneity (Durbin-Wu-Hausman); ARIMA/GARCH, cointegration, and purged CV are not covered.
+
+  - id: quant-stage-1
+    number: 1
+    title: Stage 1 — Market Microstructure, Optimal Execution & Derivatives
+    summary: >-
+      Dissects how electronic exchanges actually match orders, how inventory risk shapes quoting, and how volatility surfaces and convex optimization govern portfolio risk.
+    modules:
+      - id: quant-s1-microstructure
+        code: QUANT-1.1
+        title: Limit Order Books, Market Microstructure & Optimal Execution
+        why_it_matters: >-
+          Every basis point of alpha dies if you ignore bid-ask spreads, queue priority, adverse selection, and permanent vs. temporary market impact. Almgren-Chriss and Avellaneda-Stoikov formalize optimal execution and quoting.
+        prerequisites:
+          - quant-s0-prob-stoch
+          - quant-s0-stat-ts
+        courses:
+          - title: Oxford Mathematical Finance — Algorithmic & High-Frequency Trading Notes
+            institution: University of Oxford / University of Toronto
+            instructor: Álvaro Cartea & Sebastian Jaimungal
+            url: https://sebastian.statistics.utoronto.ca/books/algo-and-hf-trading/
+          - title: NYU Courant — Market Microstructure & Algorithmic Trading References
+            institution: NYU Courant
+            url: https://math.nyu.edu/
+        books:
+          - tier: standard
+            title: "Algorithmic and High-Frequency Trading"
+            author: Álvaro Cartea, Sebastian Jaimungal & José Penalva
+          - tier: advanced
+            title: "Trades, Quotes and Prices: Financial Markets Under the Microscope"
+            author: Jean-Philippe Bouchaud, Julius Bonart, Jonathan Donier & Martin Gould
+        papers:
+          - title: "Optimal Execution of Portfolio Transactions"
+            authors: Robert Almgren & Neil Chriss
+            year: 2001
+            venue: Journal of Risk
+            url: https://www.smallake.kr/wp-content/uploads/2016/03/optliq.pdf
+          - title: "High-Frequency Trading in a Limit Order Book"
+            authors: Marco Avellaneda & Sasha Stoikov
+            year: 2008
+            venue: Quantitative Finance
+            url: https://people.orie.cornell.edu/sfs33/LimitOrderBook.pdf
+        labs:
+          - title: Almgren-Chriss Efficient Execution Frontier & Avellaneda-Stoikov Quoter
+            kind: simulation
+            stack: C++20 or Python (NumPy, SciPy)
+            description: >-
+              Derive and simulate the optimal liquidation trajectory balancing expected impact cost against variance risk (Almgren-Chriss), then simulate an Avellaneda-Stoikov market maker with reservation price skewing vs. naive symmetric quoting.
+            deliverable: Risk-return Pareto frontier plots and inventory-variance sensitivity analysis.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Searched AnkiWeb, GitHub, and Reddit (r/quant, r/Anki) for limit order books, market microstructure, Almgren-Chriss, and Avellaneda-Stoikov Anki decks; no qualifying shared decks exist for electronic market microstructure.
+
+      - id: quant-s1-derivatives-vol
+        code: QUANT-1.2
+        title: Derivatives Pricing, Volatility Surfaces & Convex Risk Management
+        why_it_matters: >-
+          Real options markets never exhibit flat Black-Scholes volatility. Understanding implied vol skew/smile arbitrage, SVI parameterization, convex portfolio optimization, and Kelly/CVaR constraints separates survivors from blow-ups.
+        prerequisites:
+          - quant-s0-prob-stoch
+        courses:
+          - title: Stanford EE364A — Convex Optimization I
+            institution: Stanford University
+            instructor: Stephen Boyd
+            url: https://web.stanford.edu/~boyd/cvxbook/
+          - title: MIT OCW 18.642 — Topics in Mathematics with Applications in Finance
+            institution: MIT
+            url: https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/
+        books:
+          - tier: intuitive
+            title: "Option Volatility and Pricing (2nd Ed.)"
+            author: Sheldon Natenberg
+          - tier: standard
+            title: "The Volatility Surface: A Practitioner's Guide"
+            author: Jim Gatheral
+          - tier: advanced
+            title: "Convex Optimization"
+            author: Stephen Boyd & Lieven Vandenberghe
+            url: https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf
+        labs:
+          - title: Arbitrage-Free SVI Volatility Surface Fitter & CVaR Portfolio Optimizer
+            kind: coding
+            stack: Python (CVXPY, SciPy, NumPy)
+            description: >-
+              Calibrate Jim Gatheral's SVI smile parameterization across option expiries while checking butterfly/calendar no-arbitrage bounds, then solve a constrained Kelly/CVaR allocation problem under leverage and turnover limits.
+            deliverable: Volatility surface heatmap + stress-test report under fat-tailed shock scenarios.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Searched AnkiWeb, GitHub, and Reddit (r/quant) for Black-Scholes, volatility surfaces, Natenberg/Gatheral, Boyd convex optimization, and options derivatives Anki decks; Mathematical Finance (465889063, +1/-0) and CFA decks (394240952, +2/-0) fall below >=3 thumbs-up, while SOA Exam FM (1352239448) covers deterministic interest theory rather than option volatility or convex risk.
+
+  - id: quant-stage-2
+    number: 2
+    title: Stage 2 — Ultra-Low-Latency Systems & Hardware Execution
+    summary: >-
+      Where Computer Engineering dominates electronic trading: lock-free C++20 data structures, deterministic tail-latency tuning, kernel-bypass networking (DPDK), ITCH/OUCH protocols, and FPGA tick-to-trade pipelines.
+    modules:
+      - id: quant-s2-low-latency-cpp
+        code: QUANT-2.1
+        title: Ultra-Low-Latency C++20, Lock-Free Matching Engines & Micro-Tuning
+        why_it_matters: >-
+          Trading systems optimize for p99.99 *worst-case* latency, not average throughput. Cache-line bouncing, branch mispredictions, page faults, heap allocations, and OS scheduler jitter cost microseconds—and fills.
+        prerequisites:
+          - ce-s0-systems-c
+          - ce-s0-perf-modeling
+          - ce-s1-arch
+        courses:
+          - title: CppCon — Low-Latency C++ & Lock-Free Programming Canonical Lectures
+            institution: CppCon (Carl Cook / Timur Doumler / Fedor Pikus)
+            url: https://www.youtube.com/watch?v=NH1Tta7purM
+          - title: MIT 6.172 — Performance Engineering of Software Systems
+            institution: MIT
+            url: https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/
+        books:
+          - tier: standard
+            title: "C++ Concurrency in Action (2nd Ed.)"
+            author: Anthony Williams
+          - tier: advanced
+            title: "The Art of Writing Efficient Programs"
+            author: Fedor G. Pikus
+        papers:
+          - title: "Disruptor: High performance alternative to bounded queues for exchanging data between concurrent threads"
+            authors: Martin Thompson et al.
+            year: 2011
+            venue: LMAX Technical Paper
+            url: https://lmax-exchange.github.io/disruptor/disruptor.html
+        labs:
+          - title: Zero-Allocation Lock-Free SPSC Ring Buffer & Intrusive L3 Order Book
+            kind: coding
+            stack: C++20, Linux `isolcpus`/`taskset`, `RDTSC`, Google Benchmark, `perf`
+            description: >-
+              Build a cache-aligned lock-free SPSC Disruptor queue and a flat-pool-allocated price-time-priority limit order book with zero hot-path `malloc`/virtual dispatch, measuring p50/p99/p99.99 cycle latency via `RDTSC`.
+            deliverable: Latency percentile histogram (nanoseconds) before and after cache/NUMA/branch optimizations.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Searched AnkiWeb, GitHub, and Reddit (r/quant, r/Anki) for C++20, C++ concurrency, lock-free queues, cache/NUMA micro-tuning, and low-latency C++ Anki decks; existing C++ decks on AnkiWeb (1035991937, 618357320, 1008682584, 2086380835) have 0-1 thumbs-up or net-negative ratings and do not cover lock-free systems.
+
+      - id: quant-s2-kernel-bypass-fpga
+        code: QUANT-2.2
+        title: Kernel-Bypass Networking (DPDK), Exchange Protocols & FPGA Tick-to-Trade
+        why_it_matters: >-
+          Eliminating the Linux TCP/IP stack via poll-mode drivers (DPDK/Solarflare OpenOnload) cuts wire-to-app latency from ~15 µs to <1 µs; moving ITCH parsing and risk checks onto FPGAs compresses tick-to-trade below 200 ns.
+        prerequisites:
+          - quant-s2-low-latency-cpp
+          - ce-s1-networking
+          - ce-s1-rtl-fpga
+        courses:
+          - title: DPDK Programmer's Guide & Poll-Mode Driver Internals
+            institution: Linux Foundation / DPDK
+            url: https://doc.dpdk.org/guides/
+          - title: NASDAQ TotalView-ITCH 5.0 Protocol Specification
+            institution: NASDAQ
+            url: https://www.nasdaqtrader.com/content/technicalsupport/specifications/dataproducts/NQTVITCHSpecification.pdf
+        books:
+          - tier: standard
+            title: "Building Low Latency Applications with C++"
+            author: Sourav Ghosh
+        labs:
+          - title: Streaming ITCH 5.0 Binary Parser in C++20 & Pipelined SystemVerilog
+            kind: hardware
+            stack: C++20, SystemVerilog, Verilator, cocotb
+            description: >-
+              Implement a zero-copy little/big-endian ITCH 5.0 market-data decoder in both C++20 and a pipelined streaming SystemVerilog FSM over AXI-Stream, verifying deterministic cycle-count latency across 100k synthetic order messages.
+            deliverable: Cross-verified C++/RTL ITCH decoder with cycle-accurate latency waveform report.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Searched AnkiWeb and GitHub for DPDK, kernel-bypass networking, NASDAQ ITCH/OUCH, SystemVerilog, and FPGA trading Anki decks; no qualifying community-approved deck exists for this specialized hardware/networking module.
+        cross_domain_bridge: >-
+          Shares identical sub-microsecond RTL/FPGA datapath discipline with Quantum Computing cryogenic readout control (QC-2.2) and Computer Engineering hardware co-design (CE-1.3).
+
+  - id: quant-stage-3
+    number: 3
+    title: Stage 3 — Event-Driven Research Engineering & Overfitting Defenses
+    summary: >-
+      Unifies statistical research rigor with realistic L3 matching-engine simulation, queue-position accounting, adverse-selection measurement, and multiple-testing defenses.
+    modules:
+      - id: quant-s3-research-backtest
+        code: QUANT-3.1
+        title: Event-Driven L3 Backtesting, Queue Position & Overfitting Defenses
+        why_it_matters: >-
+          Naive vectorized backtests hallucinate impossible profits by assuming mid-price fills and ignoring multiple-hypothesis testing. Faithful L3 replay with exchange latency jitter and Deflated Sharpe Ratio separates real edge from illusions.
+        prerequisites:
+          - quant-s1-microstructure
+          - quant-s1-derivatives-vol
+          - quant-s2-low-latency-cpp
+        courses:
+          - title: Quant Research Methodology & Multiple-Testing Statistical References
+            institution: SSRN / Quantitative Finance Primary Literature
+            url: https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf
+        books:
+          - tier: standard
+            title: "Advances in Financial Machine Learning (Ch. 11–15: Backtesting & DSR)"
+            author: Marcos López de Prado
+        papers:
+          - title: "The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest Overfitting, and Non-Normality"
+            authors: David H. Bailey & Marcos López de Prado
+            year: 2014
+            venue: Journal of Portfolio Management
+            url: https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf
+        labs:
+          - title: L3 Queue-Position Replay Backtester with Latency & Adverse-Selection Audit
+            kind: coding
+            stack: C++20 engine + Python analytics wrapper
+            description: >-
+              Extend the L3 matching engine to replay timestamped order-book messages with configurable round-trip wire latency, conservative/optimistic queue-position fill models, and Deflated Sharpe Ratio scoring across parameter sweeps.
+            deliverable: Full strategy tear-sheet quantifying PnL decay across simulated latency (1 µs → 100 µs → 1 ms).
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Searched AnkiWeb, GitHub, and Reddit (r/quant) for event-driven L3 backtesting, Deflated Sharpe Ratio, and Advances in Financial Machine Learning Anki decks; no qualifying community-approved deck exists.
+
+capstones:
+  - id: cap-quant-lob-engine
+    title: Ultra-Low-Latency C++20 L3 Limit Order Book & Lock-Free Matching Engine
+    stack: C++20, Lock-Free Ring Buffers, ITCH 5.0, RDTSC, perf, Optional SystemVerilog Parser
+    goal: >-
+      Deliver a zero-allocation, cache-line-tuned matching engine consuming binary ITCH 5.0 streams over lock-free SPSC queues with verified sub-microsecond p99.9 processing latency and full property-based invariant tests.
+    resume_signal: Direct bullseye for C++/Low-Latency/Core Systems roles at Jane Street, HRT, Citadel Securities, Jump Trading, and Optiver.
+    modules_synthesized:
+      - quant-s1-microstructure
+      - quant-s2-low-latency-cpp
+      - quant-s2-kernel-bypass-fpga
+
+  - id: cap-quant-mm-sim
+    title: Avellaneda-Stoikov & Almgren-Chriss Event-Driven ITCH Market-Making Simulator
+    stack: C++20, Python, NumPy, SciPy, Matplotlib
+    goal: >-
+      Pair the deterministic L3 replay simulator with stochastic quoting and optimal liquidation strategies, evaluating inventory variance, adverse selection, fill probability, and Deflated Sharpe Ratio under realistic latency.
+    resume_signal: Proves dual quantitative modeling + production C++ execution fluency for Quant Researcher and Quant Developer tracks.
+    modules_synthesized:
+      - quant-s0-stat-ts
+      - quant-s1-microstructure
+      - quant-s3-research-backtest
+
+career_bridges:
+  - specialty: Low-Latency C++ / Quantitative Developer
+    key_prerequisites: C++20 Memory Models, Lock-Free Queues, OS/Cache/NUMA Tuning, Networking/DPDK
+    target_orgs:
+      - Hudson River Trading, Jump Trading, Citadel Securities, Optiver, Tower Research, XTX Markets
+    entry_pathways: Quant Dev Internships, Verified Nanosecond-Profiled Matching Engine & Networking Repos
+  - specialty: Quantitative Researcher / Systematic Trader
+    key_prerequisites: Probability & Martingales, Time-Series Econometrics, Microstructure, Convex Optimization, Python/C++
+    target_orgs:
+      - Jane Street, Two Sigma, Citadel, D. E. Shaw, Five Rings, IMC
+    entry_pathways: Quant Research Internships, Mathematical/Statistical Signal Research Artifacts
+  - specialty: FPGA Electronic Trading Systems Engineer
+    key_prerequisites: SystemVerilog RTL, Pipelined Parsing, High-Speed Ethernet MAC/PCS, Timing Closure
+    target_orgs:
+      - Jump Trading, Hudson River Trading, Citadel Securities, Optiver, IMC, Flow Traders
+    entry_pathways: FPGA Engineering Internships, Deterministic Tick-to-Trade Parser Prototypes

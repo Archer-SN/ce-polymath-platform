@@ -1,26 +1,26 @@
 id: philosophy
-title: Philosophy & Primary Texts
-subtitle: Logic, Ancient Virtue, Early Modern Rationalism, Genealogy & Epistemology of Science
+title: Philosophy, Contemplative Traditions & Psychology of Emotions
+subtitle: Buddhism (Theravada, Mahayana, Zen), Stoicism, Existentialism, Affective Psychology & Philosophy of Physics
 category: humanities
 status: flagship
 accent: flamingo
 summary: >-
-  A 4-stage primary-text philosophical curriculum built for technically trained thinkers—moving from formal logic and Greek virtue ethics (Plato, Aristotle, Stoics) through Spinoza's geometric rationalism and Kant, into Nietzsche, Schopenhauer, Kierkegaard, Heidegger, and philosophy of physics/science.
+  A primary-text 4-stage curriculum uniting philosophical rigor with contemplative wisdom for understanding emotions, letting go, equanimity, and preparing for suffering—anchored primarily in Early Buddhism, Mahayana/Zen, Hellenistic Stoicism, and modern cognitive/clinical psychology alongside Spinoza, Kant, existentialism, and philosophy of physics.
 target_audience: >-
-  Engineers, physicists, and lifelong learners who refuse simplified pop-philosophy summaries and want direct engagement with primary canons and competing schools.
+  Engineers, scientists, and thinkers seeking durable emotional clarity, equanimity under adversity, and direct primary-text mastery across Eastern contemplative philosophy, Western canon, and psychology.
 
 stages:
   - id: phil-stage-0
     number: 0
-    title: Stage 0 — Formal Logic, Rhetoric & Ancient Foundations
+    title: Stage 0 — Logic, Early Buddhism & Hellenistic Stoicism
     summary: >-
-      Builds formal deductive rigor and engages directly with Greek metaphysics, dialectic, virtue ethics, and Stoic discipline.
+      Establishes deductive clarity alongside the two great ancient operational systems for understanding suffering, craving, agency, and equanimity: Early Buddhism and Stoicism.
     modules:
       - id: phil-s0-logic
         code: PHIL-0.1
         title: Formal Logic, Argumentation & Epistemic Hygiene
         why_it_matters: >-
-          First-order logic, modal reasoning, validity vs. soundness, and classical rhetoric let you dissect complex philosophical and political claims without falling for equivocation.
+          First-order logic, validity vs. soundness, and classical rhetoric protect against self-deception and let you dissect philosophical, contemplative, and scientific claims rigorously.
         prerequisites: []
         courses:
           - title: MIT OCW 24.241 — Logic I
@@ -45,101 +45,247 @@ stages:
           - Classical Deductive Logic vs. Informal / Pragmatic Argumentation Theory
           - Bayesian Epistemology vs. Falsificationist Demarcation
         labs:
-          - title: Natural Deduction & Fallacy Audit of Public Policy Arguments
+          - title: Natural Deduction & Fallacy Audit of Three Hard Arguments
             kind: applied-inquiry
             stack: Markdown / Fitch-Style Formal Proofs
             description: >-
-              Translate three major contemporary technology-policy or ethical claims into first-order predicate logic, identify suppressed premises, and test whether the conclusions follow deductively.
+              Translate three major philosophical or policy arguments into first-order logic, identify suppressed premises, and verify whether the conclusions follow deductively.
             deliverable: Formal proof audit & reconstructed valid syllogisms.
+        anki_decks:
+          status: available
+          decks:
+            - title: "Logic, Probability, and Applied Epistemology"
+              url: https://ankiweb.net/shared/info/3158098502
+              source: ankiweb
+              access: free
+              evidence: "AnkiWeb: 4 thumbs up, 0 thumbs down (4 reviews, 224 notes)"
+              note: "Based on Gensler's Introduction to Logic, Skyrms's Choice and Chance, and Bishop & Trout's Epistemology and the Psychology of Human Judgment."
+            - title: "School of Thought - Fallacies and Biases"
+              url: https://ankiweb.net/shared/info/451823976
+              source: ankiweb
+              access: free
+              evidence: "AnkiWeb: 28 thumbs up, 0 thumbs down (28 reviews, 48 notes)"
+              note: "Covers 48 logical fallacies and cognitive biases from YourLogicalFallacyIs.com and YourBias.is for epistemic hygiene."
+            - title: "Philosophy 101 - Arguments and Fallacies"
+              url: https://ankiweb.net/shared/info/1952532425
+              source: ankiweb
+              access: free
+              evidence: "AnkiWeb: 3 thumbs up, 0 thumbs down (3 reviews, 43 notes)"
+              note: "Covers deductive vs. inductive argument structure, premise evaluation, and classical informal fallacies."
+
+      - id: phil-s0-buddhism-early
+        code: PHIL-0.2
+        title: Early Buddhism & Theravada — Suffering, Non-Self & Equanimity (Upekkha)
+        why_it_matters: >-
+          Early Buddhism diagnoses emotional suffering with surgical phenomenology: the Four Noble Truths, dependent origination (paticca-samuppada), impermanence (anicca), non-self (anatta), and cultivating unshaken equanimity (upekkha) rather than suppressing feelings.
+        prerequisites: []
+        courses:
+          - title: Stanford Encyclopedia of Philosophy — Early Buddhist Philosophy (Buddha)
+            institution: Stanford University
+            url: https://plato.stanford.edu/entries/buddha/
+          - title: SuttaCentral — Primary Pali Canon (Majjhima & Samyutta Nikaya)
+            institution: SuttaCentral (Open Primary-Text Archive)
+            url: https://suttacentral.net/
+        books:
+          - tier: intuitive
+            title: "What the Buddha Taught"
+            author: Walpola Rahula
+          - tier: standard
+            title: "The Foundations of Buddhism"
+            author: Rupert Gethin
+          - tier: primary
+            title: "In the Buddha's Words: An Anthology of Discourses from the Pali Canon"
+            author: Bhikkhu Bodhi (ed./trans.)
+          - tier: primary
+            title: "The Middle Length Discourses of the Buddha (Majjhima Nikaya)"
+            author: Bhikkhu Ñāṇamoli & Bhikkhu Bodhi (trans.)
+        competing_schools:
+          - Theravada Abhidhamma Realist Analysis vs. Later Mahayana Emptiness Critique
+          - Non-Self (Anatta) vs. Substantialist Theories of Personal Identity
+        labs:
+          - title: Dependent-Origination Phenomenology Audit of a Recurring Emotion
+            kind: applied-inquiry
+            stack: Markdown / Primary-Sutta Citation Journal
+            description: >-
+              Select one recurring source of anxiety, anger, or attachment and trace the exact sequence from sensory contact → feeling tone (vedana) → craving (tanha) → clinging (upadana) using primary Majjhima Nikaya texts (e.g., Sallatha Sutta — "The Two Arrows").
+            deliverable: Structured 1,500-word phenomenological case study distinguishing primary pain from secondary mental suffering.
+        anki_decks:
+          status: available
+          decks:
+            - title: "Stoicism and Buddhism (as a philosophy) Quotes"
+              url: https://ankiweb.net/shared/info/1025677047
+              source: ankiweb
+              access: free
+              evidence: "AnkiWeb: 5 thumbs up, 0 thumbs down (5 reviews, 73 notes)"
+              note: "Secular philosophical study notes and quotes covering Early Buddhist concepts alongside Hellenistic Stoicism."
+            - title: "Pali DHP vocab"
+              url: https://ankiweb.net/shared/info/416566414
+              source: ankiweb
+              access: free
+              evidence: "AnkiWeb: 3 thumbs up, 0 thumbs down (3 reviews, 3,107 notes); Sasanarakkha Buddhist Sanctuary deck listed on SuttaCentral Discourse wiki"
+              evidence_url: https://discourse.suttacentral.net/t/language-decks-for-anki/44028
+              note: "Dhammapada Pāli vocabulary and grammar companion for studying Early Buddhist primary texts."
+            - title: "(Audio) Lily De Silva - Pali Primer Sentences"
+              url: https://ankiweb.net/shared/info/1751154818
+              source: ankiweb
+              access: free
+              evidence: "AnkiWeb: 5 thumbs up, 0 thumbs down (5 reviews, 1,413 notes)"
+              note: "Audio-supported Pāli primer sentences supporting direct SuttaCentral Pali Canon reading."
+            - title: "200 Most frequent Pali words with audio and English"
+              url: https://ankiweb.net/shared/info/2085455912
+              source: ankiweb
+              access: free
+              evidence: "AnkiWeb: 5 thumbs up, 0 thumbs down (5 reviews, 201 notes); listed on SuttaCentral Discourse wiki"
+              evidence_url: https://discourse.suttacentral.net/t/language-decks-for-anki/44028
+              note: "Core sutta vocabulary with Pāli and English audio."
 
       - id: phil-s0-ancient
-        code: PHIL-0.2
-        title: Ancient Philosophy — Plato, Aristotle & Hellenistic Stoicism
+        code: PHIL-0.3
+        title: Ancient Greek Virtue Ethics & Hellenistic Stoicism
         why_it_matters: >-
-          Eudaimonia, virtue ethics, teleology, and dialectical inquiry establish the life-affirming baseline against which all subsequent Western philosophy reacts.
+          Stoicism (Epictetus, Seneca, Marcus Aurelius) complements Buddhism directly with the dichotomy of control, premeditatio malorum (preparing mentally for future adversity), and virtue as the sole good.
         prerequisites:
           - phil-s0-logic
         courses:
           - title: MIT OCW 24.200 — Ancient Philosophy
             institution: MIT
             url: https://ocw.mit.edu/courses/24-200-ancient-philosophy-fall-2004/
-          - title: Yale Open Courses PHIL 176 — Philosophy of Human Nature & Classics
-            institution: Yale University
-            url: https://oyc.yale.edu/philosophy
+          - title: Stanford Encyclopedia of Philosophy — Stoicism
+            institution: Stanford University
+            url: https://plato.stanford.edu/entries/stoicism/
         books:
           - tier: primary
-            title: Republic
-            author: Plato (trans. G. M. A. Grube / C. D. C. Reeve)
+            title: "Discourses and Selected Writings (Enchiridion)"
+            author: Epictetus
           - tier: primary
-            title: Nicomachean Ethics & Politics (Complete Works of Aristotle)
-            author: Aristotle (ed. Jonathan Barnes)
-          - tier: primary
-            title: Meditations, Letters from a Stoic & On the Shortness of Life
+            title: "Meditations & Letters from a Stoic"
             author: Marcus Aurelius & Seneca
+          - tier: primary
+            title: "Nicomachean Ethics"
+            author: Aristotle
+          - tier: standard
+            title: "Philosophy as a Way of Life"
+            author: Pierre Hadot
         competing_schools:
-          - Platonic Idealism (Forms) vs. Aristotelian Hylomorphism & Empiricism
           - Aristotelian Eudaimonia (external goods matter) vs. Stoic Virtue-Sufficiency
+          - Stoic Acceptance of Fate (Amor Fati) vs. Buddhist Non-Attachment & Cessation of Craving
         labs:
-          - title: Formal Dialectical Reconstruction — Plato's Republic vs. Aristotle's Politics
+          - title: Comparative Resilience Matrix — Stoic Dichotomy of Control vs. Buddhist Second Arrow
             kind: applied-inquiry
-            stack: Markdown / Structured Argument Graph
+            stack: Markdown / Primary-Text Comparison
             description: >-
-              Reconstruct Aristotle's critique of Plato's ideal polis (Politics Book II) into numbered premises and counter-premises, steelmanning both Plato's unity thesis and Aristotle's pluralism defense.
-            deliverable: 1,500-word formal argument critique with Stephanus/Bekker citations.
+              Contrast Epictetus's handling of loss and insult with Early Buddhist mindfulness of vedana across three concrete high-stress scenarios (career setback, betrayal, illness/impermanence).
+            deliverable: 1,500-word primary-text comparison with exact Enchiridion, Seneca, and Sutta citations.
+        anki_decks:
+          status: available
+          decks:
+            - title: "Stoicism and Buddhism (as a philosophy) Quotes"
+              url: https://ankiweb.net/shared/info/1025677047
+              source: ankiweb
+              access: free
+              evidence: "AnkiWeb: 5 thumbs up, 0 thumbs down (5 reviews, 73 notes)"
+              note: "Covers core Stoic concepts and quotes (Epictetus, Seneca, Marcus Aurelius) paired with Buddhist parallels; standalone Ancient Greek readers for Enchiridion and Nicomachean Ethics on AnkiWeb have 0 ratings."
 
   - id: phil-stage-1
     number: 1
-    title: Stage 1 — Early Modern Rationalism, Empiricism & Critique
+    title: Stage 1 — Mahayana/Zen Letting Go, Spinoza & Kant
     summary: >-
-      Traces the scientific-revolution collision between geometric rationalism (Spinoza), radical empiricism (Hume), and Kant's Copernican revolution.
+      Deepens contemplative mastery into emptiness (sunyata), compassion, and Zen non-grasping, alongside early modern rationalism's geometric theory of emotions (Spinoza) and Kant's critical limits of reason.
     modules:
-      - id: phil-s1-spinoza
+      - id: phil-s1-buddhism-mahayana-zen
         code: PHIL-1.1
-        title: Spinoza, Substance Monism & Life-Affirming Naturalism
+        title: Mahayana, Madhyamaka (Nagarjuna), Zen & the Art of Letting Go
         why_it_matters: >-
-          Spinoza's Ethics derives psychology, conatus, freedom, and active joy from deterministic necessity—serving as a direct precursor to Einstein's naturalism and Nietzsche.
+          Nagarjuna's emptiness (sunyata), Shantideva's training in patience and letting go of anger, and Dogen's Zen present-moment clarity dissolve the subtle grasping that turns even spiritual practice into another ego project.
+        prerequisites:
+          - phil-s0-buddhism-early
+        courses:
+          - title: Stanford Encyclopedia of Philosophy — Nagarjuna (Madhyamaka)
+            institution: Stanford University
+            url: https://plato.stanford.edu/entries/nagarjuna/
+          - title: Stanford Encyclopedia of Philosophy — Japanese Zen Buddhist Philosophy
+            institution: Stanford University
+            url: https://plato.stanford.edu/entries/japanese-zen/
+        books:
+          - tier: primary
+            title: "The Way of the Bodhisattva (Bodhicaryavatara)"
+            author: Śāntideva (trans. Padmakara / Crosby & Skilton)
+            note: Chapter 6 (Patience / Anger) is one of the sharpest analyses of anger ever written.
+          - tier: primary
+            title: "The Fundamental Wisdom of the Middle Way (Mulamadhyamakakarika)"
+            author: Nāgārjuna (trans. Jay L. Garfield)
+          - tier: standard
+            title: "Zen Mind, Beginner's Mind"
+            author: Shunryu Suzuki
+          - tier: advanced
+            title: "Empty Words: Buddhist Philosophy and Cross-Cultural Interpretation"
+            author: Jay L. Garfield
+        competing_schools:
+          - Madhyamaka Anti-Foundational Emptiness vs. Yogacara Mind-Only Analysis
+          - Gradual Cultivation vs. Zen Sudden Seeing
+        labs:
+          - title: Deconstructing Anger — Śāntideva Ch. 6 Argument Audit
+            kind: applied-inquiry
+            stack: Markdown / Formal Argument Map
+            description: >-
+              Reconstruct Śāntideva's causal argument against resentment (if an opponent acted under conditioning, anger makes no more sense than being angry at a falling stick), testing where it holds and where moral accountability fits.
+            deliverable: 1,500-word dialectical essay citing Bodhicaryavatara stanzas.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: "Searched AnkiWeb, Reddit (r/Anki, r/Buddhism), and GitHub for Mahayana, Madhyamaka, Nāgārjuna, Śāntideva (Bodhicaryavatara), and Zen philosophy decks; no community-approved deck (>=3 positive AnkiWeb ratings or >=10 GitHub stars) exists."
+
+      - id: phil-s1-spinoza
+        code: PHIL-1.2
+        title: Spinoza — Substance Monism & the Geometry of Emotions
+        why_it_matters: >-
+          Spinoza's *Ethics* Parts III–V treat human emotions ("affects") like lines, planes, and bodies in geometry—proving that passive bondage transforms into active freedom once we understand the necessary causes of our feelings.
         prerequisites:
           - phil-s0-ancient
         courses:
-          - title: MIT OCW 24.201 — Topics in the History of Philosophy (Early Modern)
-            institution: MIT
-            url: https://ocw.mit.edu/courses/24-201-topics-in-the-history-of-philosophy-fall-2005/
           - title: Stanford Encyclopedia of Philosophy — Baruch Spinoza
             institution: Stanford University
             url: https://plato.stanford.edu/entries/spinoza/
+          - title: MIT OCW 24.201 — Topics in the History of Philosophy (Early Modern)
+            institution: MIT
+            url: https://ocw.mit.edu/courses/24-201-topics-in-the-history-of-philosophy-fall-2005/
         books:
           - tier: primary
-            title: "The Collected Works of Spinoza, Vols. I & II (Ethics)"
+            title: "The Collected Works of Spinoza, Vol. I (Ethics, Parts I–V)"
             author: Benedictus de Spinoza (trans. Edwin M. Curley)
           - tier: standard
             title: "Spinoza's Ethics: An Introduction"
             author: Steven Nadler
         competing_schools:
           - Cartesian Mind-Body Dualism vs. Spinozan Substance Monism
-          - Libertarian Free Will vs. Spinozan Freedom Through Understanding Necessity
+          - Moralizing Emotions as "Sins" vs. Spinozan Causal Understanding of Affects
         labs:
-          - title: Geometric Dependency Audit of Spinoza's Ethics (Part I & Part IV)
+          - title: Geometric Reconstruction of a Spinozan Affect (Ethics Part III–IV)
             kind: applied-inquiry
-            stack: Markdown / Directed Proof Graph
+            stack: Markdown / Axiomatic Proof Graph
             description: >-
-              Map the dependency graph of definitions, axioms, and propositions in Ethics Part I leading to Substance Monism (1P14), pinpointing the exact axiom a critic must reject to escape Spinoza's conclusion.
-            deliverable: Logical dependency graph + critical evaluation memo.
+              Map Spinoza's definitions of desire, joy, sadness, love, hate, and envy as increases or decreases in conatus (power of acting), comparing them directly to Buddhist dependent origination.
+            deliverable: Structured axiomatic diagram + 1,200-word comparative analysis.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: "Searched AnkiWeb, Reddit (r/Anki, r/philosophy), and GitHub for Spinoza, Substance Monism, and Ethics Parts I-V; no community-approved deck (>=3 positive AnkiWeb ratings or >=10 GitHub stars) exists."
 
       - id: phil-s1-hume-kant
-        code: PHIL-1.2
+        code: PHIL-1.3
         title: Humean Skepticism & Kant's Critical Philosophy
         why_it_matters: >-
-          Hume's problem of induction and is-ought gap alongside Kant's synthetic a priori and deontology frame the entire modern debate over scientific knowledge and moral duty.
+          Hume exposes the limits of induction and how passions drive reason; Kant establishes the synthetic a priori structure of experience, duty, and rational autonomy.
         prerequisites:
           - phil-s1-spinoza
         courses:
-          - title: MIT OCW 24.201 — Kant & Early Modern Epistemology
-            institution: MIT
-            url: https://ocw.mit.edu/courses/24-201-topics-in-the-history-of-philosophy-fall-2005/
-          - title: Oxford Podcasts — Kant's Critique of Pure Reason
+          - title: Oxford Philosophy Lectures — Kant's Critique of Pure Reason
             institution: University of Oxford
             instructor: Dan Robinson
             url: https://podcasts.ox.ac.uk/series/kants-critique-pure-reason
+          - title: Stanford Encyclopedia of Philosophy — David Hume
+            institution: Stanford University
+            url: https://plato.stanford.edu/entries/hume/
         books:
           - tier: primary
             title: An Enquiry Concerning Human Understanding
@@ -148,137 +294,141 @@ stages:
             title: Critique of Pure Reason & Groundwork of the Metaphysics of Morals
             author: Immanuel Kant (trans. Paul Guyer & Allen Wood)
         competing_schools:
-          - Humean Empiricism & Sentimentalist Ethics vs. Kantian Transcendental Idealism & Deontology
+          - Humean Empiricism & Sentimentalism vs. Kantian Transcendental Idealism & Deontology
         labs:
           - title: Problem of Induction vs. Bayesian & Transcendental Responses
             kind: applied-inquiry
             stack: Markdown / Primary-Text Critique
             description: >-
-              Formalize Hume's circularity argument against inductive justification and test how Kant's causal necessity and modern statistical learning bounds attempt to resolve it.
-            deliverable: 1,500-word structured epistemological synthesis.
+              Formalize Hume's circularity argument against inductive justification and test how Kant's causal necessity and modern statistical learning theory attempt to resolve it.
+            deliverable: 1,500-word epistemological synthesis.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: "Checked AnkiWeb AQA/OCR A-Level Philosophy decks (IDs 1150196022, 1490888895, 1866393434, 607284565), Philosophize This! (604286305), and GitHub (selvaradov/ppe-notes); all had 0-1 AnkiWeb thumbs-up or <10 GitHub stars."
 
   - id: phil-stage-2
     number: 2
-    title: Stage 2 — Genealogy, Existentialism & Phenomenology
+    title: Stage 2 — Suffering, Existentialism & Psychology of Emotions
     summary: >-
-      Confronts pessimism, nihilism, value creation, amor fati, and lived being across Schopenhauer, Kierkegaard, Nietzsche, Heidegger, and Buddhist parallels.
+      Bridges philosophy directly into lived human suffering and modern evidence-based psychology—putting Schopenhauer, Kierkegaard, Nietzsche, and Frankl into dialogue with affective neuroscience, ACT, CBT, and MBSR.
     modules:
-      - id: phil-s2-schopenhauer-kierkegaard
+      - id: phil-s2-existential
         code: PHIL-2.1
-        title: Schopenhauer's Pessimism & Kierkegaard's Existential Choice
+        title: Suffering, Will & Existential Resilience (Schopenhauer, Kierkegaard, Nietzsche, Frankl)
         why_it_matters: >-
-          Schopenhauer's metaphysics of blind Will and Kierkegaard's critique of Hegelian abstraction set up the exact existential crisis Nietzsche attempts to overcome.
+          Schopenhauer directly connected European philosophy to Buddhism via the problem of suffering; Kierkegaard, Nietzsche (*amor fati*), and Viktor Frankl test radically different answers to living fully in the face of pain and mortality.
         prerequisites:
           - phil-s1-hume-kant
+          - phil-s0-buddhism-early
         courses:
+          - title: Stanford Encyclopedia of Philosophy — Friedrich Nietzsche
+            institution: Stanford University
+            url: https://plato.stanford.edu/entries/nietzsche/
           - title: Stanford Encyclopedia of Philosophy — Arthur Schopenhauer
             institution: Stanford University
             url: https://plato.stanford.edu/entries/schopenhauer/
-          - title: Stanford Encyclopedia of Philosophy — Søren Kierkegaard
-            institution: Stanford University
-            url: https://plato.stanford.edu/entries/kierkegaard/
         books:
           - tier: primary
             title: The World as Will and Representation (Vol. 1)
             author: Arthur Schopenhauer (trans. E. F. J. Payne)
           - tier: primary
-            title: Fear and Trembling, Either/Or & The Sickness Unto Death
-            author: Søren Kierkegaard
-        competing_schools:
-          - Schopenhauerian Ascetic Renunciation vs. Kierkegaardian Leap of Faith
-        labs:
-          - title: Aesthetic, Ethical, and Religious Spheres Diagnostic
-            kind: applied-inquiry
-            stack: Markdown / Comparative Exegesis
-            description: >-
-              Contrast Schopenhauer's denial of the Will with Kierkegaard's diagnosis of despair in The Sickness Unto Death, mapping how each critiques modern instrumental rationality.
-            deliverable: Comparative primary-source brief with textual citations.
-
-      - id: phil-s2-nietzsche
-        code: PHIL-2.2
-        title: Nietzsche — Genealogy, Amor Fati & Eternal Recurrence
-        why_it_matters: >-
-          Genealogy of morality, perspectivism, self-overcoming, and affirming existence without transcendent crutches form one of modern philosophy's sharpest challenges.
-        prerequisites:
-          - phil-s1-spinoza
-          - phil-s2-schopenhauer-kierkegaard
-        courses:
-          - title: Stanford Encyclopedia of Philosophy — Friedrich Nietzsche
-            institution: Stanford University
-            url: https://plato.stanford.edu/entries/nietzsche/
-          - title: MIT OCW 24.00 — Problems of Philosophy (Value & Meaning Units)
-            institution: MIT
-            url: https://ocw.mit.edu/courses/24-00-problems-of-philosophy-fall-2019/
-        books:
-          - tier: primary
-            title: The Gay Science, Beyond Good and Evil & On the Genealogy of Morality
+            title: The Gay Science & On the Genealogy of Morality
             author: Friedrich Nietzsche (trans. Walter Kaufmann)
-          - tier: standard
-            title: "Nietzsche: Philosopher, Psychologist, Antichrist"
-            author: Walter Kaufmann
-          - tier: advanced
-            title: Nietzsche and Philosophy
-            author: Gilles Deleuze
+          - tier: primary
+            title: "The Sickness Unto Death"
+            author: Søren Kierkegaard
+          - tier: intuitive
+            title: "Man's Search for Meaning"
+            author: Viktor E. Frankl
           - tier: advanced
             title: Nietzsche and Buddhist Philosophy
             author: Antoine Panaioti
         competing_schools:
-          - Schopenhauerian / Early-Buddhist Suffering-Elimination vs. Nietzschean Amor Fati
-          - Naturalist Readings (Leiter) vs. Post-Structuralist Readings (Deleuze)
+          - Schopenhauerian Ascetic Renunciation vs. Nietzschean Amor Fati
+          - Buddhist Extinction of Craving vs. Existential Meaning-Creation
         labs:
-          - title: Comparative Synthesis — Spinoza's Conatus vs. Nietzsche's Will to Power
+          - title: Three Responses to Inevitable Suffering — Buddha vs. Schopenhauer vs. Nietzsche
             kind: applied-inquiry
-            stack: Markdown / Primary-Source Exegesis
+            stack: Markdown / Comparative Synthesis
             description: >-
-              Trace Nietzsche's explicit remarks on Spinoza in The Gay Science and Beyond Good and Evil, showing where Nietzsche embraces Spinozan naturalism and where he rejects self-preservation for self-overcoming.
-            deliverable: 2,000-word structured synthesis citing primary aphorisms and propositions.
+              Compare how Early Buddhism, Schopenhauer, Nietzsche, and Frankl each diagnose suffering and prescribe action, mapping where they converge on psychological non-resistance and where they irreconcilably diverge.
+            deliverable: 2,000-word comparative primary-source essay.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: "Searched AnkiWeb, Reddit (r/Anki, r/philosophy), and GitHub for Schopenhauer, Kierkegaard, Nietzsche, Viktor Frankl, and existentialism; no community-approved deck (>=3 positive AnkiWeb ratings or >=10 GitHub stars) exists."
 
-      - id: phil-s2-heidegger
-        code: PHIL-2.3
-        title: Heidegger, Phenomenology & Critique of Technology
+      - id: phil-s2-emotion-psychology
+        code: PHIL-2.2
+        title: Cognitive, Affective & Clinical Psychology of Emotions & Equanimity
         why_it_matters: >-
-          Being-in-the-world (Dasein), ready-to-hand tools vs. theoretical objects, and The Question Concerning Technology examine how engineering frameworks reshape human meaning.
+          Pairs ancient contemplative insight with empirical neuroscience and clinical psychology: constructed emotion theory (Barrett), stress biology (Sapolsky), cognitive defusion and acceptance (ACT), cognitive reappraisal (CBT), and mindfulness-based stress reduction (MBSR).
         prerequisites:
-          - phil-s2-nietzsche
+          - phil-s0-buddhism-early
+          - phil-s0-ancient
         courses:
-          - title: UC Berkeley Philosophy 185 — Heidegger's Being and Time
-            institution: UC Berkeley
-            instructor: Hubert Dreyfus
-            url: https://archive.org/details/Philosophy_185_Fall_2007_UC_Berkeley
-          - title: Stanford Encyclopedia of Philosophy — Martin Heidegger
+          - title: Yale — Psychology & Emotional Well-Being / Stanford Human Behavioral Biology
             institution: Stanford University
-            url: https://plato.stanford.edu/entries/heidegger/
+            instructor: Robert Sapolsky
+            url: https://www.youtube.com/playlist?list=PL848F2368C90DDC3D
+          - title: Association for Contextual Behavioral Science — ACT Primary Research
+            institution: ACBS
+            url: https://contextualscience.org/act
         books:
-          - tier: primary
-            title: Being and Time
-            author: Martin Heidegger (trans. Macquarrie & Robinson)
-          - tier: primary
-            title: The Question Concerning Technology and Other Essays
-            author: Martin Heidegger
+          - tier: standard
+            title: "How Emotions Are Made: The Secret Life of the Brain"
+            author: Lisa Feldman Barrett
+          - tier: standard
+            title: "A Liberated Mind: How to Pivot Toward What Matters"
+            author: Steven C. Hayes (ACT)
+          - tier: standard
+            title: "Full Catastrophe Living"
+            author: Jon Kabat-Zinn (MBSR)
+          - tier: advanced
+            title: "Why Zebras Don't Get Ulcers (3rd Ed.)"
+            author: Robert M. Sapolsky
         competing_schools:
-          - Cartesian Subject-Object Epistemology vs. Heideggerian Engaged Coping (Dasein)
+          - Basic/Discrete Emotion Theory vs. Theory of Constructed Emotion (Barrett)
+          - Cognitive Restructuring (CBT/Beck) vs. Defusion & Acceptance (ACT/Mindfulness)
         labs:
-          - title: Enframing (Gestell) Critique Applied to Modern AI & Cloud Compute
+          - title: 30-Day Empirical Emotion-Regulation Protocol (CBT vs. ACT vs. Upekkha)
             kind: applied-inquiry
-            stack: Markdown / Philosophical Essay
+            stack: Markdown / Structured Behavioral Log
             description: >-
-              Apply Heidegger's distinction between technē and modern Gestell ("standing-reserve") to hyperscale AI infrastructure, arguing both for and against its validity as an engineering ethic.
-            deliverable: 1,500-word critical reflection grounded in Heidegger's essay.
+              Design and run a controlled personal observation log across stressful events comparing cognitive reappraisal (CBT), experiential acceptance/defusion (ACT), and somatic mindfulness (MBSR/Buddhism), measuring reactivity duration and recovery time.
+            deliverable: Empirical reflection memo linking observed patterns to primary psychological mechanisms.
+        anki_decks:
+          status: available
+          decks:
+            - title: "Mr. Pankow P/S"
+              url: https://ankiweb.net/shared/info/710572280
+              source: ankiweb
+              access: free
+              evidence: "AnkiWeb: 3 thumbs up, 0 thumbs down (3 reviews, 1,761 notes); widely recommended on r/AnkiMCAT for behavioral and affective psychology"
+              note: "Covers emotion theories, stress physiology, cognitive appraisal, conditioning, and clinical psychopathology; no dedicated Barrett/ACT/Sapolsky deck passed community rating thresholds."
+            - title: "Brain-driven psychological concepts and tendencies"
+              url: https://ankiweb.net/shared/info/153746441
+              source: ankiweb
+              access: free
+              evidence: "AnkiWeb: 11 thumbs up, 0 thumbs down (10 reviews, 272 notes)"
+              note: "Covers cognitive, behavioral, and evolutionary psychology concepts."
 
   - id: phil-stage-3
     number: 3
-    title: Stage 3 — Philosophy of Science, Physics & Political Theory
+    title: Stage 3 — Philosophy of Science, Physics & Spacetime Ontology
     summary: >-
-      Bridges philosophy directly back to foundational physics (interpretations of QM, spacetime ontology) and political legitimacy.
+      Bridges philosophy directly back to foundational physics: scientific realism, Bell's theorem, quantum interpretations, and the ontology of space and time in General Relativity.
     modules:
       - id: phil-s3-phil-physics
         code: PHIL-3.1
         title: Philosophy of Science, Quantum Foundations & Spacetime Ontology
         why_it_matters: >-
-          Addresses the deepest open questions in physics: scientific realism vs. instrumentalism, Bell's theorem, Everett/Bohm/Copenhagen interpretations, and substantival vs. relational spacetime in GR.
+          Addresses the deepest conceptual questions behind Physics Stage 2–3: Bell's inequality, Everett/Bohm/Copenhagen interpretations, scientific realism vs. instrumentalism, and substantival vs. relational spacetime in GR.
         prerequisites:
           - phil-s1-hume-kant
           - phys-s1-qm
+          - phys-s2-gr
         courses:
           - title: Oxford Philosophy of Physics Lectures & Reading List
             institution: University of Oxford
@@ -291,33 +441,40 @@ stages:
             title: The Structure of Scientific Revolutions
             author: Thomas S. Kuhn
           - tier: standard
-            title: Philosophy of Physics (Space and Time; Quantum Theory)
+            title: "Philosophy of Physics: Space and Time & Quantum Theory"
             author: Tim Maudlin
           - tier: advanced
             title: "Speakable and Unspeakable in Quantum Mechanics"
             author: John S. Bell
         competing_schools:
           - Scientific Realism vs. Constructive Empiricism (van Fraassen)
-          - Many-Worlds (Everett) vs. Pilot-Wave (Bohm) vs. Operationalist/QBist Interpretations
+          - Many-Worlds (Everett) vs. Pilot-Wave (Bohm) vs. QBism
         labs:
           - title: Bell-CHSH Inequality Simulation & Ontological Assumptions Matrix
             kind: applied-inquiry
             stack: Python / Markdown
             description: >-
-              Simulate CHSH spin correlation measurements numerically to violate the classical bound $S \le 2$ up to Tsirelson's bound $2\sqrt{2}$, then map which assumption (locality, realism, statistical independence) each interpretation sacrifices.
+              Simulate CHSH spin correlation measurements numerically to violate the classical bound $S \le 2$ up to Tsirelson's bound $2\sqrt{2}$, mapping which assumption (locality, realism, statistical independence) each interpretation sacrifices.
             deliverable: Simulation notebook + comparative foundations matrix.
         cross_domain_bridge: >-
-          Directly connects Physics Stage 1–2 (Quantum Mechanics & General Relativity) with rigorous epistemology and metaphysics.
+          Connects Physics Quantum Mechanics & General Relativity directly to epistemology, metaphysics, and Buddhist critiques of inherent essence (Madhyamaka).
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: "Searched AnkiWeb, Reddit, and GitHub for philosophy of science, Kuhn, Bell's theorem, quantum foundations, and spacetime ontology; no community-approved deck (>=3 positive AnkiWeb ratings or >=10 GitHub stars) exists."
 
 capstones:
   - id: cap-phil-treatise
-    title: Polymath Philosophical Synthesis Monograph (Naturalism, Physics & Human Flourishing)
-    stack: Primary Texts, Formal Logic, Markdown / LaTeX
+    title: Personal Philosophy of Equanimity, Suffering & Physical Reality Monograph
+    stack: Primary Texts, Contemplative Practice Logs, Formal Logic, Markdown / LaTeX
     goal: >-
-      Author an original 5,000-word scholarly monograph reconciling Spinozan/Nietzschean life-affirming naturalism with modern physical determinism, quantum indeterminacy, and technological civilization.
-    resume_signal: Demonstrates rare written clarity, rigorous argumentation, and intellectual breadth for top graduate fellowships and leadership tracks.
+      Author an original 5,000-word synthesis integrating Early/Mahayana Buddhist analysis of suffering, Stoic resilience, modern affective psychology (ACT/CBT/Barrett), and Spinozan/Nietzschean naturalism in light of modern physics.
+    resume_signal: Rare depth of written clarity, emotional maturity, and cross-cultural philosophical synthesis.
     modules_synthesized:
+      - phil-s0-buddhism-early
       - phil-s0-ancient
+      - phil-s1-buddhism-mahayana-zen
       - phil-s1-spinoza
-      - phil-s2-nietzsche
+      - phil-s2-existential
+      - phil-s2-emotion-psychology
       - phil-s3-phil-physics

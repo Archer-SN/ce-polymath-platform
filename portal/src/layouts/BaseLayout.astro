@@ -1,6 +1,7 @@
 ---
 import "katex/dist/katex.min.css";
 import "../styles/global.css";
+import { getGroupedDisciplines } from "../lib/curriculum";
 
 interface Props {
   title: string;
@@ -8,7 +9,14 @@ interface Props {
   activeNav?: string;
 }
 
-const { title, description = "Advanced Computer Engineering, Physics, Infrastructure Internals, and Polymath Curriculum Portal.", activeNav = "" } = Astro.props;
+const {
+  title,
+  description = "A personal polymath curriculum across Computer Engineering, Distributed Systems, AI/ML Systems, Security, Physics, Quantum, Quantitative Trading, Philosophy, and Meta-Learning.",
+  activeNav = "",
+} = Astro.props;
+
+const groups = getGroupedDisciplines();
+const isDisciplineActive = groups.some((g) => g.disciplines.some((d) => d.id === activeNav));
 ---
 
 <!doctype html>
@@ -16,19 +24,23 @@ const { title, description = "Advanced Computer Engineering, Physics, Infrastruc
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} | CE Polymath Platform</title>
+    <title>{title} — CE Polymath</title>
     <meta name="description" content={description} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..500&display=swap"
       rel="stylesheet"
     />
     <script is:inline>
       (() => {
-        const stored = localStorage.getItem("polymath-theme");
-        if (stored === "light") {
-          document.documentElement.setAttribute("data-theme", "light");
+        const storedTheme = localStorage.getItem("polymath-theme-v2");
+        if (storedTheme === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+        const storedSize = localStorage.getItem("polymath-font-size");
+        if (storedSize === "lg" || storedSize === "xl") {
+          document.documentElement.setAttribute("data-font-size", storedSize);
         }
       })();
     </script>
@@ -36,47 +48,63 @@ const { title, description = "Advanced Computer Engineering, Physics, Infrastruc
   <body>
     <header class="site-header">
       <div class="container nav-inner">
-        <a href="/" class="brand">
-          <span class="brand-dot"></span>
-          <span>CE Polymath</span>
-        </a>
+        <a href="/" class="brand">CE Polymath</a>
 
-        <nav class="nav-links" aria-label="Primary">
-          <a href="/" class={activeNav === "home" ? "active" : ""}>All 7</a>
-          <a href="/disciplines/physics/" class={activeNav === "physics" ? "active" : ""}>Physics</a>
-          <a href="/disciplines/computer-engineering/" class={activeNav === "computer-engineering" ? "active" : ""}>CompEng</a>
-          <a href="/disciplines/quantum-computing/" class={activeNav === "quantum-computing" ? "active" : ""}>Quantum</a>
-          <a href="/disciplines/infrastructure-internals/" class={activeNav === "infrastructure-internals" ? "active" : ""}>Infra</a>
-          <a href="/disciplines/philosophy/" class={activeNav === "philosophy" ? "active" : ""}>Philosophy</a>
-          <a href="/disciplines/economics/" class={activeNav === "economics" ? "active" : ""}>Economics</a>
-          <a href="/disciplines/international-relations/" class={activeNav === "international-relations" ? "active" : ""}>IR</a>
-          <a href="/architecture/" class={activeNav === "architecture" ? "active" : ""}>Architecture</a>
-          <a href="/status/" class={activeNav === "status" ? "active" : ""}>Status</a>
+        <nav class="nav-main" aria-label="Primary">
+          <details id="disciplines-menu" class={`nav-menu${isDisciplineActive ? " is-active" : ""}`}>
+            <summary>Disciplines ▾</summary>
+            <div class="nav-popover">
+              {groups.map((group) => (
+                <div>
+                  <div class="nav-popover-group-title">{group.title}</div>
+                  <ul class="nav-popover-list">
+                    {group.disciplines.map((d) => (
+                      <li>
+                        <a href={`/disciplines/${d.id}/`} class={activeNav === d.id ? "active" : ""}>
+                          {d.title}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </details>
+          <a href="/architecture/" class={`nav-link${activeNav === "architecture" ? " active" : ""}`}>
+            Architecture
+          </a>
+          <a href="/status/" class={`nav-link${activeNav === "status" ? " active" : ""}`}>
+            Status
+          </a>
         </nav>
 
-        <div class="nav-actions no-print">
-          <button id="theme-toggle" class="btn" type="button" title="Toggle Dark / Light Theme">
-            Theme
+        <div class="reader-controls no-print">
+          <div class="font-size-control" role="group" aria-label="Reading text size">
+            <button class="font-size-btn" data-size="md" type="button" title="Comfortable text size">Aa</button>
+            <button class="font-size-btn" data-size="lg" type="button" title="Large text size">Aa</button>
+            <button class="font-size-btn" data-size="xl" type="button" title="Extra large text size">Aa</button>
+          </div>
+          <button id="theme-toggle" class="btn" type="button" title="Switch Paper Light / Warm Dark reading theme">
+            Dark
           </button>
-          <button id="export-progress" class="btn" type="button" title="Export progress JSON">
-            Export
-          </button>
-          <button id="import-progress" class="btn" type="button" title="Import progress JSON">
-            Import
-          </button>
-          <input id="import-progress-file" type="file" accept="application/json" style="display:none" />
         </div>
       </div>
     </header>
 
-    <main class="container">
+    <main>
       <slot />
     </main>
 
     <footer class="site-footer">
-      <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;">
-        <span>CE Polymath Platform — Content-as-Code Curriculum & Two-Tier Hybrid Delivery Platform</span>
-        <span class="mono">CloudStack k3s · GCP Build Plane · GitLab · Harbor · Argo CD · Prometheus</span>
+      <div class="container footer-inner">
+        <span>CE Polymath — Curated Primary-Source Curriculum &amp; Self-Hosted Platform</span>
+        <div class="footer-actions no-print">
+          <span>Reading progress (local):</span>
+          <button id="export-progress" class="footer-link-btn" type="button">Export JSON</button>
+          <span>·</span>
+          <button id="import-progress" class="footer-link-btn" type="button">Import JSON</button>
+          <input id="import-progress-file" type="file" accept="application/json" style="display:none" />
+        </div>
       </div>
     </footer>
 
@@ -108,28 +136,65 @@ const { title, description = "Advanced Computer Engineering, Physics, Infrastruc
             if (checked) st.labs[id] = true;
             else delete st.labs[id];
             this.write(st);
-          }
+          },
         };
 
+        // Close Disciplines popover when clicking outside or pressing Escape
+        const menu = document.getElementById("disciplines-menu");
+        document.addEventListener("click", (e) => {
+          if (menu?.hasAttribute("open") && !menu.contains(e.target)) {
+            menu.removeAttribute("open");
+          }
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && menu?.hasAttribute("open")) {
+            menu.removeAttribute("open");
+          }
+        });
+
+        // Theme toggle (Warm Paper default <-> Warm Charcoal Dark)
         const themeBtn = document.getElementById("theme-toggle");
         const syncThemeLabel = () => {
-          const isLight = document.documentElement.getAttribute("data-theme") === "light";
-          if (themeBtn) themeBtn.textContent = isLight ? "Mocha" : "Latte";
+          const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+          if (themeBtn) themeBtn.textContent = isDark ? "Paper" : "Dark";
         };
         syncThemeLabel();
         themeBtn?.addEventListener("click", () => {
-          const isLight = document.documentElement.getAttribute("data-theme") === "light";
-          if (isLight) {
+          const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+          if (isDark) {
             document.documentElement.removeAttribute("data-theme");
-            localStorage.setItem("polymath-theme", "dark");
+            localStorage.setItem("polymath-theme-v2", "light");
           } else {
-            document.documentElement.setAttribute("data-theme", "light");
-            localStorage.setItem("polymath-theme", "light");
+            document.documentElement.setAttribute("data-theme", "dark");
+            localStorage.setItem("polymath-theme-v2", "dark");
           }
           syncThemeLabel();
           window.dispatchEvent(new CustomEvent("polymath:theme-changed"));
         });
 
+        // Shortform-style Aa font size switcher
+        const sizeButtons = document.querySelectorAll(".font-size-btn");
+        const syncSizeButtons = () => {
+          const active = document.documentElement.getAttribute("data-font-size") || "md";
+          sizeButtons.forEach((btn) => {
+            btn.classList.toggle("is-active", btn.getAttribute("data-size") === active);
+          });
+        };
+        syncSizeButtons();
+        sizeButtons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const size = btn.getAttribute("data-size") || "md";
+            if (size === "md") {
+              document.documentElement.removeAttribute("data-font-size");
+            } else {
+              document.documentElement.setAttribute("data-font-size", size);
+            }
+            localStorage.setItem("polymath-font-size", size);
+            syncSizeButtons();
+          });
+        });
+
+        // Progress Export / Import
         document.getElementById("export-progress")?.addEventListener("click", () => {
           const blob = new Blob([JSON.stringify(window.polymathProgress.read(), null, 2)], {
             type: "application/json",
@@ -151,16 +216,15 @@ const { title, description = "Advanced Computer Engineering, Physics, Infrastruc
           if (!file) return;
           try {
             const parsed = JSON.parse(await file.text());
-            if (parsed && typeof parsed.modules === "object") {
-              window.polymathProgress.write({
-                modules: parsed.modules || {},
-                labs: parsed.labs || {},
-              });
-              location.reload();
+            if (parsed && typeof parsed === "object" && parsed.modules && parsed.labs) {
+              window.polymathProgress.write(parsed);
+            } else {
+              alert("Invalid progress JSON file.");
             }
           } catch {
-            alert("Invalid progress JSON file.");
+            alert("Could not parse JSON file.");
           }
+          fileInput.value = "";
         });
       })();
     </script>

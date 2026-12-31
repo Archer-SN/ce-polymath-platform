@@ -1,0 +1,47 @@
+# Local Docker Compose stack for CE Polymath Platform
+# Runs both the Astro/Nginx Curriculum Portal and the Go operational prober microservice.
+# Exposes the portal on http://localhost:8088 and connects to home-streaming-lab_streaming_net
+# so the localhost:80 Galaxy Portal can live-probe http://polymath-portal:8080/healthz.
+
+services:
+  polymath-prober:
+    build:
+      context: .
+      dockerfile: services/prober/Dockerfile
+    container_name: polymath-prober
+    restart: unless-stopped
+    environment:
+      - LISTEN_ADDR=:8081
+      - CATALOG_SOURCE=http://portal.polymath.svc.cluster.local:8080/api/urls.json
+      - PROBE_INTERVAL=15m
+      - PROBE_CONCURRENCY=8
+      - PROBE_TIMEOUT=8s
+    networks:
+      polymath_net:
+        aliases:
+          - prober.polymath.svc.cluster.local
+
+  polymath-portal:
+    build:
+      context: .
+      dockerfile: portal/Dockerfile
+    container_name: polymath-portal
+    restart: unless-stopped
+    depends_on:
+      - polymath-prober
+    ports:
+      - "8088:8080"
+    networks:
+      polymath_net:
+        aliases:
+          - portal.polymath.svc.cluster.local
+      home_streaming_net:
+        aliases:
+          - polymath-portal
+
+networks:
+  polymath_net:
+    driver: bridge
+  home_streaming_net:
+    name: home-streaming-lab_streaming_net
+    external: true

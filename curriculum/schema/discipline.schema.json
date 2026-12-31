@@ -30,7 +30,7 @@
             "minItems": 1,
             "items": {
               "type": "object",
-              "required": ["id", "code", "title", "why_it_matters", "prerequisites", "courses", "books", "labs"],
+              "required": ["id", "code", "title", "why_it_matters", "prerequisites", "courses", "books", "labs", "anki_decks"],
               "additionalProperties": false,
               "properties": {
                 "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
@@ -113,7 +113,37 @@
                   "type": "array",
                   "items": { "type": "string" }
                 },
-                "cross_domain_bridge": { "type": "string" }
+                "cross_domain_bridge": { "type": "string" },
+                "anki_decks": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "status": { "type": "string", "enum": ["available", "gap"] },
+                    "decks": {
+                      "type": "array",
+                      "items": { "$ref": "#/$defs/ankiDeck" }
+                    },
+                    "gap_reason": { "type": "string", "minLength": 15 }
+                  },
+                  "oneOf": [
+                    {
+                      "required": ["status", "decks"],
+                      "properties": {
+                        "status": { "const": "available" },
+                        "decks": { "type": "array", "minItems": 1, "maxItems": 4 },
+                        "gap_reason": { "not": {} }
+                      }
+                    },
+                    {
+                      "required": ["status", "decks", "gap_reason"],
+                      "properties": {
+                        "status": { "const": "gap" },
+                        "decks": { "type": "array", "maxItems": 0 },
+                        "gap_reason": { "type": "string", "minLength": 15 }
+                      }
+                    }
+                  ]
+                }
               }
             }
           }
@@ -149,6 +179,30 @@
           "target_orgs": { "type": "array", "items": { "type": "string" } },
           "entry_pathways": { "type": "string" }
         }
+      }
+    }
+  },
+  "$defs": {
+    "ankiDeck": {
+      "type": "object",
+      "required": ["title", "url", "source", "access", "evidence"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string", "minLength": 2 },
+        "url": { "type": "string", "format": "uri", "pattern": "^https?://" },
+        "source": {
+          "type": "string",
+          "enum": ["ankiweb", "github", "university", "reddit", "hn", "community"]
+        },
+        "access": {
+          "type": "string",
+          "enum": ["free", "open"],
+          "description": "'open' = explicit open license (MIT/CC/GPL/Apache); 'free' = free download/access without explicit open license (e.g. standard AnkiWeb shared deck)"
+        },
+        "evidence": { "type": "string", "minLength": 10 },
+        "evidence_url": { "type": "string", "format": "uri", "pattern": "^https?://" },
+        "card_count": { "type": "integer", "minimum": 1 },
+        "note": { "type": "string", "minLength": 1 }
       }
     }
   }
