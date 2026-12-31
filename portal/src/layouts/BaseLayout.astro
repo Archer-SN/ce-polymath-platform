@@ -70,6 +70,9 @@ const isDisciplineActive = groups.some((g) => g.disciplines.some((d) => d.id ===
               ))}
             </div>
           </details>
+          <a href="/classes/" class={`nav-link${activeNav === "classes" ? " active" : ""}`}>
+            Classes
+          </a>
           <a href="/architecture/" class={`nav-link${activeNav === "architecture" ? " active" : ""}`}>
             Architecture
           </a>

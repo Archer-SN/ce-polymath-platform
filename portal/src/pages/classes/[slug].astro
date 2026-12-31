@@ -1,0 +1,385 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import RadarChart from "../../components/RadarChart.astro";
+import {
+  buildDisciplineGraph,
+  STAT_META,
+  XP_PER_LAB,
+  XP_PER_MODULE,
+  type DisciplineRpgClass,
+} from "../../lib/rpg";
+
+export function getStaticPaths() {
+  const { classes } = buildDisciplineGraph();
+  const byId = new Map(classes.map((c) => [c.discipline.id, c]));
+  return classes.map((cls) => ({
+    params: { slug: cls.discipline.id },
+    props: {
+      cls,
+      classNames: Object.fromEntries(
+        classes.map((c) => [c.discipline.id, { className: c.className, title: c.discipline.title, tier: c.tier }])
+      ),
+      totalClasses: byId.size,
+    },
+  }));
+}
+
+interface Props {
+  cls: DisciplineRpgClass;
+  classNames: Record<string, { className: string; title: string; tier: string }>;
+  totalClasses: number;
+}
+
+const { cls, classNames, totalClasses } = Astro.props;
+const { discipline } = cls;
+
+const labKindSummary = Object.entries(cls.metrics.labKinds)
+  .sort((a, b) => b[1] - a[1])
+  .map(([kind, count]) => `${count} ${kind}`)
+  .join(" · ");
+---
+
+<BaseLayout
+  title={`${cls.className} — ${discipline.title} Stats`}
+  description={cls.motto}
+  activeNav="classes"
+>
+  <div class="container-narrow">
+    <section class="discipline-masthead">
+      <span class="eyebrow">
+        RPG Class Sheet · {cls.tier} Class · {cls.groupTitle}
+      </span>
+      <h1>{cls.className}</h1>
+      <p class="discipline-subtitle">{discipline.title} — {cls.motto}</p>
+
+      <div class="class-weapon-line">
+        <span><strong>Archetype:</strong> {cls.archetype}</span>
+        <span class="prereq-sep">·</span>
+        <span><strong>Primary Toolkit:</strong> {cls.primaryWeapon}</span>
+      </div>
+
+      <div class="class-hero-progress">
+        <div class="char-sheet-rank-row" style="margin-bottom:0.35rem;">
+          <strong id="cls-level-label" style="font-family:var(--font-display);font-size:1.35rem;">
+            Level 1 · Uninitiated
+          </strong>
+          <span id="cls-xp-text" class="mono" style="font-size:var(--meta-size);color:var(--ink-muted);">
+            0 / {cls.metrics.maxXp} XP
+          </span>
+        </div>
+        <div class="thin-progress-bar" style="height:5px;">
+          <div id="cls-xp-fill" class="thin-progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="class-hero-actions no-print">
+        <a href={`/disciplines/${discipline.id}/`} class="btn btn-primary">Read Full Syllabus →</a>
+        <a href="/classes/" class="btn">← All {totalClasses} Classes</a>
+      </div>
+    </section>
+
+    <!-- Core Attributes Radar + Stat Bars + Field Ledger -->
+    <section class="char-sheet" style="margin-bottom:3rem;">
+      <div class="char-sheet-radar">
+        <RadarChart
+          stats={cls.stats}
+          size="lg"
+          ariaLabel={`${cls.className} six-axis attribute profile`}
+        />
+      </div>
+
+      <div class="char-sheet-details">
+        <h2 style="margin:0 0 1.15rem;font-size:1.5rem;">Core Attributes</h2>
+
+        <div class="stat-bars-full">
+          {STAT_META.map((s) => {
+            const val = cls.stats[s.key];
+            return (
+              <div class="stat-bar-block">
+                <div class="stat-bar-row">
+                  <span class="stat-bar-code">{s.code}</span>
+                  <div class="stat-bar-track">
+                    <div class="stat-bar-fill" style={`width:${val}%`}></div>
+                  </div>
+                  <span class="stat-bar-val">{val}</span>
+                </div>
+                <div class="stat-bar-caption">
+                  <strong>{s.label}</strong> — {s.description}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <!-- Field Ledger -->
+    <section class="ledger-section">
+      <div class="editorial-group-head" style="margin-bottom:1rem;">
+        <div>
+          <h2>Field Ledger</h2>
+          <p>Exact inventory counted directly from <code>curriculum/disciplines/{discipline.id}.yaml</code></p>
+        </div>
+      </div>
+      <div class="char-metrics-grid ledger-grid">
+        <div class="char-metric">
+          <div class="char-metric-val" id="ledger-mods">0 / {cls.metrics.moduleCount}</div>
+          <div class="char-metric-lbl">Modules Mastered</div>
+        </div>
+        <div class="char-metric">
+          <div class="char-metric-val" id="ledger-labs">0 / {cls.metrics.labCount}</div>
+          <div class="char-metric-lbl">Labs Done ({labKindSummary || "none"})</div>
+        </div>
+        <div class="char-metric">
+          <div class="char-metric-val">{cls.metrics.courseCount}</div>
+          <div class="char-metric-lbl">University Courses</div>
+        </div>
+        <div class="char-metric">
+          <div class="char-metric-val">{cls.metrics.bookCount}</div>
+          <div class="char-metric-lbl">Textbooks &amp; Primary Texts</div>
+        </div>
+        <div class="char-metric">
+          <div class="char-metric-val">{cls.metrics.paperCount}</div>
+          <div class="char-metric-lbl">Foundational Papers</div>
+        </div>
+        <div class="char-metric">
+          <div class="char-metric-val">{cls.metrics.ankiModuleCount} / {cls.metrics.moduleCount}</div>
+          <div class="char-metric-lbl">Modules w/ Verified Anki</div>
+        </div>
+        <div class="char-metric">
+          <div class="char-metric-val">{cls.metrics.incomingLinkCount}</div>
+          <div class="char-metric-lbl">Incoming Bridge Links</div>
+        </div>
+        <div class="char-metric">
+          <div class="char-metric-val">{cls.metrics.outgoingLinkCount}</div>
+          <div class="char-metric-lbl">Outgoing Bridge Links</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Class Skill Tree (Stages 0-3) -->
+    <section class="ledger-section">
+      <div class="editorial-group-head" style="margin-bottom:1.25rem;">
+        <div>
+          <h2>Class Skill Tree</h2>
+          <p>Progress through each mastery tier — +{XP_PER_MODULE} XP per module, +{XP_PER_LAB} XP per completed lab</p>
+        </div>
+      </div>
+
+      {discipline.stages.map((stage) => (
+        <div class="skill-tier">
+          <div class="skill-tier-head">
+            <span class="eyebrow" style="margin:0;">Tier {stage.number}</span>
+            <h3>{stage.title.replace(/^Stage \d+\s*[—–-]\s*/i, "")}</h3>
+          </div>
+          <ul class="skill-node-list">
+            {stage.modules.map((mod) => {
+              const modLabIds = mod.labs.map((_, idx) => `${mod.id}::lab-${idx}`);
+              return (
+                <li class="skill-node" data-skill-mod={mod.id} data-skill-labs={JSON.stringify(modLabIds)}>
+                  <div class="skill-node-main">
+                    <span class="toc-dot skill-dot" aria-hidden="true"></span>
+                    <div>
+                      <a href={`/disciplines/${discipline.id}/#${mod.id}`} class="skill-node-title">
+                        <span class="mono skill-code">{mod.code}</span> {mod.title}
+                      </a>
+                      <div class="skill-node-meta">
+                        {mod.courses.length} course(s) · {mod.books.length} book(s) · {mod.labs.length} lab(s)
+                        {mod.anki_decks.status === "available" ? " · Verified Anki" : ""}
+                      </div>
+                    </div>
+                  </div>
+                  <span class="skill-node-xp" data-skill-xp={mod.id}>
+                    +{XP_PER_MODULE + mod.labs.length * XP_PER_LAB} XP
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+    </section>
+
+    <!-- Signature Abilities (Capstones) -->
+    {discipline.capstones && discipline.capstones.length > 0 && (
+      <section class="ledger-section">
+        <div class="editorial-group-head" style="margin-bottom:1.25rem;">
+          <div>
+            <h2>Signature Abilities (Capstones)</h2>
+            <p>End-to-end builds unlocked by synthesizing this class's core modules</p>
+          </div>
+        </div>
+
+        {discipline.capstones.map((cap) => (
+          <article class="capstone-item" data-cap-prereqs={JSON.stringify(cap.modules_synthesized)}>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0.5rem;">
+              <h3>{cap.title}</h3>
+              <span class="tier-badge tier-Bridge cap-readiness">
+                0 / {cap.modules_synthesized.length} prereqs
+              </span>
+            </div>
+            <div class="lab-stack">Stack: {cap.stack}</div>
+            <p class="lab-desc">{cap.goal}</p>
+            {cap.resume_signal && (
+              <div class="lab-deliverable">
+                <strong>Portfolio signal:</strong> {cap.resume_signal}
+              </div>
+            )}
+          </article>
+        ))}
+      </section>
+    )}
+
+    <!-- Multiclass Synergies (Real Cross-Discipline Bridges) -->
+    <section class="ledger-section">
+      <div class="editorial-group-head" style="margin-bottom:1.25rem;">
+        <div>
+          <h2>Multiclass Synergies</h2>
+          <p>Real cross-discipline prerequisite bridges connecting this class to the rest of the curriculum</p>
+        </div>
+      </div>
+
+      <div class="const-bridges-grid">
+        <div>
+          <div class="const-bridge-heading">Draws Power From (Upstream Classes)</div>
+          {cls.incomingEdges.length === 0 ? (
+            <div class="const-bridge-empty">
+              Root foundation class — requires no external discipline prerequisites.
+            </div>
+          ) : (
+            <div class="const-bridge-list">
+              {cls.incomingEdges.map((edge) => {
+                const other = classNames[edge.source];
+                return (
+                  <div class="const-bridge-item">
+                    <div class="const-bridge-item-head">
+                      <a href={`/classes/${edge.source}/`} class="const-bridge-class">
+                        {other?.className ?? edge.source}
+                      </a>
+                      <span class="const-bridge-meta">
+                        {other?.title ?? edge.source} · {edge.weight} {edge.weight === 1 ? "link" : "links"}
+                      </span>
+                    </div>
+                    <div class="const-bridge-tags">
+                      {edge.bridges.map((b) => (
+                        <a href={`/disciplines/${b.sourceDisciplineId}/#${b.sourceModuleId}`} class="bridge-tag">
+                          {b.sourceCode} → {b.targetCode}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        <div>
+          <div class="const-bridge-heading">Unlocks &amp; Empowers (Downstream Classes)</div>
+          {cls.outgoingEdges.length === 0 ? (
+            <div class="const-bridge-empty">
+              Terminal specialization class — synthesizes upstream foundations into apex mastery.
+            </div>
+          ) : (
+            <div class="const-bridge-list">
+              {cls.outgoingEdges.map((edge) => {
+                const other = classNames[edge.target];
+                return (
+                  <div class="const-bridge-item">
+                    <div class="const-bridge-item-head">
+                      <a href={`/classes/${edge.target}/`} class="const-bridge-class">
+                        {other?.className ?? edge.target}
+                      </a>
+                      <span class="const-bridge-meta">
+                        {other?.title ?? edge.target} · {edge.weight} {edge.weight === 1 ? "link" : "links"}
+                      </span>
+                    </div>
+                    <div class="const-bridge-tags">
+                      {edge.bridges.map((b) => (
+                        <a href={`/disciplines/${b.targetDisciplineId}/#${b.targetModuleId}`} class="bridge-tag">
+                          {b.sourceCode} → {b.targetCode}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script
+    is:inline
+    define:vars={{
+      moduleIds: cls.moduleIds,
+      labIds: cls.labIds,
+      maxXp: cls.metrics.maxXp,
+    }}
+  >
+    (() => {
+      const rankFor = (pct) => {
+        if (pct <= 0) return "Uninitiated";
+        if (pct < 25) return "Initiate";
+        if (pct < 50) return "Apprentice";
+        if (pct < 75) return "Adept";
+        if (pct < 100) return "Master";
+        return "Grandmaster";
+      };
+
+      const sync = () => {
+        const state = window.polymathProgress?.read?.() || { modules: {}, labs: {} };
+        const doneMods = moduleIds.filter((id) => state.modules?.[id]).length;
+        const doneLabs = labIds.filter((id) => state.labs?.[id]).length;
+        const xp = doneMods * 100 + doneLabs * 50;
+        const pct = maxXp > 0 ? Math.min(100, Math.round((xp / maxXp) * 100)) : 0;
+        const lvl = Math.floor(xp / 150) + 1;
+        const rank = rankFor(pct);
+
+        const lvlEl = document.getElementById("cls-level-label");
+        const xpEl = document.getElementById("cls-xp-text");
+        const fillEl = document.getElementById("cls-xp-fill");
+        const lMods = document.getElementById("ledger-mods");
+        const lLabs = document.getElementById("ledger-labs");
+
+        if (lvlEl) lvlEl.textContent = `Level ${lvl} · ${rank}`;
+        if (xpEl) xpEl.textContent = `${xp} / ${maxXp} XP (${pct}%)`;
+        if (fillEl) fillEl.style.width = `${pct}%`;
+        if (lMods) lMods.textContent = `${doneMods} / ${moduleIds.length}`;
+        if (lLabs) lLabs.textContent = `${doneLabs} / ${labIds.length}`;
+
+        document.querySelectorAll(".skill-node").forEach((li) => {
+          const mid = li.getAttribute("data-skill-mod");
+          const mlabs = JSON.parse(li.getAttribute("data-skill-labs") || "[]");
+          const isModDone = Boolean(state.modules?.[mid]);
+          const labsDone = mlabs.filter((k) => state.labs?.[k]).length;
+          li.classList.toggle("is-done", isModDone);
+          const earned = (isModDone ? 100 : 0) + labsDone * 50;
+          const total = 100 + mlabs.length * 50;
+          const xpBadge = li.querySelector(`[data-skill-xp="${mid}"]`);
+          if (xpBadge) {
+            xpBadge.textContent = earned > 0 ? `${earned} / ${total} XP` : `+${total} XP`;
+          }
+        });
+
+        document.querySelectorAll("[data-cap-prereqs]").forEach((capEl) => {
+          const reqs = JSON.parse(capEl.getAttribute("data-cap-prereqs") || "[]");
+          const ready = reqs.filter((id) => state.modules?.[id]).length;
+          const badge = capEl.querySelector(".cap-readiness");
+          if (badge) {
+            badge.textContent =
+              reqs.length > 0 && ready === reqs.length
+                ? "Unlocked!"
+                : `${ready} / ${reqs.length} prereqs`;
+            badge.classList.toggle("tier-Foundation", reqs.length > 0 && ready === reqs.length);
+          }
+        });
+      };
+
+      sync();
+      window.addEventListener("polymath:progress-changed", sync);
+    })();
+  </script>
+</BaseLayout>

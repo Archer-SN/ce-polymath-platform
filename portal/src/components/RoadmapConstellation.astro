@@ -1,0 +1,462 @@
+---
+import { buildDisciplineGraph } from "../lib/rpg";
+
+const { classes, edges, totalBridgeLinks } = buildDisciplineGraph();
+const classById = new Map(classes.map((c) => [c.discipline.id, c]));
+
+// 4-column progression layout (Left -> Right) so all 31 cross-discipline edges flow cleanly
+const NODE_W = 196;
+const NODE_H = 66;
+const NODE_POS: Record<string, { x: number; y: number }> = {
+  // Column 1 — Foundations
+  physics: { x: 120, y: 112 },
+  "computer-engineering": { x: 120, y: 248 },
+  philosophy: { x: 120, y: 384 },
+  economics: { x: 120, y: 496 },
+
+  // Column 2 — Core Bridges
+  "electrical-electronics": { x: 400, y: 112 },
+  "infrastructure-internals": { x: 400, y: 248 },
+  "meta-learning": { x: 400, y: 384 },
+  "international-relations": { x: 400, y: 496 },
+
+  // Column 3 — Specialization Frontier
+  "mechanical-engineering": { x: 685, y: 92 },
+  "semiconductors-vlsi": { x: 685, y: 204 },
+  "ai-ml-systems": { x: 685, y: 320 },
+  "distributed-systems": { x: 685, y: 444 },
+
+  // Column 4 — Apex Synthesis
+  "quantum-computing": { x: 960, y: 128 },
+  "quant-trading": { x: 960, y: 274 },
+  "security-research": { x: 960, y: 420 },
+};
+
+const COL_HEADERS = [
+  { x: 120, label: "Foundations" },
+  { x: 400, label: "Core Bridges" },
+  { x: 685, label: "Specialization" },
+  { x: 960, label: "Apex Synthesis" },
+];
+
+function computeEdgePath(srcId: string, dstId: string): string {
+  const s = NODE_POS[srcId];
+  const t = NODE_POS[dstId];
+  if (!s || !t) return "";
+
+  const sameCol = Math.abs(s.x - t.x) < 10;
+  if (sameCol) {
+    // Clean arc on the side for intra-column links (e.g., AI/ML <-> Distributed)
+    const dir = s.y < t.y ? 1 : -1;
+    const xOut = s.x + NODE_W / 2 - 4;
+    const y1 = s.y + dir * 18;
+    const y2 = t.y - dir * 18;
+    const arc = s.y < t.y ? 44 : 62;
+    return `M ${xOut} ${y1} C ${xOut + arc} ${y1}, ${xOut + arc} ${y2}, ${xOut} ${y2}`;
+  }
+
+  const goingRight = s.x < t.x;
+  const x1 = goingRight ? s.x + NODE_W / 2 : s.x - NODE_W / 2;
+  const x2 = goingRight ? t.x - NODE_W / 2 : t.x + NODE_W / 2;
+  const dx = Math.abs(x2 - x1);
+  const offset = Math.max(46, dx * 0.42);
+  const yCurve = (t.y - s.y) * 0.06;
+
+  // Lift long horizontal arcs slightly so they avoid overlapping middle nodes
+  const colSpan = Math.round(dx / 260);
+  const lift = colSpan >= 2 ? (s.y <= t.y ? -28 : 28) : 0;
+
+  return `M ${x1} ${s.y} C ${x1 + (goingRight ? offset : -offset)} ${s.y + yCurve + lift}, ${
+    x2 - (goingRight ? offset : -offset)
+  } ${t.y - yCurve + lift}, ${x2} ${t.y}`;
+}
+
+const serializedClasses = classes.map((c) => ({
+  id: c.discipline.id,
+  title: c.discipline.title,
+  shortLabel: c.shortLabel,
+  className: c.className,
+  archetype: c.archetype,
+  tier: c.tier,
+  motto: c.motto,
+  groupId: c.groupId,
+  groupTitle: c.groupTitle,
+  moduleIds: c.moduleIds,
+  labIds: c.labIds,
+  maxXp: c.metrics.maxXp,
+  incomingCount: c.metrics.incomingLinkCount,
+  outgoingCount: c.metrics.outgoingLinkCount,
+  incoming: c.incomingEdges.map((e) => ({
+    otherId: e.source,
+    otherTitle: classById.get(e.source)?.discipline.title ?? e.source,
+    otherClass: classById.get(e.source)?.className ?? e.source,
+    weight: e.weight,
+    bridges: e.bridges.map((b) => ({
+      fromCode: b.sourceCode,
+      toCode: b.targetCode,
+      fromId: b.sourceModuleId,
+      toId: b.targetModuleId,
+      fromDisc: b.sourceDisciplineId,
+      toDisc: b.targetDisciplineId,
+    })),
+  })),
+  outgoing: c.outgoingEdges.map((e) => ({
+    otherId: e.target,
+    otherTitle: classById.get(e.target)?.discipline.title ?? e.target,
+    otherClass: classById.get(e.target)?.className ?? e.target,
+    weight: e.weight,
+    bridges: e.bridges.map((b) => ({
+      fromCode: b.sourceCode,
+      toCode: b.targetCode,
+      fromId: b.sourceModuleId,
+      toId: b.targetModuleId,
+      fromDisc: b.sourceDisciplineId,
+      toDisc: b.targetDisciplineId,
+    })),
+  })),
+}));
+---
+
+<section class="constellation-section" aria-label="Cross-discipline roadmap interconnectedness map">
+  <div class="editorial-group-head" style="margin-bottom:1.15rem;">
+    <div>
+      <h2>The Polymath Constellation</h2>
+      <p>
+        {classes.length} interconnected disciplines · {edges.length} cross-field bridges · {totalBridgeLinks} real module prerequisites flowing left to right
+      </p>
+    </div>
+    <a href="/classes/" class="btn">All 15 RPG Class Sheets →</a>
+  </div>
+
+  <div class="constellation-toolbar no-print">
+    <div class="filter-chips" role="group" aria-label="Filter constellation by pillar">
+      <button type="button" class="filter-chip is-active" data-pillar="all">All 15</button>
+      <button type="button" class="filter-chip" data-pillar="systems-ai-security">Systems, AI &amp; Security</button>
+      <button type="button" class="filter-chip" data-pillar="hardware-silicon-physical">Hardware &amp; Silicon</button>
+      <button type="button" class="filter-chip" data-pillar="physics-quantum-quant">Physics, Quantum &amp; Quant</button>
+      <button type="button" class="filter-chip" data-pillar="mind-secondary">Mind &amp; Secondary</button>
+    </div>
+    <button type="button" id="constellation-reset" class="btn">Clear focus (show all {totalBridgeLinks} links)</button>
+  </div>
+
+  <div class="constellation-frame">
+    <svg
+      id="constellation-svg"
+      viewBox="0 0 1080 564"
+      class="constellation-svg"
+      role="img"
+      aria-label="Interactive graph showing prerequisite connections among all 15 disciplines"
+    >
+      <defs>
+        <marker id="const-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="var(--rule-strong)" />
+        </marker>
+        <marker id="const-arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="var(--accent)" />
+        </marker>
+        <marker id="const-arrow-done" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="var(--done)" />
+        </marker>
+      </defs>
+
+      <!-- Subtle column tier headers -->
+      {COL_HEADERS.map((col) => (
+        <text x={col.x} y="28" text-anchor="middle" class="const-col-header">
+          {col.label}
+        </text>
+      ))}
+      <line x1="20" y1="42" x2="1060" y2="42" stroke="var(--rule)" stroke-width="1" />
+
+      <!-- Real cross-discipline edges -->
+      <g id="const-edges">
+        {edges.map((edge) => {
+          const strokeW = Math.min(3.3, 1.15 + edge.weight * 0.35);
+          return (
+            <path
+              d={computeEdgePath(edge.source, edge.target)}
+              class="const-edge"
+              data-src={edge.source}
+              data-dst={edge.target}
+              data-weight={edge.weight}
+              stroke-width={strokeW.toFixed(2)}
+              marker-end="url(#const-arrow)"
+            />
+          );
+        })}
+      </g>
+
+      <!-- Discipline / RPG Class nodes -->
+      <g id="const-nodes">
+        {classes.map((cls) => {
+          const pos = NODE_POS[cls.discipline.id];
+          if (!pos) return null;
+          const x = pos.x - NODE_W / 2;
+          const y = pos.y - NODE_H / 2;
+          const pillarKey =
+            cls.groupId === "mind-philosophy-meta" || cls.groupId === "secondary-contextual"
+              ? "mind-secondary"
+              : cls.groupId;
+          return (
+            <g
+              class="const-node"
+              transform={`translate(${x}, ${y})`}
+              data-node-id={cls.discipline.id}
+              data-group={cls.groupId}
+              data-pillar={pillarKey}
+              tabindex="0"
+              role="button"
+              aria-label={`${cls.className} (${cls.discipline.title})`}
+            >
+              <rect width={NODE_W} height={NODE_H} rx="7" class="const-node-rect" />
+              <text x="12" y="23" class="const-node-class">{cls.className}</text>
+              <text x="12" y="41" class="const-node-sub">
+                {cls.shortLabel} · {cls.metrics.moduleCount} mod
+              </text>
+              <text x={NODE_W - 12} y="41" text-anchor="end" class="const-node-lvl" data-node-lvl={cls.discipline.id}>
+                Lv.1
+              </text>
+              <rect x="12" y="51" width={NODE_W - 24} height="3" rx="1.5" class="const-node-track" />
+              <rect
+                x="12"
+                y="51"
+                width="0"
+                height="3"
+                rx="1.5"
+                class="const-node-fill"
+                data-node-fill={cls.discipline.id}
+                data-max-w={NODE_W - 24}
+              />
+            </g>
+          );
+        })}
+      </g>
+    </svg>
+  </div>
+
+  <!-- Legend -->
+  <div class="const-legend">
+    <span><span class="legend-swatch legend-swatch-accent"></span> Upstream prerequisite (feeds into field)</span>
+    <span><span class="legend-swatch legend-swatch-done"></span> Downstream unlocked (powered by field)</span>
+    <span>Line weight reflects number of real module-to-module prerequisites</span>
+  </div>
+
+  <!-- Live Selected Field Bridge & Class Inspector -->
+  <div id="const-inspector" class="const-inspector" aria-live="polite">
+    <div class="const-inspector-head">
+      <div>
+        <div class="const-inspector-kicker" id="ci-kicker">Foundation Class · Systems &amp; Physics</div>
+        <h3 id="ci-title">Natural Philosopher</h3>
+        <p id="ci-sub" class="const-inspector-sub">Physics — Decodes motion, fields, spacetime curvature, and quantum reality from first principles</p>
+      </div>
+      <div class="const-inspector-actions">
+        <a id="ci-stats-link" href="/classes/physics/" class="btn btn-primary">View Class Stats →</a>
+        <a id="ci-syllabus-link" href="/disciplines/physics/" class="btn">Read Syllabus →</a>
+      </div>
+    </div>
+
+    <div class="const-bridges-grid">
+      <div>
+        <div class="const-bridge-heading">Feeds From (Upstream Prerequisites)</div>
+        <div id="ci-incoming" class="const-bridge-list"></div>
+      </div>
+      <div>
+        <div class="const-bridge-heading">Unlocks &amp; Empowers (Downstream Fields)</div>
+        <div id="ci-outgoing" class="const-bridge-list"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ serializedClasses }}>
+  (() => {
+    const classMap = new Map(serializedClasses.map((c) => [c.id, c]));
+    const nodes = Array.from(document.querySelectorAll(".const-node"));
+    const edges = Array.from(document.querySelectorAll(".const-edge"));
+    const filterButtons = Array.from(document.querySelectorAll(".filter-chip[data-pillar]"));
+    const resetBtn = document.getElementById("constellation-reset");
+
+    const kickerEl = document.getElementById("ci-kicker");
+    const titleEl = document.getElementById("ci-title");
+    const subEl = document.getElementById("ci-sub");
+    const statsLink = document.getElementById("ci-stats-link");
+    const syllabusLink = document.getElementById("ci-syllabus-link");
+    const inEl = document.getElementById("ci-incoming");
+    const outEl = document.getElementById("ci-outgoing");
+
+    let activePillar = "all";
+    let selectedId = "physics";
+
+    const getLevelInfo = (cls) => {
+      const state = window.polymathProgress?.read?.() || { modules: {}, labs: {} };
+      const doneMods = cls.moduleIds.filter((id) => state.modules?.[id]).length;
+      const doneLabs = cls.labIds.filter((id) => state.labs?.[id]).length;
+      const xp = doneMods * 100 + doneLabs * 50;
+      const lvl = Math.floor(xp / 150) + 1;
+      const pct = cls.maxXp > 0 ? Math.min(100, Math.round((xp / cls.maxXp) * 100)) : 0;
+      return { xp, lvl, pct, doneMods, doneLabs };
+    };
+
+    const syncProgressBars = () => {
+      serializedClasses.forEach((cls) => {
+        const info = getLevelInfo(cls);
+        const lvlText = document.querySelector(`[data-node-lvl="${cls.id}"]`);
+        if (lvlText) lvlText.textContent = `Lv.${info.lvl}`;
+        const fillRect = document.querySelector(`[data-node-fill="${cls.id}"]`);
+        if (fillRect) {
+          const maxW = Number(fillRect.getAttribute("data-max-w") || 172);
+          fillRect.setAttribute("width", String(Math.round((maxW * info.pct) / 100)));
+        }
+      });
+    };
+
+    const renderBridgeColumn = (container, items, emptyText, isOutgoing) => {
+      if (!container) return;
+      if (!items || items.length === 0) {
+        container.innerHTML = `<div class="const-bridge-empty">${emptyText}</div>`;
+        return;
+      }
+      container.innerHTML = items
+        .map((item) => {
+          const shown = item.bridges.slice(0, 4);
+          const extra = item.bridges.length - shown.length;
+          const tags = shown
+            .map(
+              (b) =>
+                `<a class="bridge-tag" href="/disciplines/${isOutgoing ? b.toDisc : b.fromDisc}/#${isOutgoing ? b.toId : b.fromId}">${b.fromCode} → ${b.toCode}</a>`
+            )
+            .join("");
+          const extraTag = extra > 0 ? `<span class="bridge-tag bridge-tag-muted">+${extra} more</span>` : "";
+          return `
+            <div class="const-bridge-item">
+              <div class="const-bridge-item-head">
+                <a href="/classes/${item.otherId}/" class="const-bridge-class">${item.otherClass}</a>
+                <span class="const-bridge-meta">${item.otherTitle} · ${item.weight} ${item.weight === 1 ? "link" : "links"}</span>
+              </div>
+              <div class="const-bridge-tags">${tags}${extraTag}</div>
+            </div>
+          `;
+        })
+        .join("");
+    };
+
+    const renderInspector = (id) => {
+      const cls = classMap.get(id);
+      if (!cls) return;
+      const info = getLevelInfo(cls);
+      if (kickerEl) {
+        kickerEl.textContent = `${cls.tier} Class · ${cls.groupTitle} · Lv.${info.lvl} (${info.xp} / ${cls.maxXp} XP)`;
+      }
+      if (titleEl) titleEl.textContent = cls.className;
+      if (subEl) subEl.textContent = `${cls.discipline ? cls.discipline.title : cls.title} — ${cls.motto}`;
+      if (statsLink) statsLink.href = `/classes/${cls.id}/`;
+      if (syllabusLink) syllabusLink.href = `/disciplines/${cls.id}/`;
+
+      renderBridgeColumn(
+        inEl,
+        cls.incoming,
+        "Root foundation — draws on no external discipline prerequisites.",
+        false
+      );
+      renderBridgeColumn(
+        outEl,
+        cls.outgoing,
+        "Terminal synthesis class — combines upstream fields into apex mastery.",
+        true
+      );
+    };
+
+    const applyHighlight = () => {
+      nodes.forEach((n) => n.classList.remove("is-selected", "is-upstream", "is-downstream", "is-faded"));
+      edges.forEach((e) => {
+        e.classList.remove("is-incoming", "is-outgoing", "is-faded");
+        e.setAttribute("marker-end", "url(#const-arrow)");
+      });
+
+      if (selectedId) {
+        const upstreamIds = new Set();
+        const downstreamIds = new Set();
+        edges.forEach((e) => {
+          const src = e.getAttribute("data-src");
+          const dst = e.getAttribute("data-dst");
+          if (dst === selectedId) {
+            upstreamIds.add(src);
+            e.classList.add("is-incoming");
+            e.setAttribute("marker-end", "url(#const-arrow-accent)");
+          } else if (src === selectedId) {
+            downstreamIds.add(dst);
+            e.classList.add("is-outgoing");
+            e.setAttribute("marker-end", "url(#const-arrow-done)");
+          } else {
+            e.classList.add("is-faded");
+          }
+        });
+
+        nodes.forEach((n) => {
+          const nid = n.getAttribute("data-node-id");
+          if (nid === selectedId) n.classList.add("is-selected");
+          else if (upstreamIds.has(nid)) n.classList.add("is-upstream");
+          else if (downstreamIds.has(nid)) n.classList.add("is-downstream");
+          else n.classList.add("is-faded");
+        });
+        renderInspector(selectedId);
+      } else if (activePillar !== "all") {
+        const activeIds = new Set();
+        nodes.forEach((n) => {
+          if (n.getAttribute("data-pillar") === activePillar) activeIds.add(n.getAttribute("data-node-id"));
+          else n.classList.add("is-faded");
+        });
+        edges.forEach((e) => {
+          const src = e.getAttribute("data-src");
+          const dst = e.getAttribute("data-dst");
+          if (activeIds.has(src) || activeIds.has(dst)) {
+            if (activeIds.has(src) && activeIds.has(dst)) {
+              e.classList.add("is-incoming");
+              e.setAttribute("marker-end", "url(#const-arrow-accent)");
+            }
+          } else {
+            e.classList.add("is-faded");
+          }
+        });
+      }
+    };
+
+    nodes.forEach((n) => {
+      const select = () => {
+        selectedId = n.getAttribute("data-node-id") || "";
+        activePillar = "all";
+        filterButtons.forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-pillar") === "all"));
+        applyHighlight();
+      };
+      n.addEventListener("click", select);
+      n.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          select();
+        }
+      });
+    });
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activePillar = btn.getAttribute("data-pillar") || "all";
+        selectedId = "";
+        filterButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
+        applyHighlight();
+      });
+    });
+
+    resetBtn?.addEventListener("click", () => {
+      selectedId = "";
+      activePillar = "all";
+      filterButtons.forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-pillar") === "all"));
+      applyHighlight();
+    });
+
+    syncProgressBars();
+    applyHighlight();
+    window.addEventListener("polymath:progress-changed", () => {
+      syncProgressBars();
+      if (selectedId) renderInspector(selectedId);
+    });
+  })();
+</script>

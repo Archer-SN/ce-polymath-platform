@@ -1,9 +1,14 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import RoadmapConstellation from "../components/RoadmapConstellation.astro";
 import { loadAllDisciplines, getGroupedDisciplines, extractCatalogUrls } from "../lib/curriculum";
+import { buildDisciplineGraph } from "../lib/rpg";
 
 const disciplines = loadAllDisciplines();
 const groups = getGroupedDisciplines();
+const { classes, edges, totalBridgeLinks } = buildDisciplineGraph();
+const classById = new Map(classes.map((c) => [c.discipline.id, c]));
+
 const flagshipCount = disciplines.filter((d) => d.status === "flagship").length;
 const seededCount = disciplines.filter((d) => d.status !== "flagship").length;
 const totalModules = disciplines.reduce(
@@ -23,73 +28,89 @@ const totalUrls = extractCatalogUrls().length;
 ---
 
 <BaseLayout title="Curriculum" activeNav="home">
-  <div class="container-narrow">
-    <section class="home-masthead">
+  <div class="container">
+    <section class="home-masthead home-masthead-wide">
       <span class="eyebrow">
-        {flagshipCount} Flagship &amp; {seededCount} Secondary Disciplines · {totalModules} Modules
+        {flagshipCount} Flagship &amp; {seededCount} Secondary Disciplines · {totalModules} Modules · {edges.length} Bridges ({totalBridgeLinks} Links)
       </span>
-      <h1>A Primary-Source Curriculum for Systems, Physics &amp; Polymathy</h1>
+      <h1>An Interconnected Polymath Curriculum</h1>
       <p class="home-lead">
-        University lecture series, canonical textbooks, landmark research papers, and first-principles labs—organized
-        as readable, prerequisite-ordered syllabi across distributed systems, AI/ML inference, security,
-        physics, quantum computing, quantitative trading, contemplative philosophy, meta-learning, and
-        hardware, silicon &amp; physical engineering (electrical engineering, semiconductors/VLSI, and mechanical engineering/mechatronics).
+        Primary university courses, canonical textbooks, landmark papers, and first-principles labs—wired together
+        as a single acyclic knowledge graph across systems, AI/ML, security, physics, quantum, quant trading,
+        hardware/VLSI, mechanical engineering, contemplative philosophy, and meta-learning.
       </p>
 
       <div class="home-progress-line">
         <span id="global-progress-text">
           0 of {totalModules} modules mastered · 0 of {totalLabs} labs done · {totalUrls} verified references
         </span>
-        <span>All prerequisite graphs verified acyclic</span>
+        <a href="/classes/" class="home-sheet-link">Inspect Polymath Character Sheet →</a>
       </div>
       <div class="thin-progress-bar">
         <div id="global-progress-fill" class="thin-progress-fill"></div>
       </div>
     </section>
 
-    {groups.map((group) => (
-      <section class={`editorial-group${group.kind === "seeded" ? " editorial-group-secondary" : ""}`}>
-        <div class="editorial-group-head">
-          <div>
-            <h2>{group.title}</h2>
-            {group.subtitle && <p>{group.subtitle}</p>}
+    <!-- Centerpiece Interactive Interconnectedness Map -->
+    <RoadmapConstellation />
+
+    <!-- Full 5-Group Editorial Library Index -->
+    <div style="margin-top:4rem;">
+      {groups.map((group) => (
+        <section class={`editorial-group${group.kind === "seeded" ? " editorial-group-secondary" : ""}`}>
+          <div class="editorial-group-head">
+            <div>
+              <h2>{group.title}</h2>
+              {group.subtitle && <p>{group.subtitle}</p>}
+            </div>
+            <span class="editorial-group-count">
+              {group.disciplines.length} {group.disciplines.length === 1 ? "discipline" : "disciplines"}
+            </span>
           </div>
-          <span class="editorial-group-count">
-            {group.disciplines.length} {group.disciplines.length === 1 ? "discipline" : "disciplines"}
-          </span>
-        </div>
 
-        <div class="library-grid">
-          {group.disciplines.map((d) => {
-            const modIds = d.stages.flatMap((st) => st.modules.map((m) => m.id));
-            const labCount = d.stages.reduce(
-              (acc, st) => acc + st.modules.reduce((s, m) => s + m.labs.length, 0),
-              0
-            );
-            return (
-              <a
-                href={`/disciplines/${d.id}/`}
-                class="library-entry"
-                data-discipline-modules={JSON.stringify(modIds)}
-              >
-                <div>
-                  <h3 class="library-entry-title">{d.title}</h3>
-                  {d.subtitle && <p class="library-entry-subtitle">{d.subtitle}</p>}
-                  <p class="library-entry-summary">{d.summary}</p>
-                </div>
+          <div class="library-grid">
+            {group.disciplines.map((d) => {
+              const cls = classById.get(d.id);
+              const modIds = d.stages.flatMap((st) => st.modules.map((m) => m.id));
+              const labCount = d.stages.reduce(
+                (acc, st) => acc + st.modules.reduce((s, m) => s + m.labs.length, 0),
+                0
+              );
+              return (
+                <article
+                  class="library-entry"
+                  data-discipline-modules={JSON.stringify(modIds)}
+                >
+                  <div>
+                    {cls && (
+                      <div class="library-entry-class-row">
+                        <span class={`tier-badge tier-${cls.tier}`}>{cls.className}</span>
+                        <span class="library-entry-tier">{cls.tier}</span>
+                      </div>
+                    )}
+                    <h3 class="library-entry-title">
+                      <a href={`/disciplines/${d.id}/`} class="library-entry-title-link">{d.title}</a>
+                    </h3>
+                    {d.subtitle && <p class="library-entry-subtitle">{d.subtitle}</p>}
+                    <p class="library-entry-summary">{d.summary}</p>
+                  </div>
 
-                <div class="library-entry-meta">
-                  <span class="disc-progress-label">
-                    {d.stages.length} stages · {modIds.length} modules · {labCount} labs
-                  </span>
-                  <span class="library-entry-cta">Read syllabus →</span>
-                </div>
-              </a>
-            );
-          })}
-        </div>
-      </section>
-    ))}
+                  <div class="library-entry-meta">
+                    <span class="disc-progress-label">
+                      {d.stages.length} stages · {modIds.length} modules · {labCount} labs
+                    </span>
+                    <div class="library-entry-links">
+                      <a href={`/classes/${d.id}/`} class="library-entry-secondary-cta">Class stats</a>
+                      <a href={`/disciplines/${d.id}/`} class="library-entry-cta">Read syllabus →</a>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+    </div>
   </div>
 
   <script is:inline define:vars={{ totalModules, totalLabs, totalUrls }}>

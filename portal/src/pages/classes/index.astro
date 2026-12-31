@@ -1,0 +1,294 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import RadarChart from "../../components/RadarChart.astro";
+import { getGroupedDisciplines } from "../../lib/curriculum";
+import {
+  buildDisciplineGraph,
+  computeAverageStats,
+  STAT_META,
+} from "../../lib/rpg";
+
+const { classes, edges, totalBridgeLinks } = buildDisciplineGraph();
+const groups = getGroupedDisciplines();
+const avgStats = computeAverageStats(classes);
+
+const totalModules = classes.reduce((s, c) => s + c.metrics.moduleCount, 0);
+const totalLabs = classes.reduce((s, c) => s + c.metrics.labCount, 0);
+const totalMaxXp = classes.reduce((s, c) => s + c.metrics.maxXp, 0);
+const totalPapers = classes.reduce((s, c) => s + c.metrics.paperCount, 0);
+const totalBooks = classes.reduce((s, c) => s + c.metrics.bookCount, 0);
+const totalCourses = classes.reduce((s, c) => s + c.metrics.courseCount, 0);
+
+const classSyncPayload = classes.map((c) => ({
+  id: c.discipline.id,
+  moduleIds: c.moduleIds,
+  labIds: c.labIds,
+  maxXp: c.metrics.maxXp,
+  stats: c.stats,
+}));
+---
+
+<BaseLayout title="RPG Classes & Field Stats" activeNav="classes">
+  <div class="container">
+    <section class="discipline-masthead">
+      <span class="eyebrow">
+        Polymath Guild · {classes.length} Field Classes · {edges.length} Synergy Bridges
+      </span>
+      <h1>Field Classes &amp; Polymath Stats</h1>
+      <p class="discipline-summary">
+        Every discipline in the curriculum is modeled as an RPG class with a six-axis attribute profile
+        computed from its mathematical rigor, systems depth, physical hardware craft, research frontier,
+        lab intensity, and real prerequisite interconnectedness ({totalBridgeLinks} cross-field links).
+      </p>
+    </section>
+
+    <!-- Overall Live Polymath Character Sheet -->
+    <section class="char-sheet">
+      <div class="char-sheet-radar">
+        <RadarChart
+          id="polymath-overall-radar"
+          stats={avgStats}
+          size="lg"
+          showEarnedOverlay={true}
+          ariaLabel="Overall Polymath six-axis attribute ceiling and earned progress"
+        />
+        <div class="radar-legend">
+          <span><span class="legend-dash"></span> Curriculum average ceiling</span>
+          <span><span class="legend-swatch legend-swatch-accent"></span> Earned mastery progress</span>
+        </div>
+      </div>
+
+      <div class="char-sheet-details">
+        <div class="eyebrow" style="margin-bottom:0.3rem;">Overall Character Sheet</div>
+        <div class="char-sheet-rank-row">
+          <h2 id="overall-level" style="margin:0;">Level 1 Polymath</h2>
+          <span id="overall-rank" class="tier-badge tier-Foundation">Uninitiated</span>
+        </div>
+        <p id="overall-xp-line" class="char-sheet-xp">
+          0 / {totalMaxXp.toLocaleString()} XP · +100 XP per mastered module, +50 XP per completed lab
+        </p>
+        <div class="thin-progress-bar" style="height:5px;margin-bottom:1.5rem;">
+          <div id="overall-xp-fill" class="thin-progress-fill"></div>
+        </div>
+
+        <div class="char-metrics-grid">
+          <div class="char-metric">
+            <div class="char-metric-val" id="overall-mods">0 / {totalModules}</div>
+            <div class="char-metric-lbl">Modules Mastered</div>
+          </div>
+          <div class="char-metric">
+            <div class="char-metric-val" id="overall-labs">0 / {totalLabs}</div>
+            <div class="char-metric-lbl">Labs Completed</div>
+          </div>
+          <div class="char-metric">
+            <div class="char-metric-val">{totalCourses}</div>
+            <div class="char-metric-lbl">Primary Courses</div>
+          </div>
+          <div class="char-metric">
+            <div class="char-metric-val">{totalBooks}</div>
+            <div class="char-metric-lbl">Core Textbooks</div>
+          </div>
+          <div class="char-metric">
+            <div class="char-metric-val">{totalPapers}</div>
+            <div class="char-metric-lbl">Landmark Papers</div>
+          </div>
+          <div class="char-metric">
+            <div class="char-metric-val">{totalBridgeLinks}</div>
+            <div class="char-metric-lbl">Bridge Prerequisites</div>
+          </div>
+        </div>
+
+        <div class="stat-key-list">
+          {STAT_META.map((s) => (
+            <div class="stat-key-item">
+              <span class="mono stat-key-code">{s.code}</span>
+              <span><strong>{s.label}</strong> — {s.description}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Pillar Filter Bar -->
+    <div class="constellation-toolbar no-print" style="margin-top:2.5rem;">
+      <div class="filter-chips" role="group" aria-label="Filter classes by pillar">
+        <button type="button" class="filter-chip is-active" data-group-filter="all">All {classes.length}</button>
+        {groups.map((g) => (
+          <button type="button" class="filter-chip" data-group-filter={g.id}>
+            {g.title.split(" & ")[0].split(",")[0]}
+          </button>
+        ))}
+      </div>
+      <a href="/" class="btn">← Back to Constellation Map</a>
+    </div>
+
+    <!-- 15 RPG Class Cards -->
+    <section class="rpg-class-grid">
+      {classes.map((cls) => {
+        const topStats = STAT_META.map((m) => ({
+          ...m,
+          val: cls.stats[m.key],
+        }))
+          .sort((a, b) => b.val - a.val)
+          .slice(0, 3);
+        return (
+          <article
+            class="rpg-class-card"
+            data-class-id={cls.discipline.id}
+            data-group-id={cls.groupId}
+          >
+            <div class="rpg-card-top">
+              <div>
+                <div class="rpg-card-tier-row">
+                  <span class={`tier-badge tier-${cls.tier}`}>{cls.tier}</span>
+                  <span class="rpg-card-lvl" data-card-lvl={cls.discipline.id}>Lv.1 · Uninitiated</span>
+                </div>
+                <h3 class="rpg-card-title">
+                  <a href={`/classes/${cls.discipline.id}/`}>{cls.className}</a>
+                </h3>
+                <div class="rpg-card-disc">{cls.discipline.title}</div>
+              </div>
+              <RadarChart stats={cls.stats} size="sm" ariaLabel={`${cls.className} attribute radar`} />
+            </div>
+
+            <p class="rpg-card-motto">{cls.motto}</p>
+
+            <div class="rpg-top-stats">
+              {topStats.map((st) => (
+                <div class="stat-bar-row">
+                  <span class="stat-bar-code">{st.code}</span>
+                  <div class="stat-bar-track">
+                    <div class="stat-bar-fill" style={`width:${st.val}%`}></div>
+                  </div>
+                  <span class="stat-bar-val">{st.val}</span>
+                </div>
+              ))}
+            </div>
+
+            <div class="rpg-card-xp-row">
+              <div class="thin-progress-bar">
+                <div class="thin-progress-fill" data-card-xp-fill={cls.discipline.id}></div>
+              </div>
+              <div class="rpg-card-meta-line">
+                <span data-card-xp-text={cls.discipline.id}>
+                  0 / {cls.metrics.maxXp} XP · {cls.metrics.moduleCount} mod · {cls.metrics.labCount} labs
+                </span>
+                <span>
+                  In {cls.metrics.incomingLinkCount} · Out {cls.metrics.outgoingLinkCount}
+                </span>
+              </div>
+            </div>
+
+            <div class="rpg-card-actions">
+              <a href={`/classes/${cls.discipline.id}/`} class="btn btn-primary">Open Class Sheet →</a>
+              <a href={`/disciplines/${cls.discipline.id}/`} class="btn">Read Syllabus →</a>
+            </div>
+          </article>
+        );
+      })}
+    </section>
+  </div>
+
+  <script is:inline define:vars={{ classSyncPayload, totalModules, totalLabs, totalMaxXp }}>
+    (() => {
+      const rankFor = (pct) => {
+        if (pct <= 0) return "Uninitiated";
+        if (pct < 25) return "Initiate";
+        if (pct < 50) return "Apprentice";
+        if (pct < 75) return "Adept";
+        if (pct < 100) return "Master";
+        return "Grandmaster";
+      };
+
+      const STAT_KEYS = ["mat", "sys", "phy", "res", "crf", "syn"];
+
+      const syncSheet = () => {
+        const state = window.polymathProgress?.read?.() || { modules: {}, labs: {} };
+        let sumXp = 0;
+        let sumMods = 0;
+        let sumLabs = 0;
+        const earnedAccum = { mat: 0, sys: 0, phy: 0, res: 0, crf: 0, syn: 0 };
+
+        classSyncPayload.forEach((cls) => {
+          const doneMods = cls.moduleIds.filter((id) => state.modules?.[id]).length;
+          const doneLabs = cls.labIds.filter((id) => state.labs?.[id]).length;
+          const xp = doneMods * 100 + doneLabs * 50;
+          const ratio = cls.maxXp > 0 ? Math.min(1, xp / cls.maxXp) : 0;
+          const pct = Math.round(ratio * 100);
+          const lvl = Math.floor(xp / 150) + 1;
+          const rank = rankFor(pct);
+
+          sumXp += xp;
+          sumMods += doneMods;
+          sumLabs += doneLabs;
+
+          STAT_KEYS.forEach((k) => {
+            earnedAccum[k] += (cls.stats[k] || 0) * ratio;
+          });
+
+          const lvlEl = document.querySelector(`[data-card-lvl="${cls.id}"]`);
+          if (lvlEl) lvlEl.textContent = `Lv.${lvl} · ${rank}`;
+          const fillEl = document.querySelector(`[data-card-xp-fill="${cls.id}"]`);
+          if (fillEl) fillEl.style.width = `${pct}%`;
+          const textEl = document.querySelector(`[data-card-xp-text="${cls.id}"]`);
+          if (textEl) {
+            textEl.textContent = `${xp} / ${cls.maxXp} XP · ${doneMods}/${cls.moduleIds.length} mod · ${doneLabs}/${cls.labIds.length} labs`;
+          }
+        });
+
+        const overallPct = totalMaxXp > 0 ? Math.round((sumXp / totalMaxXp) * 100) : 0;
+        const overallLvl = Math.floor(sumXp / 150) + 1;
+        const overallRank = rankFor(overallPct);
+
+        const oLvlEl = document.getElementById("overall-level");
+        const oRankEl = document.getElementById("overall-rank");
+        const oXpEl = document.getElementById("overall-xp-line");
+        const oFillEl = document.getElementById("overall-xp-fill");
+        const oModsEl = document.getElementById("overall-mods");
+        const oLabsEl = document.getElementById("overall-labs");
+
+        if (oLvlEl) oLvlEl.textContent = `Level ${overallLvl} Polymath`;
+        if (oRankEl) oRankEl.textContent = overallRank;
+        if (oXpEl) oXpEl.textContent = `${sumXp.toLocaleString()} / ${totalMaxXp.toLocaleString()} XP (${overallPct}%) · +100 XP per module, +50 XP per lab`;
+        if (oFillEl) oFillEl.style.width = `${overallPct}%`;
+        if (oModsEl) oModsEl.textContent = `${sumMods} / ${totalModules}`;
+        if (oLabsEl) oLabsEl.textContent = `${sumLabs} / ${totalLabs}`;
+
+        // Update earned overlay polygon on overall radar SVG
+        const svg = document.getElementById("polymath-overall-radar");
+        const earnedPoly = document.getElementById("polymath-overall-radar-earned");
+        if (svg && earnedPoly) {
+          const cx = Number(svg.getAttribute("data-cx") || 180);
+          const cy = Number(svg.getAttribute("data-cy") || 180);
+          const r = Number(svg.getAttribute("data-radius") || 118);
+          const n = classSyncPayload.length || 1;
+          const pts = STAT_KEYS.map((k, i) => {
+            const val = Math.max(4, earnedAccum[k] / n);
+            const angle = -Math.PI / 2 + (i * 2 * Math.PI) / STAT_KEYS.length;
+            const px = cx + r * (val / 100) * Math.cos(angle);
+            const py = cy + r * (val / 100) * Math.sin(angle);
+            return `${px.toFixed(2)},${py.toFixed(2)}`;
+          }).join(" ");
+          earnedPoly.setAttribute("points", pts);
+        }
+      };
+
+      // Filter pills
+      const filterBtns = Array.from(document.querySelectorAll("[data-group-filter]"));
+      const cards = Array.from(document.querySelectorAll(".rpg-class-card"));
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const gid = btn.getAttribute("data-group-filter") || "all";
+          filterBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+          cards.forEach((card) => {
+            const show = gid === "all" || card.getAttribute("data-group-id") === gid;
+            card.style.display = show ? "" : "none";
+          });
+        });
+      });
+
+      syncSheet();
+      window.addEventListener("polymath:progress-changed", syncSheet);
+    })();
+  </script>
+</BaseLayout>
