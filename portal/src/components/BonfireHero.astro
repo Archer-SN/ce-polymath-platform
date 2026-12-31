@@ -30,36 +30,47 @@ const {
 } = Astro.props;
 ---
 
-<section class="bonfire-hero" aria-label="The Polymath Sanctuary">
-  <!-- Decorative BG3 gilded filigree corner brackets -->
+<section class="bonfire-hero" aria-label="The Polymath Hero">
+  <!-- Decorative corner brackets -->
   <span class="bg3-corner bg3-corner-tl" aria-hidden="true"></span>
   <span class="bg3-corner bg3-corner-tr" aria-hidden="true"></span>
   <span class="bg3-corner bg3-corner-bl" aria-hidden="true"></span>
   <span class="bg3-corner bg3-corner-br" aria-hidden="true"></span>
 
-  <!-- Painted sanctuary artwork -->
+  <!-- Dual painted hero artwork crossfaded by active theme -->
   <img
     src="/images/bonfire-hero.png"
     alt="A weathered coiled iron sword plunged into glowing bonfire embers inside a gothic stone library sanctuary"
-    class="bonfire-bg"
+    class="bonfire-bg hero-bg-bonfire"
     width="1600"
     height="900"
     decoding="async"
   />
-  <!-- Deep obsidian scrim preserving legibility in both Obsidian dark & Parchment light modes -->
+  <img
+    src="/images/space-hero.png"
+    alt="A luminous spiral galaxy nebula with a ringed planet, moons, and exploratory spaceships drifting through deep space"
+    class="bonfire-bg hero-bg-space"
+    width="1600"
+    height="900"
+    decoding="async"
+  />
+
+  <!-- Left-to-right contrast scrim tuned per theme -->
   <div class="bonfire-scrim" aria-hidden="true"></div>
-  <!-- Real-time HTML5 Canvas rising embers & pulsing firelight -->
+  <!-- Real-time HTML5 Canvas (Bonfire embers OR Space stars, ships & hyperdrive warp) -->
   <canvas id="bonfire-embers" class="bonfire-canvas" aria-hidden="true"></canvas>
 
   <div class="bonfire-content">
     <span class="bonfire-eyebrow">
       <span class="bonfire-diamond" aria-hidden="true">◆</span>
-      {flagshipCount} Flagship &amp; {seededCount} Secondary Orders · {totalModules} Modules · {bridgeCount} Leylines ({bridgeLinks} Links)
+      <span id="hero-eyebrow-text">
+        {flagshipCount} Flagship &amp; {seededCount} Secondary Orders · {totalModules} Modules · {bridgeCount} Leylines ({bridgeLinks} Links)
+      </span>
     </span>
 
-    <h1 class="bonfire-title">The Polymath Sanctuary</h1>
+    <h1 id="hero-title" class="bonfire-title">The Polymath Sanctuary</h1>
 
-    <p class="bonfire-lead">
+    <p id="hero-lead" class="bonfire-lead">
       Kindle your mastery across an interconnected codex of primary university courses, canonical textbooks,
       landmark papers, and first-principles labs—spanning systems, silicon, physics, quantum mechanics,
       quant trading, contemplative philosophy, and meta-learning.
@@ -67,7 +78,7 @@ const {
 
     <div class="bonfire-actions no-print">
       <button type="button" id="rest-at-bonfire" class="btn-ember">
-        <span aria-hidden="true">✦</span> Rest at Bonfire
+        <span aria-hidden="true">✦</span> <span id="hero-action-label">Rest at Bonfire</span>
       </button>
       <a href="#constellation" class="btn-gilded">Explore Constellation ↓</a>
       <a href="/classes/" class="btn-gilded">Guild Character Sheet →</a>
@@ -86,7 +97,7 @@ const {
     </div>
   </div>
 
-  <!-- Dark Souls "BONFIRE LIT" Fade Banner -->
+  <!-- Signature fade banner: "BONFIRE LIT" / "STAR CHART SYNCED" -->
   <div
     id="bonfire-lit-banner"
     class="bonfire-lit-banner"
@@ -96,7 +107,7 @@ const {
     hidden
   >
     <div class="bonfire-lit-rule" aria-hidden="true"></div>
-    <div class="bonfire-lit-text">BONFIRE LIT</div>
+    <div id="bonfire-lit-text" class="bonfire-lit-text">BONFIRE LIT</div>
     <div class="bonfire-lit-sub" id="bonfire-lit-sub">
       Level 1 Polymath · 0 / {totalMaxXp.toLocaleString()} XP · 0 of {totalModules} Modules Mastered
     </div>
@@ -106,9 +117,51 @@ const {
 
 <script
   is:inline
-  define:vars={{ totalModules, totalLabs, totalUrls, totalMaxXp, classPayload }}
+  define:vars={{
+    flagshipCount,
+    seededCount,
+    totalModules,
+    totalLabs,
+    totalUrls,
+    bridgeCount,
+    bridgeLinks,
+    totalMaxXp,
+    classPayload,
+  }}
 >
   (() => {
+    const isSpaceTheme = () =>
+      document.documentElement.getAttribute("data-theme") === "space";
+
+    const syncHeroTheme = () => {
+      const space = isSpaceTheme();
+      const eyebrow = document.getElementById("hero-eyebrow-text");
+      const title = document.getElementById("hero-title");
+      const lead = document.getElementById("hero-lead");
+      const action = document.getElementById("hero-action-label");
+      const bannerText = document.getElementById("bonfire-lit-text");
+
+      if (eyebrow) {
+        eyebrow.textContent = space
+          ? `${flagshipCount} Flagship & ${seededCount} Secondary Sectors · ${totalModules} Modules · ${bridgeCount} Star Lanes (${bridgeLinks} Links)`
+          : `${flagshipCount} Flagship & ${seededCount} Secondary Orders · ${totalModules} Modules · ${bridgeCount} Leylines (${bridgeLinks} Links)`;
+      }
+      if (title) {
+        title.textContent = space ? "The Polymath Observatory" : "The Polymath Sanctuary";
+      }
+      if (lead) {
+        lead.textContent = space
+          ? "Chart your orbit across an interconnected star map of primary university courses, canonical textbooks, landmark papers, and first-principles labs—spanning systems, silicon, physics, quantum mechanics, quant trading, philosophy, and meta-learning."
+          : "Kindle your mastery across an interconnected codex of primary university courses, canonical textbooks, landmark papers, and first-principles labs—spanning systems, silicon, physics, quantum mechanics, quant trading, contemplative philosophy, and meta-learning.";
+      }
+      if (action) {
+        action.textContent = space ? "Engage Hyperdrive" : "Rest at Bonfire";
+      }
+      if (bannerText) {
+        bannerText.textContent = space ? "STAR CHART SYNCED" : "BONFIRE LIT";
+      }
+    };
+
     const rankFor = (pct) => {
       if (pct <= 0) return "Uninitiated";
       if (pct < 25) return "Initiate";
@@ -122,7 +175,6 @@ const {
       const state = window.polymathProgress?.read?.() || { modules: {}, labs: {} };
       const doneMods = Object.keys(state.modules || {}).length;
       const doneLabs = Object.keys(state.labs || {}).length;
-      // Count valid XP strictly from curriculum items when available
       let xp = 0;
       if (Array.isArray(classPayload) && classPayload.length > 0) {
         classPayload.forEach((cls) => {
@@ -156,21 +208,30 @@ const {
       }
     };
 
+    syncHeroTheme();
     renderHeroProgress();
     window.addEventListener("polymath:progress-changed", renderHeroProgress);
+    window.addEventListener("polymath:theme-changed", syncHeroTheme);
 
-    // Real-time Bonfire Ember Canvas
+    // Dual-mode Real-Time Canvas: Bonfire Embers OR Space Stars / Ships / Hyperdrive Warp
     const hero = document.querySelector(".bonfire-hero");
     const canvas = document.getElementById("bonfire-embers");
     const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
     let flareUntil = 0;
-    let particles = [];
 
     if (canvas && hero && !reducedMotion) {
       const ctx = canvas.getContext("2d");
       let width = 0;
       let height = 0;
       let rafId = 0;
+
+      // Bonfire particle pool
+      let embers = [];
+      // Space particle pools
+      let stars = [];
+      let ships = [];
+      let meteors = [];
+      let warpStars = [];
 
       const resize = () => {
         const rect = hero.getBoundingClientRect();
@@ -182,7 +243,7 @@ const {
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       };
 
-      const spawn = (burst = false) => {
+      const spawnEmber = (burst = false) => {
         const originX = width * (window.innerWidth < 720 ? 0.56 : 0.68);
         const originY = height * 0.78;
         const spread = burst ? 90 : 54;
@@ -200,21 +261,52 @@ const {
         };
       };
 
+      const initSpace = () => {
+        stars = Array.from({ length: 82 }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 0.6 + Math.random() * 1.65,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.0018 + Math.random() * 0.0032,
+          color: Math.random() < 0.25 ? "167,139,250" : Math.random() < 0.55 ? "125,211,252" : "238,244,255",
+        }));
+        ships = [
+          { x: width * 0.52, y: height * 0.26, vx: 0.42, scale: 0.95, bob: 0.2, hue: "125,211,252" },
+          { x: width * 0.78, y: height * 0.66, vx: -0.32, scale: 0.78, bob: 2.1, hue: "167,139,250" },
+          { x: width * 0.64, y: height * 0.44, vx: 0.24, scale: 0.56, bob: 4.3, hue: "186,230,253" },
+        ];
+      };
+
+      const spawnWarpBurst = () => {
+        const cx = width * (window.innerWidth < 720 ? 0.56 : 0.68);
+        const cy = height * 0.5;
+        warpStars = Array.from({ length: 70 }, () => {
+          const angle = Math.random() * Math.PI * 2;
+          return {
+            cx,
+            cy,
+            angle,
+            dist: 12 + Math.random() * 60,
+            speed: 5 + Math.random() * 11,
+            len: 18 + Math.random() * 44,
+            hue: Math.random() < 0.45 ? "167,139,250" : "125,211,252",
+          };
+        });
+      };
+
       resize();
       for (let i = 0; i < 58; i++) {
-        const p = spawn(false);
+        const p = spawnEmber(false);
         p.age = Math.random() * p.life;
         p.y -= p.age * 0.45;
-        particles.push(p);
+        embers.push(p);
       }
+      initSpace();
 
-      const tick = (now) => {
-        ctx.clearRect(0, 0, width, height);
-
+      const drawBonfire = (now) => {
         const flaring = now < flareUntil;
         const flareBoost = flaring ? Math.max(0, (flareUntil - now) / 2200) : 0;
 
-        // Pulsing warm radial firelight glow over the bonfire
         const gx = width * (window.innerWidth < 720 ? 0.56 : 0.68);
         const gy = height * 0.76;
         const pulse = 0.085 + 0.03 * Math.sin(now * 0.0038) + 0.015 * Math.sin(now * 0.0091);
@@ -226,22 +318,17 @@ const {
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, width, height);
 
-        // Rising embers
-        for (let i = particles.length - 1; i >= 0; i--) {
-          const p = particles[i];
+        for (let i = embers.length - 1; i >= 0; i--) {
+          const p = embers[i];
           p.age += 1;
           if (p.age >= p.life || p.y < -12) {
-            if (particles.length > 62) {
-              particles.splice(i, 1);
-            } else {
-              particles[i] = spawn(false);
-            }
+            if (embers.length > 62) embers.splice(i, 1);
+            else embers[i] = spawnEmber(false);
             continue;
           }
           p.wobble += 0.045;
           p.x += p.vx + Math.sin(p.wobble) * 0.28;
           p.y += p.vy;
-
           const t = p.age / p.life;
           const alpha = Math.sin(t * Math.PI) * (p.hue === "gold" ? 0.92 : 0.85);
           ctx.beginPath();
@@ -252,16 +339,143 @@ const {
           ctx.arc(p.x, p.y, p.size * (1 - t * 0.35), 0, Math.PI * 2);
           ctx.fill();
         }
+      };
 
+      const drawSpaceship = (ship, now) => {
+        const dir = ship.vx >= 0 ? 1 : -1;
+        const y = ship.y + Math.sin(now * 0.0014 + ship.bob) * 5;
+        ctx.save();
+        ctx.translate(ship.x, y);
+        ctx.scale(dir * ship.scale, ship.scale);
+
+        // Glowing ion trail
+        const trail = ctx.createLinearGradient(-56, 0, -8, 0);
+        trail.addColorStop(0, `rgba(${ship.hue}, 0)`);
+        trail.addColorStop(1, `rgba(${ship.hue}, 0.72)`);
+        ctx.strokeStyle = trail;
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.moveTo(-56, 0);
+        ctx.lineTo(-9, 0);
+        ctx.stroke();
+
+        // Sleek hull silhouette
+        ctx.fillStyle = "rgba(226, 238, 255, 0.92)";
+        ctx.beginPath();
+        ctx.moveTo(18, 0);
+        ctx.lineTo(-8, -5);
+        ctx.lineTo(-13, -11);
+        ctx.lineTo(-10, 0);
+        ctx.lineTo(-13, 11);
+        ctx.lineTo(-8, 5);
+        ctx.closePath();
+        ctx.fill();
+
+        // Cockpit & engine core
+        ctx.fillStyle = `rgba(${ship.hue}, 0.95)`;
+        ctx.beginPath();
+        ctx.ellipse(4, 0, 4.5, 2.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      };
+
+      const drawSpace = (now) => {
+        const flaring = now < flareUntil;
+        const flareBoost = flaring ? Math.max(0, (flareUntil - now) / 2200) : 0;
+
+        // Pulsing nebula glow
+        const gx = width * (window.innerWidth < 720 ? 0.56 : 0.68);
+        const gy = height * 0.5;
+        const pulse = 0.08 + 0.025 * Math.sin(now * 0.0024);
+        const grad = ctx.createRadialGradient(gx, gy, 10, gx, gy, Math.max(240, height * 0.75));
+        grad.addColorStop(0, `rgba(125, 211, 252, ${(pulse + flareBoost * 0.22).toFixed(3)})`);
+        grad.addColorStop(0.5, `rgba(167, 139, 250, ${(pulse * 0.7 + flareBoost * 0.14).toFixed(3)})`);
+        grad.addColorStop(1, "rgba(7, 10, 20, 0)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, width, height);
+
+        // Twinkling starfield
+        for (const s of stars) {
+          const a = 0.28 + 0.6 * (0.5 + 0.5 * Math.sin(now * s.speed + s.phase));
+          ctx.beginPath();
+          ctx.fillStyle = `rgba(${s.color}, ${a.toFixed(3)})`;
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Occasional diagonal shooting star
+        if (meteors.length < 2 && Math.random() < 0.007) {
+          meteors.push({
+            x: width * (0.45 + Math.random() * 0.55),
+            y: Math.random() * height * 0.35,
+            vx: -3.2 - Math.random() * 2.5,
+            vy: 1.6 + Math.random() * 1.4,
+            life: 48 + Math.random() * 30,
+            age: 0,
+          });
+        }
+        for (let i = meteors.length - 1; i >= 0; i--) {
+          const m = meteors[i];
+          m.age++;
+          m.x += m.vx;
+          m.y += m.vy;
+          if (m.age >= m.life) {
+            meteors.splice(i, 1);
+            continue;
+          }
+          const a = Math.sin((m.age / m.life) * Math.PI) * 0.85;
+          ctx.strokeStyle = `rgba(186, 230, 253, ${a.toFixed(3)})`;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(m.x, m.y);
+          ctx.lineTo(m.x - m.vx * 8, m.y - m.vy * 8);
+          ctx.stroke();
+        }
+
+        // Cruising exploratory spaceships
+        for (const ship of ships) {
+          ship.x += ship.vx;
+          if (ship.vx > 0 && ship.x > width + 70) ship.x = width * 0.34;
+          if (ship.vx < 0 && ship.x < width * 0.3) ship.x = width + 70;
+          drawSpaceship(ship, now);
+        }
+
+        // Radial hyperdrive warp streaks on button click
+        if (flaring && warpStars.length > 0) {
+          for (const ws of warpStars) {
+            ws.dist += ws.speed * (0.6 + flareBoost * 1.4);
+            const x1 = ws.cx + Math.cos(ws.angle) * ws.dist;
+            const y1 = ws.cy + Math.sin(ws.angle) * ws.dist;
+            const x2 = ws.cx + Math.cos(ws.angle) * (ws.dist + ws.len * flareBoost + 10);
+            const y2 = ws.cy + Math.sin(ws.angle) * (ws.dist + ws.len * flareBoost + 10);
+            ctx.strokeStyle = `rgba(${ws.hue}, ${(0.85 * flareBoost).toFixed(3)})`;
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+          }
+        }
+      };
+
+      const tick = (now) => {
+        ctx.clearRect(0, 0, width, height);
+        if (isSpaceTheme()) drawSpace(now);
+        else drawBonfire(now);
         rafId = requestAnimationFrame(tick);
       };
 
       rafId = requestAnimationFrame(tick);
-      window.addEventListener("resize", resize);
+      window.addEventListener("resize", () => {
+        resize();
+        initSpace();
+      });
       hero.__bonfireSurge = () => {
         flareUntil = performance.now() + 2200;
-        for (let i = 0; i < 46; i++) {
-          particles.push(spawn(true));
+        if (isSpaceTheme()) {
+          spawnWarpBurst();
+        } else {
+          for (let i = 0; i < 46; i++) embers.push(spawnEmber(true));
         }
       };
       document.addEventListener("visibilitychange", () => {
@@ -274,7 +488,7 @@ const {
       });
     }
 
-    // "Rest at Bonfire" -> BONFIRE LIT banner + ember surge
+    // "Rest at Bonfire" / "Engage Hyperdrive" banner
     const restBtn = document.getElementById("rest-at-bonfire");
     const banner = document.getElementById("bonfire-lit-banner");
     let hideTimer = 0;
@@ -289,12 +503,12 @@ const {
     };
 
     const triggerRest = () => {
+      syncHeroTheme();
       renderHeroProgress();
       if (hero?.__bonfireSurge) hero.__bonfireSurge();
       if (!banner) return;
       clearTimeout(hideTimer);
       banner.hidden = false;
-      // Force reflow so transition plays reliably on repeated clicks
       void banner.offsetWidth;
       banner.classList.add("is-visible");
       hideTimer = window.setTimeout(dismissBanner, 3200);

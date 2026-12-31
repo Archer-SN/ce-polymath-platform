@@ -13,389 +13,670 @@ const {
   className = "",
 } = Astro.props;
 
-type PixelRect = {
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-  c: string;
-  fx?: boolean;
-};
+interface CharacterPalette {
+  bg: string;
+  bgShape: string;
+  ring: string;
+  glow: string;
+  skin: string;
+  skinShade: string;
+  hair: string;
+  hairHi: string;
+  coat: string;
+  coatShade: string;
+  lapel: string;
+  shirt: string;
+  accent: string;
+  accentHi: string;
+  hairStyle: "parted" | "swept" | "bob" | "bun" | "spiky" | "short" | "long" | "commander";
+  outfit: "blazer" | "robe" | "vest" | "cleanroom" | "captain" | "cape";
+  eyewear?: "round" | "square" | "visor" | "goggles" | "monocle";
+  prop:
+    | "atom"
+    | "chip"
+    | "coil"
+    | "wafer"
+    | "gear"
+    | "scepter"
+    | "hypercube"
+    | "shield"
+    | "beacon"
+    | "bloch"
+    | "chart"
+    | "lotus"
+    | "book"
+    | "scales"
+    | "globe";
+  label: string;
+}
 
-// Palette tokens tuned for crisp readability against BG3 obsidian & parchment medallions
-const GOLD = "#d4b068";
-const GOLD_HI = "#f2dca0";
-const GOLD_DK = "#8b6b32";
-const EMBER = "#e37f38";
-const EMBER_HI = "#ffbe6b";
-const STEEL = "#b8bcc4";
-const STEEL_DK = "#6f7582";
-const IRON = "#46433e";
-const WOOD = "#7c5230";
-const WOOD_DK = "#4f321b";
-const TEAL = "#58b0a6";
-const TEAL_HI = "#96e0d6";
-const VIOLET = "#a07ee0";
-const VIOLET_HI = "#cfbaff";
-const JADE = "#60b07f";
-const JADE_HI = "#9be0b5";
-const CRIMSON = "#c95346";
-const CRIMSON_HI = "#f08d7e";
-const IVORY = "#efe6d4";
-const PARCH = "#d8caa8";
-const CYAN = "#6bc4e8";
-const COPPER = "#c87b48";
-
-// Hand-crafted 16x16 pixel-art silhouettes for all 15 RPG classes
-const SPRITES: Record<string, { pixels: PixelRect[]; glow: string; label: string }> = {
-  // Natural Philosopher (Physics) — Brass astrolabe & glowing celestial star
+// 15 16Personalities (ENTJ Commander)-inspired flat-geometric vector characters
+const CHARACTERS: Record<string, CharacterPalette> = {
+  // Natural Philosopher (Physics) — Teal/indigo scholar holding glowing orbital atom
   physics: {
-    glow: "rgba(242, 220, 160, 0.35)",
-    label: "Physics astrolabe sprite",
-    pixels: [
-      { x: 7, y: 1, w: 2, h: 1, c: GOLD_HI, fx: true },
-      { x: 6, y: 2, w: 4, h: 1, c: GOLD },
-      { x: 5, y: 3, w: 1, h: 1, c: GOLD_DK }, { x: 10, y: 3, w: 1, h: 1, c: GOLD_DK },
-      { x: 4, y: 4, w: 1, h: 5, c: GOLD }, { x: 11, y: 4, w: 1, h: 5, c: GOLD },
-      { x: 3, y: 6, w: 1, h: 2, c: GOLD_DK }, { x: 12, y: 6, w: 1, h: 2, c: GOLD_DK },
-      { x: 5, y: 5, w: 6, h: 1, c: GOLD_DK },
-      { x: 5, y: 7, w: 6, h: 1, c: CYAN },
-      { x: 7, y: 6, w: 2, h: 2, c: EMBER_HI, fx: true },
-      { x: 6, y: 4, w: 1, h: 1, c: CYAN, fx: true }, { x: 9, y: 8, w: 1, h: 1, c: GOLD_HI, fx: true },
-      { x: 5, y: 9, w: 1, h: 1, c: GOLD_DK }, { x: 10, y: 9, w: 1, h: 1, c: GOLD_DK },
-      { x: 6, y: 10, w: 4, h: 1, c: GOLD },
-      { x: 7, y: 11, w: 2, h: 2, c: GOLD_DK },
-      { x: 5, y: 13, w: 6, h: 1, c: GOLD },
-      { x: 4, y: 14, w: 8, h: 1, c: IRON },
-    ],
+    bg: "#1f2e3c",
+    bgShape: "#2d4558",
+    ring: "#58b0c8",
+    glow: "rgba(107, 196, 232, 0.36)",
+    skin: "#f2c8a8",
+    skinShade: "#dca784",
+    hair: "#323d52",
+    hairHi: "#4c5c78",
+    coat: "#2c6b82",
+    coatShade: "#1f4f61",
+    lapel: "#1c3c4c",
+    shirt: "#edf4f7",
+    accent: "#f2c464",
+    accentHi: "#ffe6a3",
+    hairStyle: "swept",
+    outfit: "robe",
+    eyewear: "round",
+    prop: "atom",
+    label: "Natural Philosopher — Physics",
   },
 
-  // Systems Architect (Computer Engineering) — Golden microprocessor die with glowing bus pins
+  // Systems Architect (Computer Engineering) — Cobalt/purple structured blazer & CPU tablet
   "computer-engineering": {
-    glow: "rgba(107, 196, 232, 0.34)",
-    label: "Computer Engineering CPU sprite",
-    pixels: [
-      { x: 5, y: 1, w: 1, h: 2, c: GOLD }, { x: 7, y: 1, w: 2, h: 2, c: GOLD }, { x: 10, y: 1, w: 1, h: 2, c: GOLD },
-      { x: 5, y: 13, w: 1, h: 2, c: GOLD }, { x: 7, y: 13, w: 2, h: 2, c: GOLD }, { x: 10, y: 13, w: 1, h: 2, c: GOLD },
-      { x: 1, y: 5, w: 2, h: 1, c: GOLD }, { x: 1, y: 7, w: 2, h: 2, c: GOLD }, { x: 1, y: 10, w: 2, h: 1, c: GOLD },
-      { x: 13, y: 5, w: 2, h: 1, c: GOLD }, { x: 13, y: 7, w: 2, h: 2, c: GOLD }, { x: 13, y: 10, w: 2, h: 1, c: GOLD },
-      { x: 3, y: 3, w: 10, h: 10, c: IRON },
-      { x: 4, y: 4, w: 8, h: 8, c: STEEL_DK },
-      { x: 5, y: 5, w: 6, h: 6, c: "#1d262b" },
-      { x: 6, y: 6, w: 4, h: 4, c: CYAN, fx: true },
-      { x: 7, y: 7, w: 2, h: 2, c: IVORY, fx: true },
-      { x: 4, y: 4, w: 1, h: 1, c: GOLD_HI }, { x: 11, y: 4, w: 1, h: 1, c: GOLD_DK },
-      { x: 4, y: 11, w: 1, h: 1, c: GOLD_DK }, { x: 11, y: 11, w: 1, h: 1, c: GOLD_HI },
-    ],
+    bg: "#23233d",
+    bgShape: "#35335c",
+    ring: "#7e7ee0",
+    glow: "rgba(126, 126, 224, 0.38)",
+    skin: "#e8b895",
+    skinShade: "#cf9974",
+    hair: "#2b2238",
+    hairHi: "#463759",
+    coat: "#434c96",
+    coatShade: "#2f3670",
+    lapel: "#6b5bb8",
+    shirt: "#eef0fa",
+    accent: "#60c4f0",
+    accentHi: "#b8e9ff",
+    hairStyle: "parted",
+    outfit: "blazer",
+    eyewear: "square",
+    prop: "chip",
+    label: "Systems Architect — Computer Engineering",
   },
 
-  // Circuit Arcanist (Electrical & Electronics) — Glowing copper lightning coil
+  // Circuit Artificer (Electrical & Electronics) — Amber-gold engineer jacket & copper coil
   "electrical-electronics": {
-    glow: "rgba(255, 190, 107, 0.4)",
-    label: "Electrical Engineering lightning coil sprite",
-    pixels: [
-      { x: 9, y: 1, w: 3, h: 1, c: EMBER_HI, fx: true },
-      { x: 8, y: 2, w: 3, h: 2, c: GOLD_HI, fx: true },
-      { x: 7, y: 4, w: 3, h: 2, c: EMBER_HI, fx: true },
-      { x: 5, y: 6, w: 6, h: 2, c: IVORY, fx: true },
-      { x: 6, y: 8, w: 4, h: 2, c: GOLD_HI, fx: true },
-      { x: 5, y: 10, w: 3, h: 2, c: EMBER, fx: true },
-      { x: 4, y: 12, w: 2, h: 2, c: COPPER },
-      { x: 10, y: 5, w: 1, h: 1, c: COPPER }, { x: 11, y: 4, w: 1, h: 1, c: COPPER },
-      { x: 3, y: 13, w: 10, h: 1, c: COPPER },
-      { x: 4, y: 14, w: 8, h: 1, c: IRON },
-      { x: 2, y: 9, w: 1, h: 1, c: EMBER_HI, fx: true },
-      { x: 13, y: 7, w: 1, h: 1, c: GOLD_HI, fx: true },
-    ],
+    bg: "#2f2419",
+    bgShape: "#473522",
+    ring: "#e89c42",
+    glow: "rgba(232, 156, 66, 0.38)",
+    skin: "#f0c29c",
+    skinShade: "#d49d74",
+    hair: "#4c321f",
+    hairHi: "#6f4a2e",
+    coat: "#c97b2c",
+    coatShade: "#96581a",
+    lapel: "#523c28",
+    shirt: "#faf3e6",
+    accent: "#ffd166",
+    accentHi: "#fff0b3",
+    hairStyle: "spiky",
+    outfit: "vest",
+    eyewear: "goggles",
+    prop: "coil",
+    label: "Circuit Artificer — Electrical & Electronics",
   },
 
-  // Silicon Forgemaster (Semiconductors & VLSI) — Iridescent golden silicon wafer
+  // Silicon Alchemist (Semiconductors & VLSI) — Cyan-silver cleanroom collar & visor
   "semiconductors-vlsi": {
-    glow: "rgba(155, 224, 181, 0.34)",
-    label: "Semiconductors wafer sprite",
-    pixels: [
-      { x: 5, y: 2, w: 6, h: 1, c: STEEL },
-      { x: 3, y: 3, w: 10, h: 1, c: STEEL_DK },
-      { x: 2, y: 4, w: 12, h: 8, c: "#2b3b3d" },
-      { x: 3, y: 12, w: 10, h: 1, c: STEEL_DK },
-      { x: 5, y: 13, w: 6, h: 1, c: STEEL },
-      // Die grid inside wafer
-      { x: 4, y: 4, w: 3, h: 3, c: TEAL },
-      { x: 9, y: 4, w: 3, h: 3, c: GOLD },
-      { x: 4, y: 9, w: 3, h: 3, c: GOLD_DK },
-      { x: 9, y: 9, w: 3, h: 3, c: TEAL_HI, fx: true },
-      { x: 6, y: 6, w: 4, h: 4, c: GOLD_HI, fx: true },
-      { x: 7, y: 7, w: 2, h: 2, c: EMBER },
-      // Wafer flat notch
-      { x: 6, y: 13, w: 4, h: 1, c: GOLD_DK },
-    ],
+    bg: "#1a2f33",
+    bgShape: "#26464d",
+    ring: "#4fd1c5",
+    glow: "rgba(79, 209, 197, 0.38)",
+    skin: "#efd0b8",
+    skinShade: "#d4ad92",
+    hair: "#22333b",
+    hairHi: "#3c545f",
+    coat: "#397a82",
+    coatShade: "#27585e",
+    lapel: "#cbd5e1",
+    shirt: "#e6f5f5",
+    accent: "#f2c464",
+    accentHi: "#fff0b8",
+    hairStyle: "bob",
+    outfit: "cleanroom",
+    eyewear: "visor",
+    prop: "wafer",
+    label: "Silicon Alchemist — Semiconductors & VLSI",
   },
 
-  // Automata Artificer (Mechanical Engineering) — Interlocking brass gear & crest
+  // Kinematic Machinist (Mechanical Engineering) — Warm bronze-amber vest & brass gear
   "mechanical-engineering": {
-    glow: "rgba(212, 176, 104, 0.36)",
-    label: "Mechanical Engineering brass gear sprite",
-    pixels: [
-      { x: 6, y: 1, w: 4, h: 2, c: GOLD },
-      { x: 6, y: 13, w: 4, h: 2, c: GOLD },
-      { x: 1, y: 6, w: 2, h: 4, c: GOLD },
-      { x: 13, y: 6, w: 2, h: 4, c: GOLD },
-      { x: 3, y: 3, w: 2, h: 2, c: COPPER }, { x: 11, y: 3, w: 2, h: 2, c: COPPER },
-      { x: 3, y: 11, w: 2, h: 2, c: COPPER }, { x: 11, y: 11, w: 2, h: 2, c: COPPER },
-      { x: 4, y: 4, w: 8, h: 8, c: GOLD_DK },
-      { x: 5, y: 5, w: 6, h: 6, c: GOLD },
-      { x: 6, y: 6, w: 4, h: 4, c: "#1a1510" },
-      { x: 7, y: 7, w: 2, h: 2, c: EMBER_HI, fx: true },
-      { x: 5, y: 3, w: 6, h: 1, c: GOLD_HI },
-      { x: 3, y: 5, w: 1, h: 6, c: GOLD_HI },
-    ],
+    bg: "#2d241b",
+    bgShape: "#453626",
+    ring: "#d49c54",
+    glow: "rgba(212, 156, 84, 0.36)",
+    skin: "#e3b08c",
+    skinShade: "#c48e69",
+    hair: "#3d2b1f",
+    hairHi: "#614431",
+    coat: "#9e5a2c",
+    coatShade: "#733f1b",
+    lapel: "#d49c54",
+    shirt: "#f5ede2",
+    accent: "#f0c869",
+    accentHi: "#ffe9a8",
+    hairStyle: "short",
+    outfit: "vest",
+    prop: "gear",
+    label: "Kinematic Machinist — Mechanical Engineering",
   },
 
-  // Consensus Weaver (Distributed Systems) — Three linked citadel towers / runes
+  // Consensus Archon (Distributed Systems) — Classic ENTJ Commander royal-purple cape & scepter
   "distributed-systems": {
-    glow: "rgba(88, 176, 166, 0.36)",
-    label: "Distributed Systems mesh node sprite",
-    pixels: [
-      // Top node
-      { x: 6, y: 2, w: 4, h: 3, c: TEAL },
-      { x: 7, y: 3, w: 2, h: 1, c: TEAL_HI, fx: true },
-      // Connecting glowing links
-      { x: 5, y: 5, w: 1, h: 4, c: GOLD },
-      { x: 10, y: 5, w: 1, h: 4, c: GOLD },
-      { x: 6, y: 11, w: 4, h: 1, c: GOLD_HI, fx: true },
-      // Center keystone
-      { x: 7, y: 7, w: 2, h: 2, c: EMBER_HI, fx: true },
-      // Bottom-left node
-      { x: 2, y: 9, w: 4, h: 4, c: STEEL_DK },
-      { x: 3, y: 10, w: 2, h: 2, c: TEAL_HI, fx: true },
-      // Bottom-right node
-      { x: 10, y: 9, w: 4, h: 4, c: STEEL_DK },
-      { x: 11, y: 10, w: 2, h: 2, c: TEAL_HI, fx: true },
-      // Outer frames
-      { x: 2, y: 13, w: 4, h: 1, c: GOLD_DK },
-      { x: 10, y: 13, w: 4, h: 1, c: GOLD_DK },
-    ],
+    bg: "#2b1f3b",
+    bgShape: "#432d5c",
+    ring: "#9b6ee3",
+    glow: "rgba(155, 110, 227, 0.44)",
+    skin: "#f2caa9",
+    skinShade: "#d6a782",
+    hair: "#302042",
+    hairHi: "#51386b",
+    coat: "#7b4cb8",
+    coatShade: "#563285",
+    lapel: "#9b6ee3",
+    shirt: "#f5f0fa",
+    accent: "#e8c26b",
+    accentHi: "#fff0b3",
+    hairStyle: "commander",
+    outfit: "cape",
+    prop: "scepter",
+    label: "Consensus Archon — Distributed Systems",
   },
 
-  // Neural Chronomancer (AI / ML Systems) — Arcane purple tensor crystal & sparks
+  // Tensor Forgemaster (AI / ML Systems) — Violet/magenta asymmetrical coat & hypercube
   "ai-ml-systems": {
-    glow: "rgba(160, 126, 224, 0.42)",
-    label: "AI/ML Systems arcane crystal sprite",
-    pixels: [
-      { x: 7, y: 1, w: 2, h: 2, c: VIOLET_HI, fx: true },
-      { x: 6, y: 3, w: 4, h: 2, c: VIOLET },
-      { x: 4, y: 5, w: 8, h: 4, c: VIOLET },
-      { x: 5, y: 6, w: 6, h: 2, c: VIOLET_HI, fx: true },
-      { x: 6, y: 6, w: 4, h: 2, c: IVORY, fx: true },
-      { x: 5, y: 9, w: 6, h: 2, c: "#6b4ca8" },
-      { x: 6, y: 11, w: 4, h: 2, c: VIOLET },
-      { x: 7, y: 13, w: 2, h: 2, c: GOLD },
-      // Orbiting tensor nodes
-      { x: 2, y: 4, w: 1, h: 1, c: GOLD_HI, fx: true },
-      { x: 13, y: 4, w: 1, h: 1, c: CYAN, fx: true },
-      { x: 2, y: 11, w: 1, h: 1, c: CYAN, fx: true },
-      { x: 13, y: 11, w: 1, h: 1, c: GOLD_HI, fx: true },
-    ],
+    bg: "#2d1d38",
+    bgShape: "#472c59",
+    ring: "#c06ee0",
+    glow: "rgba(192, 110, 224, 0.42)",
+    skin: "#e8bd9f",
+    skinShade: "#cc9a7a",
+    hair: "#24192e",
+    hairHi: "#4c3261",
+    coat: "#8d3fa8",
+    coatShade: "#632878",
+    lapel: "#d484f0",
+    shirt: "#f5edfa",
+    accent: "#60d4f0",
+    accentHi: "#bff2ff",
+    hairStyle: "long",
+    outfit: "blazer",
+    prop: "hypercube",
+    label: "Tensor Forgemaster — AI/ML Systems",
   },
 
-  // Wardbreaker (Security Research) — Gilded dark shield & keyhole ember
+  // Cryptographic Sentinel (Security Research) — Crimson/slate upturned collar & ward shield
   "security-research": {
-    glow: "rgba(201, 83, 70, 0.38)",
-    label: "Security Research ward shield sprite",
-    pixels: [
-      { x: 3, y: 2, w: 10, h: 1, c: GOLD_HI },
-      { x: 2, y: 3, w: 12, h: 5, c: GOLD },
-      { x: 3, y: 3, w: 10, h: 5, c: IRON },
-      { x: 3, y: 8, w: 10, h: 2, c: GOLD },
-      { x: 4, y: 8, w: 8, h: 2, c: IRON },
-      { x: 4, y: 10, w: 8, h: 2, c: GOLD_DK },
-      { x: 5, y: 10, w: 6, h: 2, c: "#2b1615" },
-      { x: 6, y: 12, w: 4, h: 2, c: GOLD_DK },
-      { x: 7, y: 14, w: 2, h: 1, c: GOLD },
-      // Crimson ward cross & keyhole
-      { x: 7, y: 4, w: 2, h: 2, c: CRIMSON_HI, fx: true },
-      { x: 6, y: 5, w: 4, h: 1, c: CRIMSON },
-      { x: 7, y: 6, w: 2, h: 4, c: CRIMSON, fx: true },
-      { x: 7, y: 7, w: 2, h: 1, c: EMBER_HI, fx: true },
-    ],
+    bg: "#2f1e22",
+    bgShape: "#4a2b32",
+    ring: "#d95b5b",
+    glow: "rgba(217, 91, 91, 0.38)",
+    skin: "#e6b99c",
+    skinShade: "#c99677",
+    hair: "#1f2026",
+    hairHi: "#383b45",
+    coat: "#383c4a",
+    coatShade: "#252833",
+    lapel: "#b84040",
+    shirt: "#f0e8e8",
+    accent: "#f06e6e",
+    accentHi: "#ffb8b8",
+    hairStyle: "swept",
+    outfit: "cape",
+    eyewear: "monocle",
+    prop: "shield",
+    label: "Cryptographic Sentinel — Security Research",
   },
 
-  // Citadel Engineer (Infrastructure Internals) — Layered server tower & hearth lantern
+  // Platform Warden (Infrastructure Internals) — Steel-blue/emerald captain coat & beacon
   "infrastructure-internals": {
-    glow: "rgba(96, 176, 127, 0.34)",
-    label: "Infrastructure citadel rack sprite",
-    pixels: [
-      { x: 4, y: 1, w: 8, h: 1, c: GOLD },
-      { x: 3, y: 2, w: 10, h: 13, c: STEEL_DK },
-      { x: 4, y: 3, w: 8, h: 2, c: IRON },
-      { x: 4, y: 6, w: 8, h: 2, c: IRON },
-      { x: 4, y: 9, w: 8, h: 2, c: IRON },
-      { x: 4, y: 12, w: 8, h: 2, c: IRON },
-      // Status indicator runes
-      { x: 5, y: 3, w: 1, h: 1, c: JADE_HI, fx: true }, { x: 7, y: 3, w: 4, h: 1, c: STEEL },
-      { x: 5, y: 6, w: 1, h: 1, c: EMBER_HI, fx: true }, { x: 7, y: 6, w: 4, h: 1, c: STEEL },
-      { x: 5, y: 9, w: 1, h: 1, c: JADE_HI, fx: true }, { x: 7, y: 9, w: 4, h: 1, c: STEEL },
-      { x: 5, y: 12, w: 1, h: 1, c: CYAN, fx: true }, { x: 7, y: 12, w: 4, h: 1, c: STEEL },
-      { x: 2, y: 14, w: 12, h: 1, c: GOLD_DK },
-    ],
+    bg: "#1b2b36",
+    bgShape: "#284152",
+    ring: "#4da3a8",
+    glow: "rgba(77, 163, 168, 0.36)",
+    skin: "#e4b28e",
+    skinShade: "#c7906b",
+    hair: "#29323d",
+    hairHi: "#445263",
+    coat: "#2c5f7a",
+    coatShade: "#1d4257",
+    lapel: "#3da388",
+    shirt: "#e8f2f5",
+    accent: "#5ce0a8",
+    accentHi: "#b8ffe0",
+    hairStyle: "parted",
+    outfit: "captain",
+    prop: "beacon",
+    label: "Platform Warden — Infrastructure Internals",
   },
 
-  // Qubit Oracle (Quantum Computing) — Bloch sphere with superposition rings
+  // Hilbert Weaver (Quantum Computing) — Cyan/violet draped coat & tilted Bloch sphere
   "quantum-computing": {
-    glow: "rgba(107, 196, 232, 0.42)",
-    label: "Quantum Computing Bloch sphere sprite",
-    pixels: [
-      { x: 7, y: 1, w: 2, h: 2, c: GOLD_HI },
-      { x: 5, y: 3, w: 6, h: 1, c: CYAN },
-      { x: 3, y: 4, w: 2, h: 2, c: CYAN }, { x: 11, y: 4, w: 2, h: 2, c: CYAN },
-      { x: 2, y: 6, w: 2, h: 4, c: TEAL }, { x: 12, y: 6, w: 2, h: 4, c: TEAL },
-      { x: 3, y: 10, w: 2, h: 2, c: CYAN }, { x: 11, y: 10, w: 2, h: 2, c: CYAN },
-      { x: 5, y: 12, w: 6, h: 1, c: CYAN },
-      { x: 7, y: 13, w: 2, h: 2, c: GOLD_DK },
-      // Equatorial wave & core
-      { x: 4, y: 7, w: 8, h: 2, c: VIOLET },
-      { x: 6, y: 6, w: 4, h: 4, c: "#1d263b" },
-      { x: 7, y: 5, w: 2, h: 5, c: VIOLET_HI, fx: true },
-      { x: 7, y: 7, w: 2, h: 2, c: IVORY, fx: true },
-      { x: 10, y: 4, w: 1, h: 1, c: EMBER_HI, fx: true },
-    ],
+    bg: "#1a2540",
+    bgShape: "#273961",
+    ring: "#60b8f0",
+    glow: "rgba(96, 184, 240, 0.42)",
+    skin: "#f2cfb5",
+    skinShade: "#d4ab8e",
+    hair: "#22294d",
+    hairHi: "#3d4a82",
+    coat: "#3d55a6",
+    coatShade: "#293b78",
+    lapel: "#7b6be0",
+    shirt: "#edf3ff",
+    accent: "#6be4ff",
+    accentHi: "#c9f7ff",
+    hairStyle: "bun",
+    outfit: "cape",
+    prop: "bloch",
+    label: "Hilbert Weaver — Quantum Computing",
   },
 
-  // Stochastic Alchemist (Quant Trading) — Golden balance scale & rising chart spark
+  // Stochastic Duelist (Quant Trading) — Emerald/gold executive suit & yield chart
   "quant-trading": {
-    glow: "rgba(227, 127, 56, 0.36)",
-    label: "Quant Trading balance scale sprite",
-    pixels: [
-      { x: 7, y: 1, w: 2, h: 1, c: GOLD_HI, fx: true },
-      { x: 3, y: 3, w: 10, h: 1, c: GOLD },
-      { x: 7, y: 2, w: 2, h: 11, c: GOLD_DK },
-      // Left pan
-      { x: 3, y: 4, w: 1, h: 3, c: STEEL },
-      { x: 1, y: 7, w: 5, h: 2, c: GOLD },
-      { x: 2, y: 6, w: 3, h: 1, c: CRIMSON_HI, fx: true },
-      // Right pan
-      { x: 12, y: 4, w: 1, h: 3, c: STEEL },
-      { x: 10, y: 7, w: 5, h: 2, c: GOLD },
-      { x: 11, y: 5, w: 3, h: 2, c: JADE_HI, fx: true },
-      // Base
-      { x: 5, y: 13, w: 6, h: 1, c: GOLD },
-      { x: 4, y: 14, w: 8, h: 1, c: IRON },
-    ],
+    bg: "#182e28",
+    bgShape: "#23453c",
+    ring: "#40b883",
+    glow: "rgba(64, 184, 131, 0.38)",
+    skin: "#e8bc9c",
+    skinShade: "#cc9a77",
+    hair: "#242429",
+    hairHi: "#41414a",
+    coat: "#226e52",
+    coatShade: "#164d38",
+    lapel: "#d9b052",
+    shirt: "#eef7f3",
+    accent: "#f2cc68",
+    accentHi: "#fff0b8",
+    hairStyle: "commander",
+    outfit: "blazer",
+    prop: "chart",
+    label: "Stochastic Duelist — Quant Trading",
   },
 
-  // Contemplative Sage (Philosophy) — Luminous lotus lantern & flame
+  // Contemplative Stoic (Philosophy) — Sage-emerald draped robe & lotus lantern
   philosophy: {
-    glow: "rgba(255, 190, 107, 0.38)",
-    label: "Philosophy lotus lantern sprite",
-    pixels: [
-      { x: 7, y: 1, w: 2, h: 2, c: EMBER_HI, fx: true },
-      { x: 6, y: 3, w: 4, h: 3, c: GOLD_HI, fx: true },
-      { x: 7, y: 4, w: 2, h: 2, c: IVORY, fx: true },
-      { x: 4, y: 7, w: 8, h: 2, c: GOLD },
-      { x: 2, y: 8, w: 2, h: 2, c: PARCH }, { x: 12, y: 8, w: 2, h: 2, c: PARCH },
-      { x: 3, y: 10, w: 10, h: 2, c: IVORY },
-      { x: 5, y: 9, w: 6, h: 2, c: GOLD_HI },
-      { x: 5, y: 12, w: 6, h: 1, c: GOLD_DK },
-      { x: 6, y: 13, w: 4, h: 1, c: WOOD },
-      { x: 4, y: 14, w: 8, h: 1, c: IRON },
-    ],
+    bg: "#1f2e26",
+    bgShape: "#2f473a",
+    ring: "#7ec495",
+    glow: "rgba(126, 196, 149, 0.34)",
+    skin: "#ebd0b5",
+    skinShade: "#cfa988",
+    hair: "#36332f",
+    hairHi: "#545049",
+    coat: "#3e7a5e",
+    coatShade: "#2b5743",
+    lapel: "#d9bc75",
+    shirt: "#f5f0e6",
+    accent: "#ffd278",
+    accentHi: "#fff2c2",
+    hairStyle: "bun",
+    outfit: "robe",
+    prop: "lotus",
+    label: "Contemplative Stoic — Philosophy",
   },
 
-  // Memory Keeper (Meta-Learning) — Illuminated spellbook / grimoire
+  // Polymath Archivist (Meta-Learning) — Warm violet/gold vest & illuminated codex
   "meta-learning": {
-    glow: "rgba(232, 200, 128, 0.35)",
-    label: "Meta-Learning grimoire sprite",
-    pixels: [
-      { x: 2, y: 3, w: 12, h: 10, c: WOOD_DK },
-      { x: 3, y: 4, w: 4, h: 8, c: IVORY },
-      { x: 9, y: 4, w: 4, h: 8, c: PARCH },
-      { x: 7, y: 4, w: 2, h: 9, c: GOLD_DK },
-      // Text lines on left & right pages
-      { x: 4, y: 5, w: 2, h: 1, c: IRON }, { x: 4, y: 7, w: 2, h: 1, c: IRON }, { x: 4, y: 9, w: 2, h: 1, c: EMBER },
-      { x: 10, y: 5, w: 2, h: 1, c: IRON }, { x: 10, y: 7, w: 2, h: 1, c: TEAL }, { x: 10, y: 9, w: 2, h: 1, c: IRON },
-      // Bookmark ribbon
-      { x: 7, y: 11, w: 2, h: 4, c: CRIMSON_HI, fx: true },
-      // Rising spark
-      { x: 7, y: 1, w: 2, h: 2, c: GOLD_HI, fx: true },
-      { x: 5, y: 2, w: 1, h: 1, c: EMBER_HI, fx: true },
-      { x: 10, y: 2, w: 1, h: 1, c: EMBER_HI, fx: true },
-    ],
+    bg: "#2b2236",
+    bgShape: "#423354",
+    ring: "#c292e0",
+    glow: "rgba(194, 146, 224, 0.36)",
+    skin: "#f0c6a6",
+    skinShade: "#d4a27d",
+    hair: "#422b38",
+    hairHi: "#664357",
+    coat: "#6f4a8e",
+    coatShade: "#4f3266",
+    lapel: "#d9b25f",
+    shirt: "#f7f2e8",
+    accent: "#f2cf72",
+    accentHi: "#fff0bd",
+    hairStyle: "bob",
+    outfit: "vest",
+    eyewear: "round",
+    prop: "book",
+    label: "Polymath Archivist — Meta-Learning",
   },
 
-  // Ledger Envoy (Economics) — Stacked antique gold sovereign coins
+  // Incentive Cartographer (Economics) — Burgundy/gold blazer & sovereign scales
   economics: {
-    glow: "rgba(212, 176, 104, 0.36)",
-    label: "Economics gold coins sprite",
-    pixels: [
-      // Tall right coin stack
-      { x: 8, y: 3, w: 6, h: 2, c: GOLD_HI },
-      { x: 8, y: 5, w: 6, h: 1, c: GOLD_DK },
-      { x: 8, y: 6, w: 6, h: 2, c: GOLD },
-      { x: 8, y: 8, w: 6, h: 1, c: GOLD_DK },
-      { x: 8, y: 9, w: 6, h: 2, c: GOLD },
-      { x: 8, y: 11, w: 6, h: 2, c: GOLD_DK },
-      // Short left stack
-      { x: 2, y: 8, w: 6, h: 2, c: GOLD_HI, fx: true },
-      { x: 2, y: 10, w: 6, h: 1, c: GOLD_DK },
-      { x: 2, y: 11, w: 6, h: 2, c: GOLD },
-      // Base gleam
-      { x: 3, y: 13, w: 10, h: 1, c: IRON },
-      { x: 10, y: 2, w: 1, h: 1, c: EMBER_HI, fx: true },
-    ],
+    bg: "#301e24",
+    bgShape: "#4a2e38",
+    ring: "#d49b4f",
+    glow: "rgba(212, 155, 79, 0.36)",
+    skin: "#e3b290",
+    skinShade: "#c7906c",
+    hair: "#2e2426",
+    hairHi: "#4f3e42",
+    coat: "#853243",
+    coatShade: "#5e212e",
+    lapel: "#d9b05c",
+    shirt: "#f7f0e6",
+    accent: "#f2cb6b",
+    accentHi: "#ffefb8",
+    hairStyle: "parted",
+    outfit: "blazer",
+    eyewear: "square",
+    prop: "scales",
+    label: "Incentive Cartographer — Economics",
   },
 
-  // Grand Diplomat (International Relations) — Gilded globe & laurel compass
+  // Grand Strategist (International Relations) — Navy/gold diplomatic coat & globe
   "international-relations": {
-    glow: "rgba(107, 196, 232, 0.34)",
-    label: "International Relations globe sprite",
-    pixels: [
-      { x: 5, y: 2, w: 6, h: 1, c: GOLD },
-      { x: 4, y: 3, w: 8, h: 8, c: "#2a4e6c" },
-      // Continents
-      { x: 5, y: 4, w: 3, h: 2, c: JADE },
-      { x: 6, y: 6, w: 2, h: 2, c: JADE_HI },
-      { x: 9, y: 5, w: 2, h: 3, c: JADE },
-      { x: 8, y: 8, w: 2, h: 2, c: JADE_HI },
-      // Meridian ring
-      { x: 3, y: 4, w: 1, h: 6, c: GOLD },
-      { x: 12, y: 4, w: 1, h: 6, c: GOLD },
-      { x: 4, y: 11, w: 8, h: 1, c: GOLD_DK },
-      // Pedestal
-      { x: 7, y: 12, w: 2, h: 1, c: GOLD },
-      { x: 5, y: 13, w: 6, h: 1, c: GOLD },
-      { x: 4, y: 14, w: 8, h: 1, c: IRON },
-      { x: 11, y: 2, w: 1, h: 1, c: GOLD_HI, fx: true },
-    ],
+    bg: "#1b2438",
+    bgShape: "#2a3857",
+    ring: "#5b9be0",
+    glow: "rgba(91, 155, 224, 0.36)",
+    skin: "#edd0b8",
+    skinShade: "#cfab8e",
+    hair: "#2d282e",
+    hairHi: "#4d454f",
+    coat: "#26467a",
+    coatShade: "#1a3054",
+    lapel: "#d9b05c",
+    shirt: "#f0f4fa",
+    accent: "#60c4f0",
+    accentHi: "#c2eeff",
+    hairStyle: "long",
+    outfit: "captain",
+    prop: "globe",
+    label: "Grand Strategist — International Relations",
   },
 };
 
-const FALLBACK_SPRITE = SPRITES["meta-learning"];
-const sprite = SPRITES[disciplineId] || FALLBACK_SPRITE;
-const bodyPixels = sprite.pixels.filter((p) => !p.fx);
-const fxPixels = sprite.pixels.filter((p) => p.fx);
+const c = CHARACTERS[disciplineId] || CHARACTERS["distributed-systems"];
 ---
 
 <span
   class={`sprite-frame sprite-${size}${animated ? " is-animated" : ""}${className ? ` ${className}` : ""}`}
-  style={`--sprite-glow:${sprite.glow};`}
+  style={`--sprite-glow:${c.glow};`}
   aria-hidden="true"
-  title={sprite.label}
+  title={c.label}
 >
   <svg
-    viewBox="0 0 16 16"
+    viewBox="0 0 120 120"
     class="sprite-svg"
-    shape-rendering="crispEdges"
     xmlns="http://www.w3.org/2000/svg"
   >
+    <!-- Flat-geometric backdrop inspired by 16Personalities archetypes -->
+    <rect x="0" y="0" width="120" height="120" rx="16" fill={c.bg} />
+    <circle cx="60" cy="66" r="46" fill={c.bgShape} opacity="0.88" />
+    <polygon points="10,120 40,86 80,86 110,120" fill={c.bgShape} opacity="0.45" />
+    <circle cx="60" cy="60" r="52" fill="none" stroke={c.ring} stroke-width="1.5" opacity="0.32" />
+
+    <!-- Character figure -->
     <g class="sprite-body">
-      {bodyPixels.map((p) => (
-        <rect x={p.x} y={p.y} width={p.w} height={p.h} fill={p.c} />
-      ))}
+      <!-- Cape back layer for commander/sentinel/quantum archetypes -->
+      {c.outfit === "cape" && (
+        <path
+          d="M 22 120 L 28 74 Q 44 62 60 62 Q 76 62 92 74 L 98 120 Z"
+          fill={c.coatShade}
+        />
+      )}
+
+      <!-- Hair back layer for long hair -->
+      {c.hairStyle === "long" && (
+        <path d="M 38 40 Q 34 62 36 80 L 84 80 Q 86 62 82 40 Z" fill={c.hair} />
+      )}
+      {c.hairStyle === "bun" && (
+        <circle cx="60" cy="19" r="9.5" fill={c.hair} />
+      )}
+
+      <!-- Torso / Structured Outfit -->
+      <path d="M 26 120 L 31 82 Q 36 72 52 69 L 68 69 Q 84 72 89 82 L 94 120 Z" fill={c.coat} />
+      <!-- Dual-tone flat geometric shadow (left-right split like 16p) -->
+      <path d="M 60 69 L 68 69 Q 84 72 89 82 L 94 120 L 60 120 Z" fill={c.coatShade} opacity="0.52" />
+
+      <!-- Shirt / inner vest triangle -->
+      {c.outfit !== "robe" ? (
+        <polygon points="48,70 72,70 60,100" fill={c.shirt} />
+      ) : (
+        <path d="M 46 70 L 60 106 L 74 70 L 68 70 L 60 92 L 52 70 Z" fill={c.lapel} />
+      )}
+
+      <!-- Outfit-specific crisp geometric lapels / sashes -->
+      {c.outfit === "blazer" && (
+        <>
+          <polygon points="46,70 60,100 41,87" fill={c.lapel} />
+          <polygon points="74,70 60,100 79,87" fill={c.lapel} opacity="0.88" />
+          <polygon points="57,74 63,74 62,92 60,97 58,92" fill={c.accent} />
+        </>
+      )}
+      {c.outfit === "cape" && (
+        <>
+          <path d="M 33 76 L 52 69 L 47 88 L 31 86 Z" fill={c.lapel} />
+          <path d="M 87 76 L 68 69 L 73 88 L 89 86 Z" fill={c.lapel} opacity="0.85" />
+          <circle cx="60" cy="80" r="4.5" fill={c.accent} />
+        </>
+      )}
+      {c.outfit === "captain" && (
+        <>
+          <rect x="33" y="74" width="13" height="4" rx="2" fill={c.lapel} />
+          <rect x="74" y="74" width="13" height="4" rx="2" fill={c.lapel} />
+          <path d="M 42 74 L 78 118 L 69 120 L 36 78 Z" fill={c.lapel} opacity="0.9" />
+          <circle cx="52" cy="94" r="2.2" fill={c.accent} />
+          <circle cx="68" cy="94" r="2.2" fill={c.accent} />
+        </>
+      )}
+      {c.outfit === "cleanroom" && (
+        <>
+          <path d="M 44 68 L 76 68 L 72 79 L 48 79 Z" fill={c.lapel} />
+          <line x1="60" y1="79" x2="60" y2="120" stroke={c.lapel} stroke-width="2.5" />
+        </>
+      )}
+      {c.outfit === "vest" && (
+        <>
+          <polygon points="48,70 60,96 42,102 36,80" fill={c.lapel} opacity="0.9" />
+          <polygon points="72,70 60,96 78,102 84,80" fill={c.lapel} opacity="0.72" />
+        </>
+      )}
+
+      <!-- Neck -->
+      <rect x="53" y="61" width="14" height="12" rx="4" fill={c.skinShade} />
+
+      <!-- Ears -->
+      <circle cx="42" cy="48" r="4" fill={c.skinShade} />
+      <circle cx="78" cy="48" r="4" fill={c.skinShade} />
+
+      <!-- Head (clean geometric oval with subtle side shadow) -->
+      <rect x="43" y="28" width="34" height="36" rx="16" fill={c.skin} />
+      <path d="M 60 28 L 61 28 Q 77 28 77 44 L 77 48 Q 77 64 61 64 L 60 64 Z" fill={c.skinShade} opacity="0.3" />
+
+      <!-- Hair top styles -->
+      {c.hairStyle === "commander" && (
+        <path d="M 41 44 Q 40 24 60 21 Q 78 21 79 39 Q 72 29 59 30 Q 49 30 41 44 Z" fill={c.hair} />
+      )}
+      {c.hairStyle === "parted" && (
+        <path d="M 41 46 Q 39 24 58 22 Q 80 22 79 44 Q 71 31 55 31 Q 47 32 41 46 Z" fill={c.hair} />
+      )}
+      {c.hairStyle === "swept" && (
+        <path d="M 40 45 Q 40 22 63 20 Q 82 22 80 41 Q 70 29 53 33 Q 45 36 40 45 Z" fill={c.hair} />
+      )}
+      {c.hairStyle === "bob" && (
+        <path d="M 38 56 Q 36 22 60 21 Q 84 22 82 56 L 76 52 Q 77 32 60 31 Q 43 32 44 52 Z" fill={c.hair} />
+      )}
+      {c.hairStyle === "bun" && (
+        <path d="M 41 45 Q 41 24 60 23 Q 79 24 79 45 Q 70 33 60 33 Q 50 33 41 45 Z" fill={c.hair} />
+      )}
+      {c.hairStyle === "spiky" && (
+        <path d="M 41 44 L 39 30 L 47 26 L 52 19 L 60 25 L 68 18 L 73 26 L 81 30 L 79 44 Q 72 31 60 31 Q 48 31 41 44 Z" fill={c.hair} />
+      )}
+      {c.hairStyle === "short" && (
+        <path d="M 41 43 Q 42 25 60 24 Q 78 25 79 43 Q 73 34 60 34 Q 47 34 41 43 Z" fill={c.hair} />
+      )}
+      {c.hairStyle === "long" && (
+        <path d="M 40 46 Q 40 22 61 21 Q 80 23 80 46 Q 68 29 52 33 Q 44 35 40 46 Z" fill={c.hair} />
+      )}
+      <!-- Crisp hair highlight arc -->
+      <path d="M 48 29 Q 57 25 67 27" fill="none" stroke={c.hairHi} stroke-width="2.6" stroke-linecap="round" opacity="0.85" />
+
+      <!-- Expressive ENTJ-style eyes & confident brows -->
+      <rect x="49.5" y="45" width="4.5" height="4.5" rx="2.2" fill="#1e1b24" />
+      <rect x="66" y="45" width="4.5" height="4.5" rx="2.2" fill="#1e1b24" />
+      <line x1="48" y1="41.5" x2="55.5" y2="42.5" stroke={c.hair} stroke-width="2.2" stroke-linecap="round" />
+      <line x1="64.5" y1="42.5" x2="72" y2="41.5" stroke={c.hair} stroke-width="2.2" stroke-linecap="round" />
+      <!-- Confident subtle smile -->
+      <path d="M 55 55 Q 60 58.5 66 54.5" fill="none" stroke="#8a563c" stroke-width="2" stroke-linecap="round" />
+
+      <!-- Optional distinctive eyewear -->
+      {c.eyewear === "round" && (
+        <g fill="none" stroke={c.accent} stroke-width="2">
+          <circle cx="51.8" cy="47.2" r="5.6" />
+          <circle cx="68.2" cy="47.2" r="5.6" />
+          <line x1="57.4" y1="47.2" x2="62.6" y2="47.2" />
+        </g>
+      )}
+      {c.eyewear === "square" && (
+        <g fill="none" stroke="#1e1b24" stroke-width="2.1">
+          <rect x="46" y="42.5" width="11.5" height="9" rx="2" />
+          <rect x="62.5" y="42.5" width="11.5" height="9" rx="2" />
+          <line x1="57.5" y1="46.5" x2="62.5" y2="46.5" />
+        </g>
+      )}
+      {c.eyewear === "visor" && (
+        <rect x="44" y="42.5" width="32" height="8.5" rx="4" fill={c.accent} opacity="0.62" stroke={c.accentHi} stroke-width="1.3" />
+      )}
+      {c.eyewear === "goggles" && (
+        <g>
+          <rect x="42" y="29" width="36" height="4" rx="2" fill="#3a291a" />
+          <circle cx="52" cy="31" r="6" fill="#2a3542" stroke={c.accent} stroke-width="2" />
+          <circle cx="68" cy="31" r="6" fill="#2a3542" stroke={c.accent} stroke-width="2" />
+          <circle cx="52" cy="31" r="3" fill={c.accentHi} opacity="0.7" />
+          <circle cx="68" cy="31" r="3" fill={c.accentHi} opacity="0.7" />
+        </g>
+      )}
+      {c.eyewear === "monocle" && (
+        <circle cx="68.2" cy="47.2" r="5.8" fill={c.accent} opacity="0.3" stroke={c.accentHi} stroke-width="1.8" />
+      )}
     </g>
+
+    <!-- Signature glowing class prop (right lower corner, animated gently) -->
     <g class="sprite-fx">
-      {fxPixels.map((p) => (
-        <rect x={p.x} y={p.y} width={p.w} height={p.h} fill={p.c} />
-      ))}
+      {c.prop === "atom" && (
+        <g transform="translate(94, 88)">
+          <ellipse rx="14" ry="5.5" fill="none" stroke={c.accent} stroke-width="1.8" transform="rotate(30)" />
+          <ellipse rx="14" ry="5.5" fill="none" stroke={c.accent} stroke-width="1.8" transform="rotate(-30)" />
+          <circle r="3.6" fill={c.accentHi} />
+        </g>
+      )}
+      {c.prop === "chip" && (
+        <g transform="translate(80, 74)">
+          <rect x="0" y="0" width="24" height="24" rx="4" fill="#182036" stroke={c.accent} stroke-width="2" />
+          <rect x="6" y="6" width="12" height="12" rx="2" fill={c.accent} />
+          <rect x="9" y="9" width="6" height="6" fill={c.accentHi} />
+          <line x1="6" y1="-4" x2="6" y2="0" stroke={c.accentHi} stroke-width="2" />
+          <line x1="12" y1="-4" x2="12" y2="0" stroke={c.accentHi} stroke-width="2" />
+          <line x1="18" y1="-4" x2="18" y2="0" stroke={c.accentHi} stroke-width="2" />
+        </g>
+      )}
+      {c.prop === "coil" && (
+        <g transform="translate(84, 70)">
+          <polygon points="12,0 2,16 10,16 6,30 20,12 12,12" fill={c.accentHi} stroke={c.accent} stroke-width="1" />
+        </g>
+      )}
+      {c.prop === "wafer" && (
+        <g transform="translate(92, 86)">
+          <circle r="14" fill="#1c3b42" stroke={c.accent} stroke-width="2" />
+          <rect x="-8" y="-8" width="6" height="6" fill="#4fd1c5" />
+          <rect x="2" y="-8" width="6" height="6" fill={c.accent} />
+          <rect x="-8" y="2" width="6" height="6" fill={c.accent} opacity="0.7" />
+          <rect x="2" y="2" width="6" height="6" fill={c.accentHi} />
+        </g>
+      )}
+      {c.prop === "gear" && (
+        <g transform="translate(92, 88)">
+          <circle r="11" fill={c.accent} />
+          <circle r="5" fill={c.bg} />
+          <rect x="-3" y="-15" width="6" height="6" rx="1" fill={c.accentHi} />
+          <rect x="-3" y="9" width="6" height="6" rx="1" fill={c.accentHi} />
+          <rect x="-15" y="-3" width="6" height="6" rx="1" fill={c.accentHi} />
+          <rect x="9" y="-3" width="6" height="6" rx="1" fill={c.accentHi} />
+        </g>
+      )}
+      {c.prop === "scepter" && (
+        <g transform="translate(93, 62)">
+          <line x1="0" y1="12" x2="0" y2="52" stroke={c.accent} stroke-width="3.2" stroke-linecap="round" />
+          <polygon points="0,-6 11,8 0,20 -11,8" fill={c.accentHi} stroke={c.accent} stroke-width="1.6" />
+          <circle cx="0" cy="7" r="3.6" fill="#9b6ee3" />
+        </g>
+      )}
+      {c.prop === "hypercube" && (
+        <g transform="translate(92, 82)">
+          <polygon points="0,-14 13,-7 13,8 0,15 -13,8 -13,-7" fill="#3a285c" stroke={c.accent} stroke-width="2" />
+          <polygon points="0,-6 6,-3 6,4 0,7 -6,4 -6,-3" fill={c.accentHi} />
+          <line x1="0" y1="-14" x2="0" y2="-6" stroke={c.accent} stroke-width="1.4" />
+          <line x1="13" y1="8" x2="6" y2="4" stroke={c.accent} stroke-width="1.4" />
+          <line x1="-13" y1="8" x2="-6" y2="4" stroke={c.accent} stroke-width="1.4" />
+        </g>
+      )}
+      {c.prop === "shield" && (
+        <g transform="translate(92, 86)">
+          <path d="M 0 -15 L 13 -9 L 11 6 L 0 16 L -11 6 L -13 -9 Z" fill="#2c1d24" stroke={c.accent} stroke-width="2.2" />
+          <polygon points="0,-8 5,0 0,8 -5,0" fill={c.accentHi} />
+        </g>
+      )}
+      {c.prop === "beacon" && (
+        <g transform="translate(92, 86)">
+          <rect x="-10" y="-12" width="20" height="24" rx="3" fill="#182a33" stroke={c.accent} stroke-width="1.8" />
+          <circle cx="0" cy="-5" r="2.6" fill={c.accentHi} />
+          <circle cx="0" cy="3" r="2.6" fill={c.accent} />
+          <rect x="-6" y="7" width="12" height="2" rx="1" fill="#cbd5e1" />
+        </g>
+      )}
+      {c.prop === "bloch" && (
+        <g transform="translate(92, 82)">
+          <circle r="13" fill="none" stroke={c.accent} stroke-width="2" />
+          <ellipse rx="13" ry="4.5" fill="none" stroke={c.accentHi} stroke-width="1.4" />
+          <line x1="0" y1="13" x2="0" y2="-13" stroke={c.accent} stroke-width="1.2" opacity="0.7" />
+          <line x1="0" y1="0" x2="8" y2="-9" stroke="#f2cc68" stroke-width="2.2" stroke-linecap="round" />
+          <circle cx="8" cy="-9" r="2.6" fill={c.accentHi} />
+        </g>
+      )}
+      {c.prop === "chart" && (
+        <g transform="translate(76, 72)">
+          <rect x="0" y="0" width="32" height="26" rx="4" fill="#102822" stroke={c.accent} stroke-width="1.8" />
+          <polyline points="4,20 11,14 17,17 27,6" fill="none" stroke="#5ce0a8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="27" cy="6" r="2.8" fill={c.accentHi} />
+        </g>
+      )}
+      {c.prop === "lotus" && (
+        <g transform="translate(92, 88)">
+          <path d="M 0 -13 Q 7 -4 0 6 Q -7 -4 0 -13 Z" fill={c.accentHi} />
+          <path d="M -13 -2 Q -5 -3 0 8 Q -8 9 -13 -2 Z" fill={c.accent} />
+          <path d="M 13 -2 Q 5 -3 0 8 Q 8 9 13 -2 Z" fill={c.accent} />
+          <circle cx="0" cy="-2" r="2.6" fill="#fffaf0" />
+        </g>
+      )}
+      {c.prop === "book" && (
+        <g transform="translate(91, 88)">
+          <path d="M -15 -8 L 0 -4 L 0 11 L -15 7 Z" fill="#f7f0e2" stroke={c.accent} stroke-width="1.6" />
+          <path d="M 15 -8 L 0 -4 L 0 11 L 15 7 Z" fill="#e8dcc4" stroke={c.accent} stroke-width="1.6" />
+          <circle cx="0" cy="-12" r="3" fill={c.accentHi} />
+        </g>
+      )}
+      {c.prop === "scales" && (
+        <g transform="translate(92, 84)">
+          <line x1="0" y1="-12" x2="0" y2="12" stroke={c.accent} stroke-width="2.2" />
+          <line x1="-13" y1="-7" x2="13" y2="-7" stroke={c.accentHi} stroke-width="2.2" />
+          <path d="M -16 3 L -10 3 L -13 -7 Z" fill={c.accent} />
+          <path d="M 10 1 L 16 1 L 13 -7 Z" fill={c.accentHi} />
+          <rect x="-7" y="11" width="14" height="3" rx="1.5" fill={c.accent} />
+        </g>
+      )}
+      {c.prop === "globe" && (
+        <g transform="translate(92, 86)">
+          <circle r="13" fill="#1e4066" stroke={c.accent} stroke-width="1.8" />
+          <ellipse rx="6" ry="13" fill="none" stroke={c.accentHi} stroke-width="1.3" opacity="0.85" />
+          <line x1="-13" y1="0" x2="13" y2="0" stroke={c.accentHi} stroke-width="1.3" opacity="0.85" />
+          <path d="M -7 -5 L -2 -8 L 3 -3 L -3 1 Z" fill="#5cc48e" opacity="0.85" />
+        </g>
+      )}
     </g>
   </svg>
 </span>

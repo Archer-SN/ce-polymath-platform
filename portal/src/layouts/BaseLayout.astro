@@ -29,14 +29,14 @@ const isDisciplineActive = groups.some((g) => g.disciplines.some((d) => d.id ===
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..500&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
     <script is:inline>
       (() => {
-        const storedTheme = localStorage.getItem("polymath-theme-v3");
-        if (storedTheme === "light") {
-          document.documentElement.setAttribute("data-theme", "light");
+        const storedTheme = localStorage.getItem("polymath-theme-v4");
+        if (storedTheme === "space") {
+          document.documentElement.setAttribute("data-theme", "space");
         }
         const storedSize = localStorage.getItem("polymath-font-size");
         if (storedSize === "lg" || storedSize === "xl") {
@@ -90,9 +90,14 @@ const isDisciplineActive = groups.some((g) => g.disciplines.some((d) => d.id ===
             <button class="font-size-btn" data-size="lg" type="button" title="Large text size">Aa</button>
             <button class="font-size-btn" data-size="xl" type="button" title="Extra large text size">Aa</button>
           </div>
-          <button id="theme-toggle" class="btn" type="button" title="Switch BG3 Obsidian Dark / Illuminated D&amp;D Parchment theme">
-            Parchment
-          </button>
+          <div class="theme-switcher" role="group" aria-label="Portal theme">
+            <button class="theme-switch-btn" data-theme-choice="bonfire" type="button" title="Dark Souls Bonfire &amp; BG3 Fantasy theme">
+              Bonfire
+            </button>
+            <button class="theme-switch-btn" data-theme-choice="space" type="button" title="Deep Space Galaxy, Planets &amp; Spaceships theme">
+              Space
+            </button>
+          </div>
         </div>
       </div>
     </header>
@@ -234,24 +239,27 @@ const isDisciplineActive = groups.some((g) => g.disciplines.some((d) => d.id ===
           }
         });
 
-        // Theme toggle (BG3 Obsidian Dark default <-> Illuminated D&D Parchment)
-        const themeBtn = document.getElementById("theme-toggle");
-        const syncThemeLabel = () => {
-          const isLight = document.documentElement.getAttribute("data-theme") === "light";
-          if (themeBtn) themeBtn.textContent = isLight ? "Obsidian" : "Parchment";
+        // Two-theme switcher (Bonfire Fantasy default <-> Deep Space Galaxy)
+        const themeBtns = Array.from(document.querySelectorAll(".theme-switch-btn"));
+        const syncThemeButtons = () => {
+          const active = document.documentElement.getAttribute("data-theme") === "space" ? "space" : "bonfire";
+          themeBtns.forEach((btn) => {
+            btn.classList.toggle("is-active", btn.getAttribute("data-theme-choice") === active);
+          });
         };
-        syncThemeLabel();
-        themeBtn?.addEventListener("click", () => {
-          const isLight = document.documentElement.getAttribute("data-theme") === "light";
-          if (isLight) {
-            document.documentElement.removeAttribute("data-theme");
-            localStorage.setItem("polymath-theme-v3", "dark");
-          } else {
-            document.documentElement.setAttribute("data-theme", "light");
-            localStorage.setItem("polymath-theme-v3", "light");
-          }
-          syncThemeLabel();
-          window.dispatchEvent(new CustomEvent("polymath:theme-changed"));
+        syncThemeButtons();
+        themeBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const choice = btn.getAttribute("data-theme-choice") === "space" ? "space" : "bonfire";
+            if (choice === "space") {
+              document.documentElement.setAttribute("data-theme", "space");
+            } else {
+              document.documentElement.removeAttribute("data-theme");
+            }
+            localStorage.setItem("polymath-theme-v4", choice);
+            syncThemeButtons();
+            window.dispatchEvent(new CustomEvent("polymath:theme-changed", { detail: { theme: choice } }));
+          });
         });
 
         // Shortform-style Aa font size switcher

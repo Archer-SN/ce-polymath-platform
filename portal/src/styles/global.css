@@ -53,32 +53,37 @@
   --prose-leading: 1.78;
 }
 
-/* Illuminated D&D Parchment (Light Toggle) */
-[data-theme="light"] {
-  --paper: #f6f1e6;
-  --paper-subtle: #ede4d2;
-  --paper-hover: #e5dac3;
-  --paper-elevated: #fbf8f1;
+/* Deep Space Galaxy, Planets & Spaceships (Second Theme) */
+[data-theme="space"] {
+  --paper: #070a14;
+  --paper-subtle: #0e1426;
+  --paper-hover: #16203c;
+  --paper-elevated: #111930;
 
-  --ink: #1f1a14;
-  --ink-secondary: #463c2f;
-  --ink-muted: #6c5f4d;
+  --ink: #e9effc;
+  --ink-secondary: #becbe6;
+  --ink-muted: #8495ba;
 
-  --rule: #ddd2bc;
-  --rule-strong: #c2b08f;
+  --rule: #1e2a4a;
+  --rule-strong: #324574;
 
-  --gold: #967028;
-  --gold-bright: #75551a;
-  --gold-soft: rgba(150, 112, 40, 0.11);
-  --gold-rule: rgba(150, 112, 40, 0.42);
+  /* Starlight cyan (replaces antique gold accents) */
+  --gold: #7dd3fc;
+  --gold-bright: #bae6fd;
+  --gold-soft: rgba(125, 211, 252, 0.14);
+  --gold-rule: rgba(125, 211, 252, 0.4);
 
-  --accent: #9c3d22;
-  --accent-hover: #7c2d17;
-  --accent-soft: rgba(156, 61, 34, 0.09);
-  --accent-rule: rgba(156, 61, 34, 0.42);
+  /* Cosmic violet accent */
+  --accent: #a78bfa;
+  --accent-hover: #c4b5fd;
+  --accent-soft: rgba(167, 139, 250, 0.16);
+  --accent-rule: rgba(167, 139, 250, 0.48);
 
-  --done: #286646;
-  --done-soft: rgba(40, 102, 70, 0.1);
+  /* Emerald telemetry completion */
+  --done: #34d399;
+  --done-soft: rgba(52, 211, 153, 0.15);
+
+  --font-display: "Space Grotesk", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 *,
@@ -305,8 +310,8 @@ pre code {
   z-index: 60;
 }
 
-[data-theme="light"] .nav-popover {
-  box-shadow: 0 18px 44px rgba(31, 26, 20, 0.14);
+[data-theme="space"] .nav-popover {
+  box-shadow: 0 22px 58px rgba(4, 7, 18, 0.72), 0 0 24px rgba(125, 211, 252, 0.08);
 }
 
 @media (max-width: 680px) {
@@ -403,6 +408,40 @@ pre code {
   font-size: 1.2rem;
 }
 
+/* Two-theme segmented switcher (Bonfire Fantasy / Deep Space) */
+.theme-switcher {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--gold-rule);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--paper-subtle);
+}
+
+.theme-switch-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: var(--meta-size);
+  font-weight: 500;
+  padding: 0.34rem 0.72rem;
+  cursor: pointer;
+  line-height: 1.2;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.theme-switch-btn:hover {
+  color: var(--ink);
+  background: var(--paper-hover);
+}
+
+.theme-switch-btn.is-active {
+  background: var(--gold-soft);
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -441,12 +480,12 @@ pre code {
   color: #110f0d;
 }
 
-[data-theme="light"] .btn-primary {
-  color: #fbf8f1;
+[data-theme="space"] .btn-primary {
+  color: #070a14;
 }
 
-[data-theme="light"] .btn-primary:hover {
-  color: #fbf8f1;
+[data-theme="space"] .btn-primary:hover {
+  color: #070a14;
 }
 
 /* ==========================================================================
@@ -1653,8 +1692,8 @@ pre code {
   font-weight: 600;
 }
 
-[data-theme="light"] .filter-chip.is-active {
-  color: #fbf8f1;
+[data-theme="space"] .filter-chip.is-active {
+  color: #070a14;
 }
 
 .constellation-frame {
@@ -2455,10 +2494,30 @@ pre code {
     inset 0 0 0 1px rgba(231, 201, 128, 0.14);
 }
 
-[data-theme="light"] .bonfire-hero {
+[data-theme="space"] .bonfire-hero {
+  background: #070a14;
   box-shadow:
-    0 18px 46px rgba(31, 26, 20, 0.22),
-    inset 0 0 0 1px rgba(231, 201, 128, 0.24);
+    0 24px 64px rgba(2, 5, 14, 0.75),
+    0 0 36px rgba(125, 211, 252, 0.12),
+    inset 0 0 0 1px rgba(125, 211, 252, 0.16);
+}
+
+.hero-bg-bonfire {
+  opacity: 1;
+  transition: opacity 420ms ease;
+}
+
+.hero-bg-space {
+  opacity: 0;
+  transition: opacity 420ms ease;
+}
+
+[data-theme="space"] .hero-bg-bonfire {
+  opacity: 0;
+}
+
+[data-theme="space"] .hero-bg-space {
+  opacity: 1;
 }
 
 .bonfire-bg {
@@ -2490,6 +2549,23 @@ pre code {
       rgba(17, 15, 13, 0.45) 100%
     );
   pointer-events: none;
+}
+
+[data-theme="space"] .bonfire-scrim {
+  background:
+    linear-gradient(
+      95deg,
+      rgba(7, 10, 20, 0.94) 0%,
+      rgba(7, 10, 20, 0.82) 38%,
+      rgba(7, 10, 20, 0.36) 66%,
+      rgba(7, 10, 20, 0.14) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(7, 10, 20, 0.38) 0%,
+      rgba(7, 10, 20, 0) 26%,
+      rgba(7, 10, 20, 0.5) 100%
+    );
 }
 
 .bonfire-canvas {
@@ -2752,86 +2828,183 @@ pre code {
   border-left-color: var(--gold);
 }
 
-/* Animated Pixel-Art RPG Class Sprites */
+[data-theme="space"] .bonfire-eyebrow {
+  color: #bae6fd;
+}
+
+[data-theme="space"] .bonfire-diamond {
+  color: #a78bfa;
+}
+
+[data-theme="space"] .bonfire-title {
+  color: #f1f6ff;
+  text-shadow: 0 4px 28px rgba(4, 7, 18, 0.85), 0 0 38px rgba(125, 211, 252, 0.28);
+}
+
+[data-theme="space"] .bonfire-lead {
+  color: #cbd8f0;
+}
+
+[data-theme="space"] .btn-ember {
+  background: linear-gradient(135deg, #7c3aed 0%, #2563eb 55%, #0ea5e9 100%);
+  color: #f4f9ff;
+  border-color: #7dd3fc;
+  box-shadow: 0 6px 24px rgba(56, 189, 248, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+[data-theme="space"] .btn-ember:hover {
+  box-shadow: 0 10px 30px rgba(125, 211, 252, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+[data-theme="space"] .btn-gilded {
+  background: rgba(7, 10, 20, 0.68);
+  color: #bae6fd;
+  border-color: rgba(125, 211, 252, 0.54);
+}
+
+[data-theme="space"] .btn-gilded:hover {
+  background: rgba(125, 211, 252, 0.14);
+  border-color: #e0f2fe;
+  color: #f0f9ff;
+}
+
+[data-theme="space"] .bonfire-progress-strip {
+  border-top-color: rgba(125, 211, 252, 0.28);
+}
+
+[data-theme="space"] .hero-level-badge {
+  color: #bae6fd;
+}
+
+[data-theme="space"] .bonfire-progress-track {
+  background: rgba(125, 211, 252, 0.12);
+  border-color: rgba(125, 211, 252, 0.26);
+}
+
+[data-theme="space"] .bonfire-progress-fill {
+  background: linear-gradient(90deg, #38bdf8 0%, #a78bfa 100%);
+  box-shadow: 0 0 14px rgba(125, 211, 252, 0.6);
+}
+
+[data-theme="space"] .bonfire-lit-banner {
+  background: radial-gradient(circle at center, rgba(7, 10, 20, 0.88) 0%, rgba(7, 10, 20, 0.64) 60%, rgba(7, 10, 20, 0.42) 100%);
+}
+
+[data-theme="space"] .bonfire-lit-rule {
+  background: linear-gradient(90deg, transparent 0%, #7dd3fc 50%, transparent 100%);
+}
+
+[data-theme="space"] .bonfire-lit-text {
+  color: #e0f2fe;
+  text-shadow:
+    0 0 28px rgba(56, 189, 248, 0.78),
+    0 0 64px rgba(167, 139, 250, 0.52),
+    0 4px 18px rgba(0, 0, 0, 0.95);
+}
+
+[data-theme="space"] .constellation-frame,
+[data-theme="space"] .char-sheet {
+  background-image:
+    radial-gradient(1px 1px at 14% 22%, rgba(226, 238, 255, 0.35), transparent 60%),
+    radial-gradient(1px 1px at 38% 74%, rgba(125, 211, 252, 0.3), transparent 60%),
+    radial-gradient(1.5px 1.5px at 66% 18%, rgba(167, 139, 250, 0.28), transparent 60%),
+    radial-gradient(1px 1px at 84% 62%, rgba(226, 238, 255, 0.28), transparent 60%),
+    radial-gradient(1px 1px at 26% 48%, rgba(125, 211, 252, 0.24), transparent 60%),
+    radial-gradient(1.2px 1.2px at 92% 28%, rgba(167, 139, 250, 0.28), transparent 60%);
+}
+
+[data-theme="space"] .rpg-toast {
+  background: linear-gradient(180deg, rgba(16, 24, 46, 0.96) 0%, rgba(8, 12, 26, 0.97) 100%);
+  border-color: #7dd3fc;
+  border-left-color: #a78bfa;
+  color: #e9effc;
+  box-shadow: 0 14px 36px rgba(2, 5, 14, 0.72), 0 0 22px rgba(125, 211, 252, 0.18);
+}
+
+[data-theme="space"] .rpg-toast.is-level-up {
+  border-color: #bae6fd;
+  border-left-color: #bae6fd;
+  box-shadow: 0 16px 42px rgba(2, 5, 14, 0.8), 0 0 28px rgba(167, 139, 250, 0.44);
+}
+
+[data-theme="space"] .rpg-toast-kicker {
+  color: #7dd3fc;
+}
+
+/* 16Personalities-Inspired Vector Character Portraits */
 .sprite-frame {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  border-radius: 9px;
+  border-radius: 12px;
   background:
     radial-gradient(circle at 50% 45%, var(--sprite-glow, rgba(201, 164, 92, 0.25)) 0%, transparent 72%),
     var(--paper-subtle);
-  border: 1px solid var(--gold-rule);
-  box-shadow: inset 0 1px 0 rgba(255, 236, 186, 0.14), 0 4px 14px rgba(0, 0, 0, 0.28);
-  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
-}
-
-[data-theme="light"] .sprite-frame {
-  background:
-    radial-gradient(circle at 50% 45%, var(--sprite-glow, rgba(150, 112, 40, 0.2)) 0%, transparent 72%),
-    #211b15;
-  border-color: var(--gold);
+  border: 1.5px solid var(--gold-rule);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 6px 18px rgba(0, 0, 0, 0.32);
+  overflow: hidden;
+  transition: transform 200ms ease, border-color 180ms ease, box-shadow 200ms ease;
 }
 
 .sprite-sm {
-  width: 44px;
-  height: 44px;
-  padding: 5px;
+  width: 52px;
+  height: 52px;
+  padding: 3px;
 }
 
 .sprite-md {
-  width: 58px;
-  height: 58px;
-  padding: 7px;
+  width: 68px;
+  height: 68px;
+  padding: 4px;
+  border-radius: 14px;
 }
 
 .sprite-lg {
-  width: 84px;
-  height: 84px;
-  padding: 10px;
-  border-radius: 12px;
+  width: 104px;
+  height: 104px;
+  padding: 6px;
+  border-radius: 18px;
 }
 
 .sprite-svg {
   width: 100%;
   height: 100%;
   display: block;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
 }
 
 .sprite-frame.is-animated .sprite-body {
-  animation: sprite-bob 2.2s steps(2, end) infinite;
+  animation: sprite-float 3.4s ease-in-out infinite;
+  transform-origin: center bottom;
 }
 
 .sprite-frame.is-animated .sprite-fx {
-  animation: sprite-glow 2.4s ease-in-out infinite;
+  animation: sprite-glow 2.6s ease-in-out infinite;
 }
 
 .library-entry:hover .sprite-frame,
 .rpg-class-card:hover .sprite-frame,
 .sprite-frame:hover {
-  transform: translateY(-3px);
+  transform: translateY(-3px) scale(1.03);
   border-color: var(--gold-bright);
   box-shadow:
-    inset 0 1px 0 rgba(255, 236, 186, 0.24),
-    0 8px 20px rgba(0, 0, 0, 0.35),
-    0 0 16px var(--sprite-glow, rgba(201, 164, 92, 0.38));
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 10px 24px rgba(0, 0, 0, 0.38),
+    0 0 18px var(--sprite-glow, rgba(201, 164, 92, 0.42));
 }
 
-@keyframes sprite-bob {
+@keyframes sprite-float {
   0%, 100% {
     transform: translateY(0px);
   }
   50% {
-    transform: translateY(-1px);
+    transform: translateY(-2.5px);
   }
 }
 
 @keyframes sprite-glow {
   0%, 100% {
-    opacity: 0.72;
+    opacity: 0.82;
   }
   50% {
     opacity: 1;
@@ -2980,7 +3153,24 @@ pre code {
   .sprite-frame {
     transition: none !important;
   }
-  .bonfire-canvas {
+  [data-theme="space"] .bonfire-scrim {
+  background:
+    linear-gradient(
+      95deg,
+      rgba(7, 10, 20, 0.94) 0%,
+      rgba(7, 10, 20, 0.82) 38%,
+      rgba(7, 10, 20, 0.36) 66%,
+      rgba(7, 10, 20, 0.14) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(7, 10, 20, 0.38) 0%,
+      rgba(7, 10, 20, 0) 26%,
+      rgba(7, 10, 20, 0.5) 100%
+    );
+}
+
+.bonfire-canvas {
     display: none;
   }
 }
