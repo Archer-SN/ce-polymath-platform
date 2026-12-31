@@ -1,0 +1,878 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ClassSprite from "../components/ClassSprite.astro";
+import { getGroupedDisciplines } from "../lib/curriculum";
+import { buildAppendixData } from "../lib/appendix";
+import { renderInlineMath } from "../lib/math";
+
+const groups = getGroupedDisciplines();
+const {
+  bookBuckets,
+  ankiBuckets,
+  ankiGapBuckets,
+  courseBuckets,
+  paperBuckets,
+  labBuckets,
+  capstoneBuckets,
+  counts,
+} = buildAppendixData();
+
+const TIER_LABELS: Record<string, string> = {
+  intuitive: "Intuitive",
+  standard: "Standard",
+  advanced: "Advanced",
+  primary: "Primary text",
+};
+
+const LAB_KIND_LABELS: Record<string, string> = {
+  coding: "Coding Lab",
+  hardware: "Hardware / RTL Lab",
+  simulation: "Simulation Lab",
+  infrastructure: "Infrastructure Lab",
+  "applied-inquiry": "Applied Inquiry Lab",
+};
+
+const ANKI_SOURCE_LABELS: Record<string, string> = {
+  ankiweb: "AnkiWeb",
+  github: "GitHub",
+  university: "University",
+  reddit: "Reddit",
+  hn: "HN",
+  community: "Community",
+};
+
+const ANKI_ACCESS_LABELS: Record<string, string> = {
+  free: "Free",
+  open: "Open License",
+};
+
+function makeSearchBlob(parts: Array<string | number | undefined>): string {
+  return parts
+    .filter((p) => p !== undefined && p !== null && String(p).trim().length > 0)
+    .join(" ")
+    .toLowerCase();
+}
+---
+
+<BaseLayout
+  title="Resource Appendix"
+  description="Master compendium of every textbook, verified Anki deck, university course, landmark paper, hands-on lab, and capstone across all 15 disciplines."
+  activeNav="appendix"
+>
+  <div class="container">
+    <section class="discipline-masthead">
+      <span class="eyebrow">
+        Master Codex · {counts.totalDisciplines} Disciplines · {counts.totalUniqueResources} Unique Curated Resources
+      </span>
+      <h1>The Polymath Appendix</h1>
+      <p class="discipline-summary">
+        Every primary resource across all {counts.totalModules} modules, deduplicated and organized by medium:
+        textbooks and primary texts, community-verified Anki decks (plus explicit gaps), university courses,
+        foundational papers, hands-on verification labs, and end-to-end capstones.
+      </p>
+
+      <div class="appendix-summary-grid no-print" role="group" aria-label="Jump to appendix category">
+        <button type="button" class="appendix-stat-tile is-active" data-jump-tab="books">
+          <span class="appendix-stat-val">{counts.books}</span>
+          <span class="appendix-stat-lbl">Textbooks</span>
+          <span class="appendix-stat-sub">{counts.bookRefs} syllabus refs</span>
+        </button>
+        <button type="button" class="appendix-stat-tile" data-jump-tab="anki">
+          <span class="appendix-stat-val">{counts.ankiDecks}</span>
+          <span class="appendix-stat-lbl">Anki Decks</span>
+          <span class="appendix-stat-sub">{counts.ankiTotalCards.toLocaleString("en-US")}+ cards · {counts.ankiCoveredModules} mod</span>
+        </button>
+        <button type="button" class="appendix-stat-tile" data-jump-tab="courses">
+          <span class="appendix-stat-val">{counts.courses}</span>
+          <span class="appendix-stat-lbl">Courses</span>
+          <span class="appendix-stat-sub">{counts.courseRefs} syllabus refs</span>
+        </button>
+        <button type="button" class="appendix-stat-tile" data-jump-tab="papers">
+          <span class="appendix-stat-val">{counts.papers}</span>
+          <span class="appendix-stat-lbl">Papers</span>
+          <span class="appendix-stat-sub">{counts.paperRefs} syllabus refs</span>
+        </button>
+        <button type="button" class="appendix-stat-tile" data-jump-tab="labs">
+          <span class="appendix-stat-val">{counts.labs}</span>
+          <span class="appendix-stat-lbl">Hands-On Labs</span>
+          <span class="appendix-stat-sub">Live completion sync</span>
+        </button>
+        <button type="button" class="appendix-stat-tile" data-jump-tab="capstones">
+          <span class="appendix-stat-val">{counts.capstones}</span>
+          <span class="appendix-stat-lbl">Capstones</span>
+          <span class="appendix-stat-sub">Live prereq readiness</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Category Tabs & Filter Toolbar -->
+    <div id="appendix-controls" class="appendix-controls no-print" style="scroll-margin-top:80px;">
+      <div class="editorial-tabs appendix-tabs" role="tablist" aria-label="Resource categories">
+        <button type="button" class="editorial-tab is-active" role="tab" data-app-tab="books">
+          Textbooks ({counts.books})
+        </button>
+        <button type="button" class="editorial-tab" role="tab" data-app-tab="anki">
+          Anki Decks ({counts.ankiDecks})
+        </button>
+        <button type="button" class="editorial-tab" role="tab" data-app-tab="courses">
+          Courses ({counts.courses})
+        </button>
+        <button type="button" class="editorial-tab" role="tab" data-app-tab="papers">
+          Papers ({counts.papers})
+        </button>
+        <button type="button" class="editorial-tab" role="tab" data-app-tab="labs">
+          Labs ({counts.labs})
+        </button>
+        <button type="button" class="editorial-tab" role="tab" data-app-tab="capstones">
+          Capstones ({counts.capstones})
+        </button>
+        <button type="button" class="editorial-tab" role="tab" data-app-tab="all">
+          All Combined
+        </button>
+      </div>
+
+      <div class="appendix-filter-bar">
+        <div class="appendix-filter-row">
+          <input
+            id="appendix-search"
+            type="search"
+            class="appendix-search"
+            placeholder="Filter by title, author, institution, module code, or stack…"
+            aria-label="Filter appendix resources"
+          />
+          <select id="appendix-discipline" class="appendix-select" aria-label="Filter by discipline">
+            <option value="all">All {counts.totalDisciplines} Disciplines</option>
+            {groups.map((group) => (
+              <optgroup label={group.title}>
+                {group.disciplines.map((d) => (
+                  <option value={d.id}>{d.title}</option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+        </div>
+
+        <div class="appendix-subfilters" data-subfilter-group="books">
+          <span class="appendix-subfilter-label">Tier:</span>
+          <button type="button" class="filter-chip is-active" data-subfilter-val="all">All Tiers</button>
+          <button type="button" class="filter-chip" data-subfilter-val="intuitive">Intuitive</button>
+          <button type="button" class="filter-chip" data-subfilter-val="standard">Standard</button>
+          <button type="button" class="filter-chip" data-subfilter-val="advanced">Advanced</button>
+          <button type="button" class="filter-chip" data-subfilter-val="primary">Primary text</button>
+        </div>
+
+        <div class="appendix-subfilters" data-subfilter-group="anki" hidden>
+          <span class="appendix-subfilter-label">Source:</span>
+          <button type="button" class="filter-chip is-active" data-subfilter-val="all">All Sources</button>
+          <button type="button" class="filter-chip" data-subfilter-val="ankiweb">AnkiWeb</button>
+          <button type="button" class="filter-chip" data-subfilter-val="github">GitHub</button>
+        </div>
+
+        <div class="appendix-subfilters" data-subfilter-group="labs" hidden>
+          <span class="appendix-subfilter-label">Kind:</span>
+          <button type="button" class="filter-chip is-active" data-subfilter-val="all">All Kinds</button>
+          <button type="button" class="filter-chip" data-subfilter-val="coding">Coding</button>
+          <button type="button" class="filter-chip" data-subfilter-val="simulation">Simulation</button>
+          <button type="button" class="filter-chip" data-subfilter-val="applied-inquiry">Applied Inquiry</button>
+          <button type="button" class="filter-chip" data-subfilter-val="hardware">Hardware / RTL</button>
+          <button type="button" class="filter-chip" data-subfilter-val="infrastructure">Infrastructure</button>
+        </div>
+
+        <div class="appendix-meta-row">
+          <span id="appendix-match-count">Showing {counts.books} of {counts.books} textbooks</span>
+          <button id="appendix-reset" class="btn" type="button">Reset Filters</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 1: Textbooks & Primary Texts -->
+    <section class="appendix-section is-active" data-appendix-section="books">
+      <div class="editorial-group-head">
+        <div>
+          <h2>Textbooks &amp; Primary Texts</h2>
+          <p>Deduplicated canon grouped by primary discipline — {counts.books} unique books across {counts.bookRefs} syllabus placements</p>
+        </div>
+        <span class="editorial-group-count">{counts.books} unique</span>
+      </div>
+
+      {bookBuckets.map((bucket) => (
+        <div class="appendix-disc-group" data-disc-group={bucket.disciplineId}>
+          <div class="appendix-disc-head">
+            <ClassSprite disciplineId={bucket.disciplineId} size="sm" animated={false} />
+            <a href={`/disciplines/${bucket.disciplineId}/`} class="appendix-disc-title">
+              {bucket.disciplineTitle}
+            </a>
+            <span class="appendix-disc-count" data-disc-count>{bucket.items.length}</span>
+          </div>
+          <ul class="appendix-list">
+            {bucket.items.map((book) => (
+              <li
+                class="appendix-item"
+                data-disciplines={book.disciplineIds.join(",")}
+                data-subfilter={book.tiers.join(",")}
+                data-search={makeSearchBlob([
+                  book.title,
+                  book.author,
+                  book.editionOrYear,
+                  book.note,
+                  book.tiers.join(" "),
+                  ...book.modules.flatMap((m) => [m.moduleCode, m.moduleTitle, m.disciplineTitle]),
+                ])}
+              >
+                <div class="appendix-item-top">
+                  <div class="appendix-item-title-wrap">
+                    <div class="appendix-tier-row">
+                      {book.tiers.map((tier) => (
+                        <span class={`appendix-tier-pill appendix-tier-${tier}`}>
+                          {TIER_LABELS[tier] ?? tier}
+                        </span>
+                      ))}
+                    </div>
+                    {book.url ? (
+                      <a
+                        href={book.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="bib-title"
+                        set:html={renderInlineMath(book.title)}
+                      />
+                    ) : (
+                      <span class="bib-title" set:html={renderInlineMath(book.title)} />
+                    )}
+                  </div>
+                </div>
+                <div class="bib-meta">
+                  {book.author}{book.editionOrYear ? ` (${book.editionOrYear})` : ""}
+                </div>
+                {book.note && <div class="bib-note" set:html={renderInlineMath(book.note)} />}
+                <div class="appendix-backlinks">
+                  {book.modules.map((m) => (
+                    <a
+                      href={`/disciplines/${m.disciplineId}/#${m.moduleId}`}
+                      class="bridge-tag"
+                      title={`${m.disciplineTitle}: ${m.moduleTitle}`}
+                    >
+                      {m.moduleCode}
+                    </a>
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+
+    <!-- Section 2: Spaced Repetition (Anki Decks + Gaps) -->
+    <section class="appendix-section" data-appendix-section="anki">
+      <div class="editorial-group-head">
+        <div>
+          <h2>Verified Anki Decks</h2>
+          <p>
+            {counts.ankiDecks} unique community-approved decks ({counts.ankiDeckRefs} placements ·{" "}
+            {counts.ankiTotalCards.toLocaleString("en-US")}+ cataloged cards) covering {counts.ankiCoveredModules} of {counts.totalModules} modules.
+            See also <a href="https://github.com/Archer-SN/ce-polymath-platform/blob/main/docs/anki-decks.md" target="_blank" rel="noopener noreferrer">docs/anki-decks.md</a>.
+          </p>
+        </div>
+        <span class="editorial-group-count">{counts.ankiDecks} decks</span>
+      </div>
+
+      {ankiBuckets.map((bucket) => (
+        <div class="appendix-disc-group" data-disc-group={bucket.disciplineId}>
+          <div class="appendix-disc-head">
+            <ClassSprite disciplineId={bucket.disciplineId} size="sm" animated={false} />
+            <a href={`/disciplines/${bucket.disciplineId}/`} class="appendix-disc-title">
+              {bucket.disciplineTitle}
+            </a>
+            <span class="appendix-disc-count" data-disc-count>{bucket.items.length}</span>
+          </div>
+          <ul class="appendix-list">
+            {bucket.items.map((deck) => (
+              <li
+                class="appendix-item"
+                data-disciplines={deck.disciplineIds.join(",")}
+                data-subfilter={deck.source}
+                data-search={makeSearchBlob([
+                  deck.title,
+                  deck.source,
+                  deck.evidence,
+                  deck.note,
+                  ...deck.modules.flatMap((m) => [m.moduleCode, m.moduleTitle, m.disciplineTitle]),
+                ])}
+              >
+                <div class="anki-deck-head">
+                  <a href={deck.url} target="_blank" rel="noopener noreferrer" class="bib-title">
+                    {deck.title}
+                  </a>
+                  <span class="anki-badge anki-badge-free">
+                    {ANKI_ACCESS_LABELS[deck.access] ?? deck.access} · {ANKI_SOURCE_LABELS[deck.source] ?? deck.source}
+                  </span>
+                  {deck.cardCount !== undefined && (
+                    <span class="anki-card-count">{deck.cardCount.toLocaleString("en-US")} cards</span>
+                  )}
+                </div>
+                <div class="bib-meta anki-evidence">
+                  Approval: {deck.evidence}
+                  {deck.evidenceUrl && (
+                    <>
+                      {" "}
+                      (
+                      <a href={deck.evidenceUrl} target="_blank" rel="noopener noreferrer">
+                        Source thread
+                      </a>
+                      )
+                    </>
+                  )}
+                </div>
+                {deck.note && <div class="bib-note">{deck.note}</div>}
+                <div class="appendix-backlinks">
+                  {deck.modules.map((m) => (
+                    <a
+                      href={`/disciplines/${m.disciplineId}/#${m.moduleId}`}
+                      class="bridge-tag"
+                      title={`${m.disciplineTitle}: ${m.moduleTitle}`}
+                    >
+                      {m.moduleCode}
+                    </a>
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+
+      <!-- Explicit Anki Gaps Ledger -->
+      <details class="tool-accordion appendix-gaps-details" id="anki-gaps-details">
+        <summary>
+          <span>Modules Without Verified Anki Decks ({counts.ankiGapModules} explicit gaps)</span>
+          <span style="font-family:var(--font-sans);font-size:var(--meta-size);color:var(--ink-muted);">▾</span>
+        </summary>
+        <div class="appendix-gaps-body">
+          <p class="bib-note" style="margin-top:0;margin-bottom:1.25rem;">
+            These specialized modules were audited against AnkiWeb, GitHub, Reddit, and university repositories; no
+            high-quality, community-approved deck currently meets the verification bar.
+          </p>
+          {ankiGapBuckets.map((bucket) => (
+            <div class="appendix-gap-group" data-gap-disc={bucket.disciplineId}>
+              <h3 class="appendix-gap-heading">
+                <a href={`/disciplines/${bucket.disciplineId}/`}>{bucket.disciplineTitle}</a>
+                <span class="appendix-disc-count" data-gap-count>{bucket.items.length}</span>
+              </h3>
+              <ul class="appendix-gap-list">
+                {bucket.items.map((gap) => (
+                  <li
+                    class="appendix-gap-item"
+                    data-disciplines={gap.disciplineId}
+                    data-search={makeSearchBlob([
+                      gap.moduleCode,
+                      gap.moduleTitle,
+                      gap.disciplineTitle,
+                      gap.gapReason,
+                    ])}
+                  >
+                    <a
+                      href={`/disciplines/${gap.disciplineId}/#${gap.moduleId}`}
+                      class="bridge-tag"
+                    >
+                      {gap.moduleCode}
+                    </a>
+                    <div class="appendix-gap-copy">
+                      <a
+                        href={`/disciplines/${gap.disciplineId}/#${gap.moduleId}`}
+                        class="appendix-gap-mod-title"
+                        set:html={renderInlineMath(gap.moduleTitle)}
+                      />
+                      <span class="appendix-gap-text">{gap.gapReason}</span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </details>
+    </section>
+
+    <!-- Section 3: University Courses -->
+    <section class="appendix-section" data-appendix-section="courses">
+      <div class="editorial-group-head">
+        <div>
+          <h2>University Courses</h2>
+          <p>Open-access lecture series and syllabi — {counts.courses} unique courses across {counts.courseRefs} syllabus placements</p>
+        </div>
+        <span class="editorial-group-count">{counts.courses} unique</span>
+      </div>
+
+      {courseBuckets.map((bucket) => (
+        <div class="appendix-disc-group" data-disc-group={bucket.disciplineId}>
+          <div class="appendix-disc-head">
+            <ClassSprite disciplineId={bucket.disciplineId} size="sm" animated={false} />
+            <a href={`/disciplines/${bucket.disciplineId}/`} class="appendix-disc-title">
+              {bucket.disciplineTitle}
+            </a>
+            <span class="appendix-disc-count" data-disc-count>{bucket.items.length}</span>
+          </div>
+          <ul class="appendix-list">
+            {bucket.items.map((course) => (
+              <li
+                class="appendix-item"
+                data-disciplines={course.disciplineIds.join(",")}
+                data-subfilter="all"
+                data-search={makeSearchBlob([
+                  course.title,
+                  course.institution,
+                  course.instructor,
+                  course.note,
+                  ...course.modules.flatMap((m) => [m.moduleCode, m.moduleTitle, m.disciplineTitle]),
+                ])}
+              >
+                <a
+                  href={course.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="bib-title"
+                  set:html={renderInlineMath(course.title)}
+                />
+                <div class="bib-meta">
+                  {course.institution}{course.instructor ? ` — ${course.instructor}` : ""}
+                </div>
+                {course.note && <div class="bib-note" set:html={renderInlineMath(course.note)} />}
+                <div class="appendix-backlinks">
+                  {course.modules.map((m) => (
+                    <a
+                      href={`/disciplines/${m.disciplineId}/#${m.moduleId}`}
+                      class="bridge-tag"
+                      title={`${m.disciplineTitle}: ${m.moduleTitle}`}
+                    >
+                      {m.moduleCode}
+                    </a>
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+
+    <!-- Section 4: Foundational Papers -->
+    <section class="appendix-section" data-appendix-section="papers">
+      <div class="editorial-group-head">
+        <div>
+          <h2>Foundational Papers</h2>
+          <p>Landmark publications and RFCs — {counts.papers} unique papers across {counts.paperRefs} syllabus placements</p>
+        </div>
+        <span class="editorial-group-count">{counts.papers} unique</span>
+      </div>
+
+      {paperBuckets.map((bucket) => (
+        <div class="appendix-disc-group" data-disc-group={bucket.disciplineId}>
+          <div class="appendix-disc-head">
+            <ClassSprite disciplineId={bucket.disciplineId} size="sm" animated={false} />
+            <a href={`/disciplines/${bucket.disciplineId}/`} class="appendix-disc-title">
+              {bucket.disciplineTitle}
+            </a>
+            <span class="appendix-disc-count" data-disc-count>{bucket.items.length}</span>
+          </div>
+          <ul class="appendix-list">
+            {bucket.items.map((paper) => (
+              <li
+                class="appendix-item"
+                data-disciplines={paper.disciplineIds.join(",")}
+                data-subfilter="all"
+                data-search={makeSearchBlob([
+                  paper.title,
+                  paper.authors,
+                  paper.year,
+                  paper.venue,
+                  paper.note,
+                  ...paper.modules.flatMap((m) => [m.moduleCode, m.moduleTitle, m.disciplineTitle]),
+                ])}
+              >
+                <a
+                  href={paper.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="bib-title"
+                  set:html={renderInlineMath(paper.title)}
+                />
+                <div class="bib-meta">
+                  {paper.authors} ({paper.year}{paper.venue ? `, ${paper.venue}` : ""})
+                </div>
+                {paper.note && <div class="bib-note" set:html={renderInlineMath(paper.note)} />}
+                <div class="appendix-backlinks">
+                  {paper.modules.map((m) => (
+                    <a
+                      href={`/disciplines/${m.disciplineId}/#${m.moduleId}`}
+                      class="bridge-tag"
+                      title={`${m.disciplineTitle}: ${m.moduleTitle}`}
+                    >
+                      {m.moduleCode}
+                    </a>
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+
+    <!-- Section 5: Hands-On Labs -->
+    <section class="appendix-section" data-appendix-section="labs">
+      <div class="editorial-group-head">
+        <div>
+          <h2>Hands-On Verification Labs</h2>
+          <p>All {counts.labs} practical coding, simulation, hardware, infrastructure, and inquiry labs — checkboxes sync directly with your XP</p>
+        </div>
+        <span class="editorial-group-count">{counts.labs} labs</span>
+      </div>
+
+      {labBuckets.map((bucket) => (
+        <div class="appendix-disc-group" data-disc-group={bucket.disciplineId}>
+          <div class="appendix-disc-head">
+            <ClassSprite disciplineId={bucket.disciplineId} size="sm" animated={false} />
+            <a href={`/disciplines/${bucket.disciplineId}/`} class="appendix-disc-title">
+              {bucket.disciplineTitle}
+            </a>
+            <span class="appendix-disc-count" data-disc-count>{bucket.items.length}</span>
+          </div>
+          <ul class="appendix-list">
+            {bucket.items.map((lab) => (
+              <li
+                class="appendix-item appendix-lab-item"
+                data-disciplines={lab.disciplineIds.join(",")}
+                data-subfilter={lab.kind}
+                data-search={makeSearchBlob([
+                  lab.title,
+                  lab.kind,
+                  lab.stack,
+                  lab.description,
+                  lab.deliverable,
+                  lab.moduleCode,
+                  lab.moduleTitle,
+                  lab.disciplineTitle,
+                ])}
+              >
+                <div class="lab-callout-head">
+                  <div>
+                    <div class="lab-kind">{LAB_KIND_LABELS[lab.kind] ?? lab.kind}</div>
+                    <h3 class="lab-title">
+                      {lab.url ? (
+                        <a href={lab.url} target="_blank" rel="noopener noreferrer" set:html={renderInlineMath(lab.title)} />
+                      ) : (
+                        <span set:html={renderInlineMath(lab.title)} />
+                      )}
+                    </h3>
+                  </div>
+                  <label class="check-toggle no-print">
+                    <input type="checkbox" class="lab-complete-checkbox" data-lab-id={lab.labKey} />
+                    <span>Done</span>
+                  </label>
+                </div>
+                {lab.stack && <div class="lab-stack">Stack: {lab.stack}</div>}
+                <p class="lab-desc" set:html={renderInlineMath(lab.description)} />
+                {lab.deliverable && (
+                  <div class="lab-deliverable">
+                    <strong>Deliverable:</strong>{" "}<span set:html={renderInlineMath(lab.deliverable)} />
+                  </div>
+                )}
+                <div class="appendix-backlinks">
+                  <a
+                    href={`/disciplines/${lab.primaryDisciplineId}/#${lab.moduleId}`}
+                    class="bridge-tag"
+                    title={`${lab.disciplineTitle}: ${lab.moduleTitle}`}
+                  >
+                    {lab.moduleCode}
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+
+    <!-- Section 6: Capstones -->
+    <section class="appendix-section" data-appendix-section="capstones">
+      <div class="editorial-group-head">
+        <div>
+          <h2>Capstone Projects</h2>
+          <p>All {counts.capstones} synthesis builds with live prerequisite readiness computed from your mastered modules</p>
+        </div>
+        <span class="editorial-group-count">{counts.capstones} capstones</span>
+      </div>
+
+      {capstoneBuckets.map((bucket) => (
+        <div class="appendix-disc-group" data-disc-group={bucket.disciplineId}>
+          <div class="appendix-disc-head">
+            <ClassSprite disciplineId={bucket.disciplineId} size="sm" animated={false} />
+            <a href={`/disciplines/${bucket.disciplineId}/`} class="appendix-disc-title">
+              {bucket.disciplineTitle}
+            </a>
+            <span class="appendix-disc-count" data-disc-count>{bucket.items.length}</span>
+          </div>
+          <ul class="appendix-list">
+            {bucket.items.map((cap) => (
+              <li
+                class="appendix-item appendix-capstone-item"
+                data-disciplines={cap.disciplineIds.join(",")}
+                data-subfilter="all"
+                data-cap-prereqs={JSON.stringify(cap.modulesSynthesized.map((m) => m.id))}
+                data-search={makeSearchBlob([
+                  cap.title,
+                  cap.stack,
+                  cap.goal,
+                  cap.resumeSignal,
+                  cap.disciplineTitle,
+                  ...cap.modulesSynthesized.map((m) => m.code),
+                ])}
+              >
+                <div class="appendix-item-top">
+                  <h3 class="lab-title" style="margin:0;">
+                    {cap.url ? (
+                      <a href={cap.url} target="_blank" rel="noopener noreferrer" set:html={renderInlineMath(cap.title)} />
+                    ) : (
+                      <span set:html={renderInlineMath(cap.title)} />
+                    )}
+                  </h3>
+                  <span class="tier-badge tier-Bridge cap-readiness">
+                    0 / {cap.modulesSynthesized.length} prereqs
+                  </span>
+                </div>
+                <div class="lab-stack">Stack: {cap.stack}</div>
+                <p class="lab-desc" set:html={renderInlineMath(cap.goal)} />
+                {cap.resumeSignal && (
+                  <div class="lab-deliverable">
+                    <strong>Portfolio signal:</strong>{" "}<span set:html={renderInlineMath(cap.resumeSignal)} />
+                  </div>
+                )}
+                <div class="appendix-backlinks">
+                  {cap.modulesSynthesized.map((m) => (
+                    <a href={`/disciplines/${m.disciplineId}/#${m.id}`} class="bridge-tag">
+                      {m.code}
+                    </a>
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+
+    <div id="appendix-empty" class="appendix-empty" hidden>
+      No resources match the current search and filters.
+    </div>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const VALID_TABS = new Set(["books", "anki", "courses", "papers", "labs", "capstones", "all"]);
+      const TAB_NOUNS = {
+        books: "textbooks",
+        anki: "Anki decks",
+        courses: "courses",
+        papers: "papers",
+        labs: "labs",
+        capstones: "capstones",
+        all: "resources",
+      };
+
+      const tabButtons = Array.from(document.querySelectorAll("[data-app-tab]"));
+      const jumpTiles = Array.from(document.querySelectorAll("[data-jump-tab]"));
+      const sections = Array.from(document.querySelectorAll("[data-appendix-section]"));
+      const subfilterGroups = Array.from(document.querySelectorAll("[data-subfilter-group]"));
+      const searchInput = document.getElementById("appendix-search");
+      const discSelect = document.getElementById("appendix-discipline");
+      const resetBtn = document.getElementById("appendix-reset");
+      const matchCountEl = document.getElementById("appendix-match-count");
+      const emptyEl = document.getElementById("appendix-empty");
+      const controlsEl = document.getElementById("appendix-controls");
+
+      const initialHash = window.location.hash.replace(/^#/, "");
+      let activeTab = VALID_TABS.has(initialHash) ? initialHash : "books";
+      const subfilterState = { books: "all", anki: "all", labs: "all" };
+
+      const syncSubfilterUi = () => {
+        subfilterGroups.forEach((group) => {
+          const name = group.getAttribute("data-subfilter-group");
+          const visible = activeTab === name;
+          group.hidden = !visible;
+          const activeVal = subfilterState[name] || "all";
+          group.querySelectorAll("[data-subfilter-val]").forEach((btn) => {
+            btn.classList.toggle("is-active", btn.getAttribute("data-subfilter-val") === activeVal);
+          });
+        });
+      };
+
+      const applyFilters = () => {
+        const rawQuery = (searchInput?.value || "").trim().toLowerCase();
+        const tokens = rawQuery ? rawQuery.split(/\s+/).filter(Boolean) : [];
+        const selectedDisc = discSelect?.value || "all";
+
+        let totalVisible = 0;
+        let totalInScope = 0;
+
+        sections.forEach((sec) => {
+          const secName = sec.getAttribute("data-appendix-section");
+          const inScope = activeTab === "all" || activeTab === secName;
+          sec.classList.toggle("is-active", inScope);
+          if (!inScope) return;
+
+          const activeSub =
+            activeTab === secName && subfilterState[secName] ? subfilterState[secName] : "all";
+
+          sec.querySelectorAll(".appendix-disc-group").forEach((group) => {
+            let groupMatches = 0;
+            group.querySelectorAll(".appendix-item").forEach((item) => {
+              totalInScope++;
+              const itemDiscs = (item.getAttribute("data-disciplines") || "").split(",");
+              const itemSubs = (item.getAttribute("data-subfilter") || "").split(",");
+              const blob = item.getAttribute("data-search") || "";
+
+              const discOk = selectedDisc === "all" || itemDiscs.includes(selectedDisc);
+              const subOk = activeSub === "all" || itemSubs.includes(activeSub);
+              const searchOk = tokens.length === 0 || tokens.every((tok) => blob.includes(tok));
+
+              const show = discOk && subOk && searchOk;
+              item.style.display = show ? "" : "none";
+              if (show) {
+                groupMatches++;
+                totalVisible++;
+              }
+            });
+
+            group.style.display = groupMatches > 0 ? "" : "none";
+            const countBadge = group.querySelector("[data-disc-count]");
+            if (countBadge) countBadge.textContent = String(groupMatches);
+          });
+
+          // Filter explicit Anki gaps panel cleanly alongside decks
+          if (secName === "anki") {
+            let gapTotalMatches = 0;
+            sec.querySelectorAll(".appendix-gap-group").forEach((gGroup) => {
+              let gMatches = 0;
+              gGroup.querySelectorAll(".appendix-gap-item").forEach((gItem) => {
+                const disc = gItem.getAttribute("data-disciplines") || "";
+                const blob = gItem.getAttribute("data-search") || "";
+                const ok =
+                  (selectedDisc === "all" || disc === selectedDisc) &&
+                  (tokens.length === 0 || tokens.every((tok) => blob.includes(tok)));
+                gItem.style.display = ok ? "" : "none";
+                if (ok) {
+                  gMatches++;
+                  gapTotalMatches++;
+                }
+              });
+              gGroup.style.display = gMatches > 0 ? "" : "none";
+              const gBadge = gGroup.querySelector("[data-gap-count]");
+              if (gBadge) gBadge.textContent = String(gMatches);
+            });
+            const gapsDetails = document.getElementById("anki-gaps-details");
+            if (gapsDetails) {
+              gapsDetails.style.display = gapTotalMatches > 0 || (tokens.length === 0 && selectedDisc === "all") ? "" : "none";
+            }
+          }
+        });
+
+        if (matchCountEl) {
+          const noun = TAB_NOUNS[activeTab] || "resources";
+          matchCountEl.textContent = `Showing ${totalVisible} of ${totalInScope} ${noun}`;
+        }
+        if (emptyEl) {
+          emptyEl.hidden = totalVisible > 0;
+        }
+      };
+
+      const setTab = (tab, updateHash = true) => {
+        if (!VALID_TABS.has(tab)) return;
+        activeTab = tab;
+        tabButtons.forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-app-tab") === tab));
+        jumpTiles.forEach((t) => t.classList.toggle("is-active", t.getAttribute("data-jump-tab") === tab));
+        if (updateHash) history.replaceState(null, "", `#${tab}`);
+        syncSubfilterUi();
+        applyFilters();
+      };
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => setTab(btn.getAttribute("data-app-tab") || "books"));
+      });
+
+      jumpTiles.forEach((tile) => {
+        tile.addEventListener("click", () => {
+          const target = tile.getAttribute("data-jump-tab") || "books";
+          setTab(target);
+          controlsEl?.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      subfilterGroups.forEach((group) => {
+        const name = group.getAttribute("data-subfilter-group");
+        group.querySelectorAll("[data-subfilter-val]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            subfilterState[name] = btn.getAttribute("data-subfilter-val") || "all";
+            syncSubfilterUi();
+            applyFilters();
+          });
+        });
+      });
+
+      searchInput?.addEventListener("input", applyFilters);
+      discSelect?.addEventListener("change", applyFilters);
+
+      resetBtn?.addEventListener("click", () => {
+        if (searchInput) searchInput.value = "";
+        if (discSelect) discSelect.value = "all";
+        subfilterState.books = "all";
+        subfilterState.anki = "all";
+        subfilterState.labs = "all";
+        syncSubfilterUi();
+        applyFilters();
+      });
+
+      window.addEventListener("hashchange", () => {
+        const h = window.location.hash.replace(/^#/, "");
+        if (VALID_TABS.has(h) && h !== activeTab) {
+          setTab(h, false);
+        }
+      });
+
+      // Live Lab completion checkboxes & Capstone prerequisite readiness
+      const syncProgress = () => {
+        const state = window.polymathProgress?.read?.() || { modules: {}, labs: {} };
+
+        document.querySelectorAll(".lab-complete-checkbox[data-lab-id]").forEach((cb) => {
+          const id = cb.getAttribute("data-lab-id");
+          cb.checked = Boolean(state.labs?.[id]);
+          const li = cb.closest(".appendix-item");
+          if (li) li.classList.toggle("is-complete", cb.checked);
+        });
+
+        document.querySelectorAll("[data-cap-prereqs]").forEach((el) => {
+          const reqs = JSON.parse(el.getAttribute("data-cap-prereqs") || "[]");
+          const ready = reqs.filter((id) => state.modules?.[id]).length;
+          const badge = el.querySelector(".cap-readiness");
+          if (badge) {
+            badge.textContent =
+              reqs.length > 0 && ready === reqs.length
+                ? "Unlocked!"
+                : `${ready} / ${reqs.length} prereqs`;
+            badge.classList.toggle("tier-Foundation", reqs.length > 0 && ready === reqs.length);
+          }
+        });
+      };
+
+      document.querySelectorAll(".lab-complete-checkbox[data-lab-id]").forEach((cb) => {
+        cb.addEventListener("change", () => {
+          window.polymathProgress?.toggleLab(cb.getAttribute("data-lab-id"), cb.checked);
+        });
+      });
+
+      setTab(activeTab, false);
+      syncProgress();
+      window.addEventListener("polymath:progress-changed", syncProgress);
+    })();
+  </script>
+</BaseLayout>
