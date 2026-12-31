@@ -1,0 +1,540 @@
+id: semiconductors-vlsi
+title: Semiconductor Engineering & VLSI Silicon
+subtitle: From MOSFET Device Physics, EUV Lithography & Analog CMOS to RTL-to-GDSII OpenLane & Sky130 Tapeout
+category: stem
+status: flagship
+accent: peach
+summary: >-
+  A rigorous 4-stage MIT / UC Berkeley / ETH Zürich graduate and advanced-undergraduate silicon curriculum bridging semiconductor device physics, EUV/DUV nanofabrication, $g_m/I_D$ analog CMOS IC design, digital VLSI circuits, static timing closure (OpenSTA), formal/UVM verification & DFT, and full RTL-to-GDSII open-source ASIC tapeout on the SkyWater Sky130 130nm PDK using `xschem`, `ngspice`, `Magic`, `Netgen`, `OpenLane`, `Verilator`, and `cocotb`.
+target_audience: >-
+  Computer Engineering and Electrical Engineering students aiming for ASIC/SoC design, analog/mixed-signal IC engineering, RTL verification, physical design/STA, semiconductor device/process engineering (NVIDIA, AMD, Apple Silicon, TSMC, ASML, CERN EP-ESE), or top microelectronics graduate programs.
+
+stages:
+  - id: semi-stage-0
+    number: 0
+    title: Stage 0 — Device Physics & Nanofabrication Foundations
+    summary: >-
+      Establishes quantitative mastery of MOS electrostatics, short-channel scaling, BSIM/FinFET/GAAFET compact modeling, and cleanroom process physics from EUV lithography ($k_1 \lambda / \mathrm{NA}$) to plasma etching and ion implantation.
+    modules:
+      - id: semi-s0-device-physics
+        code: SEMI-0.1
+        title: Semiconductor Device Physics, MOSFETs & FinFET/GAAFET Scaling
+        why_it_matters: >-
+          Circuit designers who treat transistors as ideal switches hit a wall in nanometer nodes. Mastering Poisson-Boltzmann MOS electrostatics, subthreshold slope ($SS \ge 60\text{ mV/dec}$), DIBL, velocity saturation, BSIM compact models, and 3D FinFET/nanosheet GAAFET electrostatics explains both analog $g_m r_o$ ceilings and Dennard scaling collapse.
+        prerequisites:
+          - phys-s1-semiconductors
+          - phys-s1-em
+        math_or_conceptual_prereqs: Solid-state band theory, Fermi-Dirac statistics, Poisson/drift-diffusion PDEs, and electrostatics.
+        courses:
+          - title: MIT OCW 6.720J — Integrated Microelectronic Devices
+            institution: MIT
+            instructor: Jesús del Alamo
+            url: https://ocw.mit.edu/courses/6-720j-integrated-microelectronic-devices-spring-2007/
+            note: Graduate device physics sequence covering PN junctions, MOS capacitors, long/short-channel MOSFETs, and BJTs via energy-band diagrams.
+          - title: MIT OCW 6.012 — Microelectronic Devices and Circuits
+            institution: MIT
+            instructor: Clifton Fonstad
+            url: https://ocw.mit.edu/courses/6-012-microelectronic-devices-and-circuits-spring-2009/
+            note: Bridges carrier transport and PN/MOS device physics directly into large-signal and small-signal circuit models.
+          - title: UC Berkeley EE 130/230A — Integrated-Circuit Devices (Course Portal)
+            institution: UC Berkeley
+            url: https://www2.eecs.berkeley.edu/Courses/EE143/
+            note: Paired with Chenming Hu's open UC Berkeley textbook; see also MIT 6.720J for full open lecture notes.
+        books:
+          - tier: intuitive
+            title: Modern Semiconductor Devices for Integrated Circuits
+            author: Chenming Calvin Hu
+            edition_or_year: "2010 (Open UC Berkeley Edition)"
+            url: https://www.chu.berkeley.edu/modern-semiconductor-devices-for-integrated-circuits-chenming-calvin-hu-2010/
+            note: Free official UC Berkeley textbook with chapters and slides by the co-inventor of the FinFET and BSIM.
+          - tier: standard
+            title: Fundamentals of Modern VLSI Devices (3rd Ed.)
+            author: Yuan Taur & Tak H. Ning
+            edition_or_year: "2021"
+            note: Canonical graduate-level derivation of MOS inversion, short-channel effects, FinFETs, and CMOS scaling tradeoffs.
+          - tier: advanced
+            title: Physics of Semiconductor Devices (4th Ed.)
+            author: S. M. Sze, Yiming Li & Kwok K. Ng
+            edition_or_year: "2021"
+        papers:
+          - title: "Design of Ion-Implanted MOSFET's with Very Small Physical Dimensions"
+            authors: Robert H. Dennard, Fritz H. Gaensslen, Hwa-Nien Yu, V. Leo Rideout, Ernest Bassous & André R. LeBlanc
+            year: 1974
+            venue: IEEE Journal of Solid-State Circuits
+            url: https://doi.org/10.1109/JSSC.1974.1050511
+            note: Classic paper formulating constant-field Dennard scaling laws for voltage, geometry, doping, and power density.
+          - title: "FinFET—A Self-Aligned Double-Gate MOSFET Scalable to 20 nm"
+            authors: Digh Hisamoto, Wen-Chin Lee, Jakub Kedzierski, Hideki Takeuchi, Kazuya Asano, Charles Kuo, Erik Anderson, Tsu-Jae King, Jeffrey Bokor & Chenming Hu
+            year: 2000
+            venue: IEEE Transactions on Electron Devices
+            url: https://doi.org/10.1109/16.887014
+            note: Seminal UC Berkeley paper introducing the self-aligned double-gate FinFET to suppress short-channel leakage.
+        labs:
+          - title: 1D MOS Electrostatics Solver & Sky130 BSIM4 IV/CV Extractor
+            kind: simulation
+            stack: Python (NumPy, SciPy), ngspice, Sky130 PDK
+            description: >-
+              Solve the 1D Poisson-Boltzmann equation in Python to plot band bending, inversion charge $Q_i(V_G)$, and high/low-frequency $C\text{-}V$ curves, then sweep Sky130 `nfet_01v8` and `pfet_01v8` devices in `ngspice` across $L = 0.15\,\mu\text{m}$ to $2\,\mu\text{m}$ to extract $V_{th}(L)$, DIBL, subthreshold slope, and $g_m/I_D$.
+            deliverable: Automated Python + ngspice characterization notebook comparing analytical Pao-Sah/charge-sheet theory against Sky130 BSIM4 corner sweeps (`tt`, `ff`, `ss`).
+            url: https://ngspice.sourceforge.io/
+        competing_schools:
+          - "Square-law & charge-sheet analytical models (MIT 6.720J) vs. empirical $g_m/I_D$ lookup-table characterization (Stanford/Murmann)"
+          - "Bulk planar/FD-SOI body-biasing vs. 3D FinFET & gate-all-around (GAA) nanosheet electrostatic control"
+        cross_domain_bridge: >-
+          Connects Solid-State Physics (PHYS-2.2) and Electrodynamics (PHYS-1.2) directly to Analog CMOS IC Design (SEMI-1.1) and Digital VLSI (SEMI-1.2).
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Searched AnkiWeb ("semiconductor", "MOSFET", "device physics"), GitHub (MilesCranmer/anki_science, DigZator/MME-FLASHCARD-VNIT, awesome-anki), and Reddit (r/Anki, r/chipdesign, r/ECE). AnkiWeb candidates 290681670 (FMI040 - Semiconductor Physics, 139 notes, 1 up / 0 down), 693777352 (Theoretical Solid State Physics, 355 notes, 0 up / 0 down), and 1451320577 (Solid State Physics, 86 notes, 0 up / 0 down) fail the >= 3 thumbs-up requirement; GitHub DigZator/MME-FLASHCARD-VNIT has 1 star (< 10).
+
+      - id: semi-s0-fab-litho
+        code: SEMI-0.2
+        title: Silicon Fabrication, EUV Lithography & Process Integration
+        why_it_matters: >-
+          Every DRC rule in a PDK—minimum metal pitch, poly-to-poly spacing, dummy fill density, and antenna ratios—originates in physical cleanroom constraints: Rayleigh diffraction ($R = k_1 \lambda / \mathrm{NA}$), stochastic EUV photon shot noise, Deal-Grove oxidation, ion implantation straggle, anisotropic plasma etching, and CMP dishing.
+        prerequisites:
+          - semi-s0-device-physics
+          - phys-s1-statmech
+        math_or_conceptual_prereqs: Fourier optics, thermal diffusion/Fick's laws, statistical mechanics of reaction rates, and semiconductor junctions.
+        courses:
+          - title: MIT OCW 6.781J — Submicrometer and Nanometer Technology
+            institution: MIT
+            instructor: Henry I. Smith
+            url: https://ocw.mit.edu/courses/6-781j-submicrometer-and-nanometer-technology-spring-2006/
+            note: Deep treatment of optical, EUV, e-beam, and nanoimprint lithography, reactive-ion etching, and metrology.
+          - title: MIT OCW 6.152J — Micro/Nano Processing Technology
+            institution: MIT
+            instructor: Martin Schmidt & Klavs Jensen
+            url: https://ocw.mit.edu/courses/6-152j-micro-nano-processing-technology-fall-2005/
+            note: "Unit processes of CMOS fabrication: oxidation, diffusion, ion implantation, LPCVD/PECVD, metallization, and MOS integration."
+          - title: UC Berkeley EE 143 — Microfabrication Technology
+            institution: UC Berkeley
+            url: https://www2.eecs.berkeley.edu/Courses/EE143/
+            note: Official UC Berkeley microfabrication syllabus covering CMOS process flows, lithography, and cleanroom metrology.
+        books:
+          - tier: standard
+            title: "Silicon VLSI Technology: Fundamentals, Practice and Modeling"
+            author: James D. Plummer, Michael D. Deal & Peter B. Griffin
+            edition_or_year: "2000"
+            note: Definitive Stanford textbook on thermal oxidation, ion implantation, diffusion, deposition, and full CMOS process integration.
+          - tier: standard
+            title: "Fabrication Engineering at the Micro- and Nanoscale (4th Ed.)"
+            author: Stephen A. Campbell
+            edition_or_year: "2012"
+          - tier: advanced
+            title: "Fundamental Principles of Optical Lithography: The Science of Microfabrication"
+            author: Chris A. Mack
+            edition_or_year: "2007"
+            note: Rigorous Fourier optics, aerial-image formation, resist exposure, and optical proximity correction (OPC) reference.
+        papers:
+          - title: "EUV Lithography: Lithography Gets Extreme"
+            authors: Christian Wagner & Noreen Harned
+            year: 2010
+            venue: Nature Photonics
+            url: https://www.nature.com/articles/nphoton.2009.251
+            note: Concise breakdown of $13.5\text{ nm}$ laser-produced plasma sources, Bragg multilayer mirrors, and high-NA EUV scaling.
+        labs:
+          - title: Fourier Optical Lithography Aerial-Image Simulator & Sky130 GDSII Layer Stack Audit
+            kind: simulation
+            stack: Python (NumPy FFT), KLayout, Sky130 PDK
+            description: >-
+              Implement a 2D partially coherent Hopkins/Fourier aerial-image simulator in Python to model diffraction-limited line-end shortening and optical proximity correction (OPC) across 193nm immersion vs. 13.5nm EUV wavelengths; pair with `KLayout` cross-section inspection of Sky130 FEOL/BEOL mask layers (`li1`, `met1`–`met5`, `nwell`, `poly`).
+            deliverable: Python aerial-image OPC notebook + documented Sky130 process-stack cross-section report in KLayout.
+            url: https://www.klayout.de/
+        competing_schools:
+          - "193nm ArF immersion + multi-patterning (LELE/SAQP) vs. single-exposure 13.5nm EUV & High-NA EUV"
+          - "Gate-first poly/SiON vs. replacement high-k metal gate (RMG/HKMG) damascene integration"
+        cross_domain_bridge: >-
+          Explains the physical origin of Design Rule Checking (DRC) and parasitic variation encountered in Physical Design (SEMI-2.1) and Analog Layout (SEMI-1.1).
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Searched AnkiWeb ("lithography", "photolithography", "fabrication", "cleanroom", "microfabrication"), GitHub (awesome-anki, MilesCranmer/anki_science), Reddit (r/Anki, r/chipdesign), and HN; zero public shared or community-endorsed Anki decks exist for CMOS cleanroom unit processes, EUV/DUV optics, or TCAD process integration.
+
+  - id: semi-stage-1
+    number: 1
+    title: Stage 1 — Analog & Digital CMOS Integrated Circuit Design
+    summary: >-
+      Transitions from transistor physics into full-custom silicon circuit engineering: systematic $g_m/I_D$ analog CMOS design (mirrors, OTAs, compensation, noise, bandgaps) and deep-submicron digital VLSI (logical effort, RC interconnects, dynamic logic, and 6T SRAM arrays).
+    modules:
+      - id: semi-s1-analog-ic
+        code: SEMI-1.1
+        title: Analog CMOS Integrated Circuit Design ($g_m/I_D$, OTAs & Bandgap References)
+        why_it_matters: >-
+          Square-law hand equations break down in 130nm and FinFET technologies due to velocity saturation and moderate inversion. Combining Razavi's circuit-topology intuition with Murmann's $g_m/I_D$ lookup-table methodology yields first-pass silicon accuracy for current mirrors, folded-cascode OTAs, Miller compensation, noise, mismatch (Pelgrom's law), and PVT-insensitive bandgap references.
+        prerequisites:
+          - semi-s0-device-physics
+          - ee-s1-analog-electronics
+        math_or_conceptual_prereqs: Small-signal nodal analysis, Laplace transfer functions, Bode stability/phase margin, and BSIM MOSFET physics.
+        courses:
+          - title: UC Berkeley EE 140/240A — Linear & Analog Integrated Circuits
+            institution: UC Berkeley
+            url: https://www2.eecs.berkeley.edu/Courses/EE140/
+            note: Canonical Berkeley analog IC sequence (EE140 undergraduate / EE240A graduate) covering single-stage amps, op-amps, stability, noise, and mismatch.
+          - title: ETH Zürich — Analog Integrated Circuits (227-0166-00L / D-ITET)
+            institution: ETH Zürich
+            url: https://www.iis.ee.ethz.ch/
+            note: ETH IIS analog CMOS sequence covering current mirrors, OTAs, switched-capacitor blocks, noise, and layout matching.
+          - title: MIT OCW 6.301 — Solid-State Circuits
+            institution: MIT
+            instructor: Kent Lundberg & James Roberge
+            url: https://ocw.mit.edu/courses/6-301-solid-state-circuits-fall-2010/
+            note: Deep operational amplifier dynamics, feedback compensation, and high-frequency transistor intuition.
+        books:
+          - tier: standard
+            title: Design of Analog CMOS Integrated Circuits (2nd Ed.)
+            author: Behzad Razavi
+            edition_or_year: "2016"
+            note: Gold standard for CMOS amplifier topologies, differential pairs, frequency compensation, noise, and bandgap references.
+          - tier: advanced
+            title: Analysis and Design of Analog Integrated Circuits (5th Ed.)
+            author: Paul R. Gray, Paul J. Hurst, Stephen H. Lewis & Robert G. Meyer
+            edition_or_year: "2009"
+          - tier: advanced
+            title: "Systematic Design of Analog CMOS Circuits: Using Pre-Computed Lookup Tables"
+            author: Paul G. A. Jespers & Boris Murmann
+            edition_or_year: "2017"
+            url: https://github.com/bmurmann/Book-on-gm-ID-design
+            note: Official GitHub companion with open $g_m/I_D$ lookup-table scripts and design examples.
+        papers:
+          - title: "A Simple Three-Terminal IC Bandgap Reference"
+            authors: A. Paul Brokaw
+            year: 1974
+            venue: IEEE Journal of Solid-State Circuits
+            url: https://doi.org/10.1109/JSSC.1974.1050532
+            note: Landmark paper establishing temperature-compensated CTAT + PTAT bandgap voltage references.
+        labs:
+          - title: Sky130 Two-Stage Miller OTA & Common-Centroid Layout (xschem + Magic + Netgen)
+            kind: hardware
+            stack: xschem, ngspice, Sky130 PDK, pygmid/Python, Magic, Netgen
+            description: >-
+              Generate Sky130 $g_m/I_D$ lookup tables in `ngspice`/Python, design a rail-to-rail input or two-stage Miller-compensated CMOS OTA meeting target GBW, phase margin ($> 60^\circ$), CMRR, and thermal/flicker noise specs across PVT corners, then draw a common-centroid, dummy-protected layout in `Magic`, extract RC parasitics, and pass `Netgen` LVS and post-layout PEX simulation.
+            deliverable: Schematic, layout GDSII, DRC/LVS clean reports, and pre- vs. post-layout Bode/Monte Carlo mismatch plots.
+            url: https://github.com/StefanSchippers/xschem_sky130
+        competing_schools:
+          - "Hand-derived square-law topology intuition (Razavi / Gray-Meyer) vs. pre-computed BSIM $g_m/I_D$ lookup-table synthesis (Jespers & Murmann)"
+          - "Telescopic & folded-cascode high-swing OTAs vs. inverter-based / digital-assisted analog architectures in scaled FinFETs"
+        cross_domain_bridge: >-
+          Bridges discrete Analog Electronics (EE-1.1) to integrated mixed-signal silicon (SEMI-3.1) and high-speed SerDes/PLL transceivers (MIT 6.776).
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Searched AnkiWeb ("analog", "Razavi", "op-amp", "microelectronics", "CMOS", "ECE 110"), GitHub (awesome-anki, iic-jku), Reddit (r/chipdesign, r/ECE, r/Anki), and HN. Only AnkiWeb 133314394 (UIUC ECE 110 - Electronics, 57 notes, 0 up / 0 down) surfaced; it fails >= 3 thumbs up and covers introductory circuits rather than gm/Id sizing, OTAs, Miller compensation, noise, or bandgap references.
+
+      - id: semi-s1-digital-vlsi
+        code: SEMI-1.2
+        title: Digital CMOS VLSI Design, Logical Effort & SRAM Arrays
+        why_it_matters: >-
+          Synthesizing RTL without understanding transistor-level CMOS gates leaves 2x–4x energy-delay efficiency on the table. Logical effort, Elmore RC wire modeling, keeper/ratioed dynamic logic, sense-amplified 6T SRAM bitcells, and flip-flop setup/hold aperture physics dictate modern CPU/GPU clock frequency and power envelopes.
+        prerequisites:
+          - semi-s0-device-physics
+          - ce-s1-rtl-fpga
+        math_or_conceptual_prereqs: Boolean algebra, RTL pipelining, MOSFET $I$-$V$/$C$-$V$ equations, and RC transient analysis.
+        courses:
+          - title: MIT OCW 6.374 — Analysis and Design of Digital Integrated Circuits
+            institution: MIT
+            instructor: Anantha Chandrakasan & Vladimir Stojanović
+            url: https://ocw.mit.edu/courses/6-374-analysis-and-design-of-digital-integrated-circuits-fall-2003/
+            note: Full lecture notes and SPICE/layout problem sets on CMOS gates, logical effort, interconnect, low-power design, and SRAM.
+          - title: Stanford EE 272 / EE 371 — Design Projects in VLSI Systems
+            institution: Stanford University
+            url: https://web.stanford.edu/class/ee272/
+            note: Graduate silicon design sequence bridging custom digital circuits, interconnects, and open-source tapeout flows.
+          - title: "ETH Zürich — VLSI 2: From Netlist to Complete System on Chip (227-0147-00L)"
+            institution: ETH Zürich
+            instructor: Luca Benini & Frank K. Gürkaynak
+            url: https://video.ethz.ch/lectures/d-itet/2025/spring/227-0147-00L.html
+            note: Connects digital VLSI circuits to standard-cell libraries, clocking, and physical implementation.
+        books:
+          - tier: standard
+            title: "Digital Integrated Circuits: A Design Perspective (2nd Ed.)"
+            author: Jan M. Rabaey, Anantha Chandrakasan & Borivoje Nikolić
+            edition_or_year: "2003"
+            note: Foundational UC Berkeley / MIT textbook on CMOS inverter VTC, interconnect, arithmetic datapaths, and memory arrays.
+          - tier: standard
+            title: "CMOS VLSI Design: A Circuits and Systems Perspective (4th Ed.)"
+            author: Neil H. E. Weste & David Money Harris
+            edition_or_year: "2010"
+          - tier: primary
+            title: "Logical Effort: Designing Fast CMOS Circuits"
+            author: Ivan Sutherland, Bob Sproull & David Harris
+            edition_or_year: "1999"
+        labs:
+          - title: Custom Sky130 Standard-Cell Characterization & 6T SRAM Bitcell Read/Write Margin Lab
+            kind: hardware
+            stack: Magic, xschem, ngspice, Netgen, Sky130 PDK, Python
+            description: >-
+              Draw Euler-path stick-diagram layouts for Sky130 `INV`, `NAND2`, and a transmission-gate D-flip-flop in `Magic`, verify DRC/LVS (`Netgen`), extract parasitics, and sweep a 6T SRAM bitcell in `ngspice` to measure butterfly Static Noise Margin (SNM) for read/hold/write stability across PVT corners.
+            deliverable: LVS-clean custom cell GDSII + automated Python/ngspice Liberty-style delay/power table and SRAM butterfly curve report.
+            url: https://github.com/RTimothyEdwards/magic
+        competing_schools:
+          - "Static complementary CMOS standard cells (robust synthesis) vs. high-speed domino/dynamic & sense-amp datapath design"
+          - "Full-custom handcrafted arithmetic/SRAM macros vs. automated RTL standard-cell synthesis"
+        cross_domain_bridge: >-
+          Connects Digital Logic & RTL (CE-1.3) and Device Physics (SEMI-0.1) directly into Static Timing Analysis & Physical Design (SEMI-2.1).
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Searched AnkiWeb ("digital electronics", "CMOS", "VLSI", "logic gates"), GitHub (awesome-anki, iic-jku), Reddit (r/chipdesign, r/Anki), and HN. AnkiWeb 36367387 (Logic Gates, 7 notes, 4 up / 0 down) covers only 7 basic truth-table gates, and 1737020042 (Computer architecture, 367 notes, 4 up / 0 down) covers RTL/ISA/pipelining rather than CMOS transistor sizing, logical effort, Elmore delay, dynamic logic, or 6T SRAM bitcells.
+
+  - id: semi-stage-2
+    number: 2
+    title: Stage 2 — Static Timing, Physical Implementation, Verification & DFT
+    summary: >-
+      Masters the two halves of modern billion-transistor ASIC signoff: constraint-driven synthesis, Static Timing Analysis (`OpenSTA`), floorplan-to-route physical closure (`OpenLane`/`OpenROAD`), and SystemVerilog/cocotb/formal verification paired with scan/ATPG Design-for-Test.
+    modules:
+      - id: semi-s2-sta-physical
+        code: SEMI-2.1
+        title: Static Timing Analysis (STA), Clocking & RTL-to-GDSII Physical Design
+        why_it_matters: >-
+          Silicon fails in the physical backend, not the RTL simulator. Writing rock-solid SDC constraints, closing setup and hold across PVT corners and on-chip variation (OCV/CRPR), balancing H-tree/mesh clock skew, mitigating crosstalk and IR drop, and resolving routing congestion separate tapeout-ready engineers from pure RTL coders.
+        prerequisites:
+          - semi-s1-digital-vlsi
+          - ce-s1-arch
+        math_or_conceptual_prereqs: Graph shortest/longest paths, RC delay/Elmore timing trees, synchronous setup/hold inequalities, and CPU datapath architecture.
+        courses:
+          - title: JKU Linz — VLSI Design (Open-Source RTL-to-GDSII Course)
+            institution: Johannes Kepler University Linz
+            instructor: Harald Pretl
+            url: https://iic-jku.github.io/vlsi-design/
+            note: Fully open hands-on university course covering Yosys synthesis, OpenSTA timing, floorplanning, placement, CTS, routing, and DRC/LVS.
+          - title: UC Berkeley CS 250 — VLSI Systems Design
+            institution: UC Berkeley
+            url: https://www2.eecs.berkeley.edu/Courses/CS250/
+            note: Graduate hardware generator & physical ASIC implementation course linking Chisel/RTL to synthesis, place-and-route, and timing closure.
+          - title: OpenSTA & OpenLane Official Architecture Docs
+            institution: The OpenROAD Project / ChipFoundry
+            url: https://openlane.readthedocs.io/
+        books:
+          - tier: standard
+            title: "Static Timing Analysis for Nanometer Designs: A Practical Approach"
+            author: J. Bhasker & Rakesh Chadha
+            edition_or_year: "2009"
+            note: Industry-standard deep dive into SDC constraints, Liberty NLDM/CCS tables, false/multicycle paths, OCV/CRPR, and crosstalk delta delay.
+          - tier: standard
+            title: "VLSI Physical Design: From Graph Partitioning to Timing Closure"
+            author: Andrew B. Kahng, Jens Lienig, Igor L. Markov & Jin Hu
+            edition_or_year: "2011"
+            note: Algorithmic foundations of FM partitioning, simulated-annealing/analytical placement, clock-tree synthesis, and global/detailed routing.
+          - tier: advanced
+            title: "Top-Down Digital VLSI Design: From Architectures to Gate-Level Circuits and FPGAs"
+            author: Hubert Kaeslin
+            edition_or_year: "2014"
+            note: Canonical ETH Zürich synthesis, clocking, metastability/CDC, and physical timing closure textbook.
+        papers:
+          - title: "Toward an Open-Source Digital Flow: First Learnings from the OpenROAD Project"
+            authors: Tutu Ajayi, Vidya A. Chhabria, Mateus Fogaça, Soheil Hashemi, Abdelrahman Hosny, Andrew B. Kahng et al.
+            year: 2019
+            venue: ACM/IEEE Design Automation Conference (DAC)
+            url: https://par.nsf.gov/biblio/10171025
+            note: Architecture of OpenDB, autonomous RTL-to-GDSII place-and-route, and timing-driven open-source EDA.
+        labs:
+          - title: OpenLane + OpenSTA Timing Closure & IR-Drop Optimization of an RV32I Core
+            kind: infrastructure
+            stack: OpenLane 2, Yosys, OpenROAD, OpenSTA, Magic, KLayout, Sky130 PDK
+            description: >-
+              Run a pipelined RV32I or MAC accelerator core through `OpenLane` targeting `sky130_fd_sc_hd`: author complete `.sdc` constraints (generated clocks, input/output delays, false paths), inspect worst negative slack (WNS) and total negative slack (TNS) across `ss`/`tt`/`ff` corners in `OpenSTA`, tune macro/pin placement, clock-tree buffers, and power-grid strap density to eliminate setup/hold violations and minimize IR drop.
+            deliverable: DRC/LVS-clean GDSII + signed-off `OpenSTA` multi-corner timing & power/IR-drop comparison report.
+            url: https://github.com/The-OpenROAD-Project/OpenSTA
+        competing_schools:
+          - "Autonomous RTL-to-GDSII push-button flows (OpenROAD/OpenLane) vs. human-guided macro floorplanning & custom clock-spine engineering"
+          - "Pessimistic flat OCV derating vs. graph-based/path-based AOCV/POCV statistical timing signoff"
+        cross_domain_bridge: >-
+          Directly bridges Computer Architecture (CE-1.2) and Digital VLSI (SEMI-1.2) into full-chip ASIC Tapeout (SEMI-3.1).
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Searched AnkiWeb ("static timing", "timing analysis", "physical design", "VLSI", "OpenSTA", "OpenLane"), GitHub (awesome-anki, iic-jku), Reddit (r/chipdesign, r/vlsi), and HN; no public shared or community-endorsed Anki decks exist for SDC constraints, setup/hold OCV timing analysis, or RTL-to-GDSII physical design.
+
+      - id: semi-s2-verification-dft
+        code: SEMI-2.2
+        title: Pre-Silicon Functional Verification, Formal Methods & Design-for-Test (DFT)
+        why_it_matters: >-
+          A single escaped functional bug in a \$50M tapeout mask set is catastrophic, and even bug-free silicon fails in the fab due to manufacturing defects. Constrained-random coverage-driven verification (`cocotb`/UVM), SystemVerilog Assertions (SVA) with bounded/k-induction formal proofs (`SymbiYosys`), and structural DFT (scan chains, ATPG fault coverage, JTAG boundary scan, MBIST) form the reliability backbone of commercial silicon.
+        prerequisites:
+          - semi-s1-digital-vlsi
+          - ce-s1-rtl-fpga
+        math_or_conceptual_prereqs: Finite state machines, temporal logic (LTL/SVA), SAT/SMT solving intuition, and digital RTL simulation.
+        courses:
+          - title: MIT CSAIL 6.375 — Complex Digital Systems
+            institution: MIT
+            instructor: Arvind
+            url: https://csg.csail.mit.edu/6.375/
+            note: Correctness-by-construction hardware design, modular interfaces, and systematic RTL verification.
+          - title: "ETH Zürich — VLSI 1: HDL Based Design for FPGAs (227-0116-00L)"
+            institution: ETH Zürich
+            instructor: Luca Benini & Frank K. Gürkaynak
+            url: https://video.ethz.ch/lectures/d-itet/2024/autumn/227-0116-00L.html
+            note: SystemVerilog RTL coding disciplines, self-checking testbenches, CDC safety, and verification workflows.
+          - title: Verilator & cocotb Verification Documentation
+            institution: Verilator / FOSSi Foundation
+            url: https://docs.cocotb.org/
+        books:
+          - tier: standard
+            title: "SystemVerilog for Verification: A Guide to Learning the Testbench Language Features (3rd Ed.)"
+            author: Chris Spear & Greg Tumbush
+            edition_or_year: "2012"
+            note: Canonical reference for constrained-random stimulus, functional coverage, interfaces, and OOP scoreboard/driver patterns.
+          - tier: standard
+            title: "Formal Verification: An Essential Toolkit for Modern VLSI Design"
+            author: Erik Seligman, Tom Schubert & M. V. Achutha Kiran Kumar
+            edition_or_year: "2015"
+            note: Practical guide to SVA properties, formal model checking, CDC proofs, and sequential equivalence checking.
+          - tier: advanced
+            title: "Essentials of Electronic Testing for Digital, Memory and Mixed-Signal VLSI Circuits"
+            author: Michael L. Bushnell & Vishwani D. Agrawal
+            edition_or_year: "2000"
+            note: Authoritative text on stuck-at/transition fault models, D-algorithm/PODEM ATPG, scan chains, LFSR BIST, and IDDQ testing.
+        papers:
+          - title: "Symbolic Model Checking without BDDs"
+            authors: Armin Biere, Alessandro Cimatti, Edmund M. Clarke & Yunshan Zhu
+            year: 1999
+            venue: TACAS / Lecture Notes in Computer Science
+            url: https://fmv.jku.at/bmc/
+            note: Introduced SAT-based Bounded Model Checking (BMC), the foundation of modern hardware formal property verification (`SymbiYosys`).
+        labs:
+          - title: Constrained-Random cocotb Scoreboard, SymbiYosys Formal SVA & Scan-Chain Fault Injector
+            kind: coding
+            stack: SystemVerilog, Verilator, cocotb, Yosys, SymbiYosys (sby), Python
+            description: >-
+              Verify a pipelined AXI4-Lite peripheral or RV32I ALU/FIFO using (1) a constrained-random `cocotb` + `Verilator` reference-model scoreboard achieving 100% functional/branch coverage, (2) immediate/concurrent SVA properties proven via `SymbiYosys` k-induction (`smtbmc`/Z3), and (3) a synthesized gate-level mux-D scan-chain insertion + Python stuck-at fault simulator measuring fault coverage.
+            deliverable: Automated CI verification suite (`Makefile`/pytest) outputting coverage reports, formal proof logs, and stuck-at fault detection metrics.
+            url: https://github.com/YosysHQ/sby
+        competing_schools:
+          - "Dynamic simulation-first verification (UVM / cocotb constrained-random) vs. formal-first property proving (SVA + BMC/k-induction)"
+          - "External ATE deterministic ATPG test vectors vs. on-chip Logic BIST & Memory BIST compression"
+        cross_domain_bridge: >-
+          Connects Digital RTL (CE-1.3) and Formal Logic/SAT solvers to Silicon Tapeout Signoff & Post-Silicon Bring-up (SEMI-3.1).
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Searched AnkiWeb ("SystemVerilog", "Verilog", "UVM", "verification", "DFT", "formal verification"), GitHub (awesome-anki), Reddit (r/chipdesign, r/FPGA, r/Anki), and HN; no public shared or community-approved Anki decks exist covering constrained-random/UVM verification, SVA/formal model checking, or scan/ATPG Design-for-Test.
+
+  - id: semi-stage-3
+    number: 3
+    title: Stage 3 — Open-Source ASIC Tapeout, SoC Integration & Silicon Bring-Up
+    summary: >-
+      Synthesizes device physics, analog/digital CMOS, STA/physical closure, and verification/DFT into a real tapeout-ready Sky130 ASIC/SoC—navigating chip-level integration, ESD/I/O padframes, Caravel/TinyTapeout shuttles, and post-silicon bring-up.
+    modules:
+      - id: semi-s3-tapeout-asic
+        code: SEMI-3.1
+        title: Mixed-Signal SoC Integration, Sky130 Tapeout & Post-Silicon Bring-Up
+        why_it_matters: >-
+          Block-level simulation is only half the journey. Real tapeout requires integrating custom analog macros (LEF/LIB black-boxing) with synthesized digital RTL inside a chip padframe, passing full-chip DRC/LVS/antenna/density signoff, surviving ESD/latchup and package parasitics, and debugging fabricated silicon on a lab bench via JTAG/logic analyzer.
+        prerequisites:
+          - semi-s1-analog-ic
+          - semi-s2-sta-physical
+          - semi-s2-verification-dft
+        math_or_conceptual_prereqs: Analog CMOS layout, OpenLane/OpenSTA physical closure, and SystemVerilog/cocotb verification.
+        courses:
+          - title: ChipFoundry / Efabless Caravel SoC Harness & Sky130 Tapeout Documentation
+            institution: ChipFoundry / FOSSi Foundation
+            url: https://caravel-harness.readthedocs.io/
+            note: Reference RISC-V management SoC wrapper, Wishbone/LA/GPIO interfaces, and precheck tapeout rules for Sky130 MPW shuttles.
+          - title: IIC-JKU Open-Source IC Design Tools & Analog/Digital Flows
+            institution: Johannes Kepler University Linz
+            instructor: Harald Pretl
+            url: https://iic-jku.github.io/analog-circuit-design/
+            note: End-to-end open-source Sky130/IHP analog and mixed-signal IC tapeout curriculum using `IIC-OSIC-TOOLS`.
+          - title: TinyTapeout — Open-Source Sky130 Shuttle Specification
+            institution: TinyTapeout
+            url: https://tinytapeout.com/
+            note: Accessible educational shuttle flow enabling real fabricated Sky130 silicon turnaround from GitHub CI GDSII builds.
+        books:
+          - tier: standard
+            title: "CMOS VLSI Design: A Circuits and Systems Perspective (4th Ed., Ch. 13–15)"
+            author: Neil H. E. Weste & David Money Harris
+            edition_or_year: "2010"
+            note: Covers I/O padframes, ESD protection, packaging, power distribution, and silicon test/bring-up.
+          - tier: primary
+            title: SkyWater SKY130 Open-Source PDK Documentation
+            author: Google & SkyWater Technology Foundry
+            edition_or_year: "2020–2024"
+            url: https://skywater-pdk.readthedocs.io/
+            note: Official foundry design rules, device primitives, standard-cell libraries, and SRAM/IO specifications.
+        papers:
+          - title: "Chipyard: An Integrated Design, Simulation, and Implementation Framework for Custom SoCs"
+            authors: Alon Amid, David Biancolin, Abraham Gonzalez, Daniel Grubb, Sagar Karandikar, Harrison Liew, Albert Magyar, Howard Mao, Albert Ou, Nathan Pemberton, Paul Rigge, Colin Schmidt, John Wright, Jerry Zhao, Yakun Sophia Shao, Krste Asanović & Borivoje Nikolić
+            year: 2020
+            venue: IEEE Micro
+            url: https://github.com/ucb-bar/chipyard
+            note: UC Berkeley open-source SoC generation, RTL simulation, and VLSI flow framework connecting Chisel/RISC-V to tapeout.
+        labs:
+          - title: End-to-End Sky130 Mixed-Signal / Digital ASIC GDSII Tapeout Precheck (Optional TinyTapeout Shuttle)
+            kind: hardware
+            stack: OpenLane 2, xschem, ngspice, Magic, Netgen, KLayout, Verilator, cocotb, Sky130 PDK (IIC-OSIC-TOOLS)
+            description: >-
+              Package a verified digital subsystem (e.g., RV32I core or systolic GEMM array) and/or a custom Sky130 analog macro into a Caravel `user_project_wrapper` or TinyTapeout tile, execute full-chip `Magic` DRC, `Netgen` LVS, antenna, density, and `OpenSTA` signoff checks, run gate-level SDF back-annotated `cocotb` simulation, and optionally submit to a TinyTapeout shuttle for physical QFN/PCB bring-up.
+            deliverable: Tapeout-ready GDSII archive passing foundry precheck (`mpw_precheck` / TinyTapeout CI), gate-level SDF simulation pass log, and silicon bring-up test plan.
+            url: https://github.com/TinyTapeout/tt-support-tools
+        competing_schools:
+          - "Full-reticle Caravel/Chipyard custom SoCs vs. ultra-low-cost multi-project TinyTapeout micro-tiles"
+          - "Open-source Sky130/GF180MCU/IHP130 academic tapeouts vs. proprietary commercial FinFET PDKs"
+        cross_domain_bridge: >-
+          Completes the full vertical stack from Physics & Computer Architecture (CE-1.2, CE-1.3) and Electrical PCB Bring-Up (EE-2.2, EE-3.1) to physical fabricated silicon.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Searched AnkiWeb ("ASIC", "tapeout", "Sky130", "Caravel", "TinyTapeout", "VLSI"), GitHub (iic-jku, awesome-anki), Reddit (r/chipdesign, r/Anki), and HN; no public shared or community-endorsed Anki decks exist covering full-chip Sky130 tapeout prechecks, ESD/I/O padframes, or post-silicon bring-up.
+
+capstones:
+  - id: cap-semi-digital-tapeout
+    title: DRC/LVS-Clean Sky130 Systolic-Array or RV32I ASIC GDSII Tapeout
+    stack: SystemVerilog, Verilator, cocotb, SymbiYosys, OpenLane 2, OpenSTA, Magic, Netgen, KLayout, Sky130 PDK (optional TinyTapeout shuttle)
+    goal: >-
+      Architect, formally verify, and tape out a pipelined RV32I core or 4x4/8x8 INT8 systolic-array accelerator in `sky130_fd_sc_hd`: pass constrained-random `cocotb` + `SymbiYosys` formal verification, close multi-corner setup/hold timing in `OpenSTA` via `OpenLane`, run gate-level SDF back-annotated simulation, and produce a DRC/LVS-clean GDSII ready for a TinyTapeout or Caravel shuttle.
+    resume_signal: Flagship ASIC engineering artifact demonstrating end-to-end RTL, verification, STA, and GDSII physical signoff mastery for NVIDIA, AMD, Apple Silicon, Tenstorrent, or CERN EP-ESE.
+    modules_synthesized:
+      - semi-s1-digital-vlsi
+      - semi-s2-sta-physical
+      - semi-s2-verification-dft
+      - semi-s3-tapeout-asic
+    url: https://tinytapeout.com/
+
+  - id: cap-semi-analog-bandgap
+    title: Sky130 Analog CMOS Op-Amp & Bandgap Reference Layout
+    stack: xschem, ngspice, pygmid/Python, Sky130 PDK, Magic, Netgen, KLayout
+    goal: >-
+      Design, simulate, and physically lay out a $g_m/I_D$-sized two-stage Miller-compensated CMOS operational amplifier paired with a Brokaw/sub-1V CMOS bandgap voltage reference in Sky130, achieving temperature stability across $-40^\circ\text{C}$ to $125^\circ\text{C}$, $> 60^\circ$ phase margin, Monte Carlo mismatch verification, and DRC/LVS-clean common-centroid `Magic` layout with post-layout PEX validation.
+    resume_signal: High-signal analog/mixed-signal IC portfolio artifact proving transistor-level sizing, layout matching, and parasitic-extracted signoff skills.
+    modules_synthesized:
+      - semi-s0-device-physics
+      - semi-s1-analog-ic
+      - semi-s3-tapeout-asic
+    url: https://github.com/iic-jku/analog-circuit-design
+
+career_bridges:
+  - specialty: Digital VLSI, Physical Design & Static Timing Closure
+    key_prerequisites: CMOS Digital VLSI, Logical Effort, OpenSTA/SDC, Floorplan/CTS/Routing, DRC/LVS
+    target_orgs:
+      - NVIDIA (GPU Physical Design & Timing Signoff)
+      - AMD (CPU/SoC Backend Implementation)
+      - Apple Silicon / Broadcom / Tenstorrent / SiFive
+    entry_pathways: Silicon Physical Design Internships, OpenROAD/OpenLane & TinyTapeout Tapeout Portfolio
+  - specialty: Analog & Mixed-Signal IC Design
+    key_prerequisites: Semiconductor Device Physics, gm/Id Methodology, OTAs, Bandgaps, Noise/Mismatch, Common-Centroid Layout
+    target_orgs:
+      - Texas Instruments / Analog Devices / Infineon
+      - CERN EP-ESE (Radiation-Hardened Front-End ASICs)
+      - Apple / Qualcomm / High-Speed SerDes Groups
+    entry_pathways: Analog/Mixed-Signal IC Internships, Sky130/IHP130 Open-Source Silicon Tapeouts
+  - specialty: RTL Design Verification, Formal Verification & DFT
+    key_prerequisites: SystemVerilog, cocotb/UVM, SVA Formal (BMC/k-induction), Scan Chains, ATPG, BIST
+    target_orgs:
+      - AMD / NVIDIA / Intel / Arm
+      - Cadence / Synopsys / Siemens EDA
+    entry_pathways: Design Verification & DFT Internships, Open-Source RISC-V Formal/cocotb Testbench Contributions
+  - specialty: Semiconductor Device Physics, Lithography & Process Integration
+    key_prerequisites: MOSFET/FinFET Electrostatics, BSIM Modeling, EUV/DUV Optics, Cleanroom Unit Processes
+    target_orgs:
+      - TSMC / Samsung Foundry / Intel Foundry
+      - ASML (EUV Computational Lithography & Metrology)
+      - Applied Materials / Lam Research / imec
+    entry_pathways: Device Modeling / Computational Lithography MS/PhD & Process Integration Roles

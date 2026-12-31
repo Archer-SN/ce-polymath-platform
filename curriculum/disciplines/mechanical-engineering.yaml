@@ -1,0 +1,450 @@
+id: mechanical-engineering
+title: Mechanical Engineering & Mechatronics
+subtitle: Continuum Solids, Thermal-Fluids & CAD/FEA/CFD (FreeCAD/CalculiX/OpenFOAM) into Actuators & MuJoCo Robotics
+category: stem
+status: flagship
+accent: peach
+summary: >-
+  A rigorous 4-stage Mechanical Engineering and Mechatronics curriculum built on the MIT, UC Berkeley, and ETH Zürich canon—bridging continuum statics, Lagrangian rigid-body dynamics, thermodynamics, heat transfer, and Navier-Stokes CFD into nonlinear FEA, quasi-direct-drive electromechanical actuation, and closed-loop MuJoCo robotics on an open-source Linux-first toolchain (FreeCAD, CalculiX, OpenFOAM, Python, MuJoCo).
+target_audience: >-
+  Systems, hardware, and physics-oriented engineers advancing into thermal-fluid hardware co-design (GPU cold plates, silicon packaging), precision machine design, high-bandwidth actuators, and legged or manipulation robotics.
+
+stages:
+  - id: me-stage-0
+    number: 0
+    title: Stage 0 — Continuum Statics, Solid Mechanics & Vibrations
+    summary: >-
+      Establishes tensor stress-strain analysis, beam/torsion mechanics, energy principles, and multi-degree-of-freedom modal vibrations before moving into finite-volume thermal-fluids and nonlinear finite element simulation.
+    modules:
+      - id: me-s0-statics-solids
+        code: ME-0.1
+        title: Statics, Continuum Stress & Mechanics of Materials
+        why_it_matters: >-
+          Every load-bearing frame, robotic link, and silicon-package heat spreader fails by yielding, buckling, or fatigue. Mastering equilibrium, stress/strain tensors, Mohr's circle, Euler-Bernoulli bending, and thermo-elastic mismatch prevents structural failure at the first-principles level.
+        prerequisites:
+          - phys-s1-classical
+          - phys-s0-multivar
+        math_or_conceptual_prereqs: Multivariable calculus, vector cross products, partial derivatives, and Newtonian free-body equilibrium.
+        courses:
+          - title: MIT OCW 2.001 — Mechanics & Materials I
+            institution: MIT
+            url: https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/
+            note: Core equilibrium, compatibility, constitutive laws, axial/torsion/bending loading, and thermal strain.
+          - title: MIT OCW 2.002 — Mechanics and Materials II
+            institution: MIT
+            instructor: David Parks & Lallit Anand
+            url: https://ocw.mit.edu/courses/2-002-mechanics-and-materials-ii-spring-2004/
+            note: Multi-axial von Mises/Tresca yield criteria, plasticity, fracture mechanics, and high-cycle fatigue.
+          - title: MIT OCW 3.11 — Mechanics of Materials
+            institution: MIT
+            instructor: David Roylance
+            url: https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/
+        books:
+          - tier: standard
+            title: Mechanics of Materials
+            author: Ferdinand P. Beer, E. Russell Johnston Jr., John T. DeWolf & David F. Mazurek
+          - tier: standard
+            title: "Engineering Mechanics: Statics"
+            author: R. C. Hibbeler
+          - tier: advanced
+            title: Theory of Elasticity (3rd Ed.)
+            author: S. P. Timoshenko & J. N. Goodier
+        labs:
+          - title: Parametric Cantilever & Stress-Concentration Bracket in FreeCAD + CalculiX
+            kind: simulation
+            stack: FreeCAD FEM Workbench, CalculiX (ccx), Gmsh, Python
+            description: >-
+              Model a stepped cantilever and filleted L-bracket in FreeCAD, mesh with Gmsh quadratic tetrahedra ($C3D10$), and run linear-elastic and thermal-expansion stress analyses in CalculiX across varying fillet radii and mesh densities.
+            deliverable: Parametric FreeCAD model plus mesh-convergence report matching analytical Euler-Bernoulli deflection and Peterson stress-concentration curves within 2%.
+            url: https://wiki.freecad.org/FEM_Workbench
+        competing_schools:
+          - Classical strength-of-materials (Euler-Bernoulli beam tables, shear/moment diagrams, Mohr's circle) vs. variational continuum elasticity (virtual work, Cauchy stress tensor $\sigma_{ij}$, and Airy stress functions).
+        cross_domain_bridge: >-
+          Directly informs thermal-expansion warpage (CTE mismatch) in GPU/ASIC packages and structural stiffness budgeting for robotic links.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Checked AnkiWeb, GitHub, and Reddit r/Anki/r/MechanicalEngineering for university statics and mechanics of materials decks; Physics - Mechanics (1386115447, +0/-0) and JEE Mechanics (914516326, +0/-0) lack community ratings and omit stress tensors/beam bending, Physics GRE (1148323968, +7/-1) has only ~9 intro mechanics formulas, and GitHub jupsh/anki-ap-physics-1 (0 stars) targets high-school AP Physics 1.
+
+      - id: me-s0-dynamics-vibrations
+        code: ME-0.2
+        title: Rigid-Body Dynamics, Modal Analysis & Mechanical Vibrations
+        why_it_matters: >-
+          High-speed machines and robotic limbs do not remain static: inertia tensors, Coriolis/centrifugal coupling, structural resonances, and frequency-response damping determine whether a closed-loop controller stabilizes or shakes hardware apart.
+        prerequisites:
+          - me-s0-statics-solids
+          - phys-s0-ode-pde
+        math_or_conceptual_prereqs: Second-order linear ODEs, matrix eigenvalues/eigenvectors, and Laplace/Fourier frequency response.
+        courses:
+          - title: MIT OCW 2.003SC — Engineering Dynamics
+            institution: MIT
+            instructor: J. Kim Vandiver
+            url: https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/
+            note: Rigid-body kinematics, angular momentum, Lagrange's equations, and 1-DOF/MDOF vibrations.
+          - title: MIT OCW 2.004 — Dynamics and Control II
+            institution: MIT
+            url: https://ocw.mit.edu/courses/2-004-dynamics-and-control-ii-spring-2008/
+        books:
+          - tier: standard
+            title: "Engineering Mechanics: Dynamics"
+            author: J. L. Meriam, L. G. Kraige & J. N. Bolton
+          - tier: standard
+            title: Mechanical Vibrations (6th Ed.)
+            author: Singiresu S. Rao
+          - tier: advanced
+            title: Analytical Dynamics
+            author: Haim Baruh
+        labs:
+          - title: Multi-DOF Modal Eigenvalue Solver & CalculiX Frequency-Response Analysis
+            kind: simulation
+            stack: Python (NumPy/SciPy), CalculiX (ccx), FreeCAD
+            description: >-
+              Derive mass and stiffness matrices $[M], [K]$ for a coupled 3-DOF spring-mass-damper and continuous beam, extract modal frequencies and mode shapes in Python, and cross-validate against CalculiX `*FREQUENCY` and `*STEADY STATE DYNAMICS` harmonic sweeps.
+            deliverable: State-space ODE modal validator and FRF Bode plot comparing analytical Rayleigh-damped resonance peaks against CalculiX FEA.
+            url: https://www.calculix.de/
+        competing_schools:
+          - Vectorial Newton-Euler free-body equations (explicit constraint forces) vs. analytical Lagrangian/Hamiltonian mechanics (generalized coordinates eliminating holonomic constraint forces).
+        cross_domain_bridge: >-
+          Establishes plant poles, anti-resonance zeros, and structural bandwidth limits for feedback control (EE-2.1) and robotic actuators (ME-2.2).
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Checked AnkiWeb, GitHub, and Reddit r/Anki/r/MechanicalEngineering for engineering dynamics and vibrations decks (Meriam & Kraige, Rao, MIT 2.003SC); AnkiWeb Physics - Mechanics (Imp. Formula) (323116821, +2/-0) fails the >= 3 thumbs-up threshold and omits rigid-body inertia tensors, Lagrange equations, and MDOF modal analysis.
+
+  - id: me-stage-1
+    number: 1
+    title: Stage 1 — Thermal Sciences, Heat Transfer & Computational Fluid Dynamics
+    summary: >-
+      Connects classical thermodynamics and multi-mode heat transfer to viscous Navier-Stokes fluid mechanics, turbulence closure, and finite-volume CFD simulation with OpenFOAM.
+    modules:
+      - id: me-s1-thermo-heat
+        code: ME-1.1
+        title: Engineering Thermodynamics & Conduction/Convection/Radiation Heat Transfer
+        why_it_matters: >-
+          Power density in modern GPUs, power electronics, and actuators is fundamentally thermally limited. First- and second-law exergy balances, transient Biot/Fourier conduction, convective Nusselt correlations, and microchannel thermal resistance dictate real hardware limits.
+        prerequisites:
+          - phys-s1-statmech
+          - phys-s0-ode-pde
+        math_or_conceptual_prereqs: Heat/diffusion PDEs, separation of variables, dimensional analysis (Biot, Fourier, Nusselt, Prandtl numbers), and equilibrium state variables.
+        courses:
+          - title: MIT OCW 2.51 — Intermediate Heat and Mass Transfer
+            institution: MIT
+            url: https://ocw.mit.edu/courses/2-51-intermediate-heat-and-mass-transfer-fall-2008/
+            note: Rigorous analytical and numerical conduction, laminar/turbulent convection, radiation networks, and heat exchangers.
+          - title: MIT OCW 16.050 — Thermal Energy
+            institution: MIT
+            url: https://ocw.mit.edu/courses/16-050-thermal-energy-fall-2002/
+            note: First and second laws, irreversibility, exergy/lost work, power cycles, and introduction to heat transfer.
+        books:
+          - tier: intuitive
+            title: A Heat Transfer Textbook (6th Ed.)
+            author: John H. Lienhard IV & John H. Lienhard V
+            url: https://ahtt.mit.edu/
+            note: Open-access MIT text with deep physical intuition across conduction, convection, boiling, and radiation.
+          - tier: standard
+            title: "Thermodynamics: An Engineering Approach"
+            author: Yunus A. Çengel & Michael A. Boles
+          - tier: advanced
+            title: Fundamentals of Heat and Mass Transfer
+            author: Theodore L. Bergman, Adrienne S. Lavine, Frank P. Incropera & David P. DeWitt
+        papers:
+          - title: High-Performance Heat Sinking for VLSI
+            authors: D. B. Tuckerman & R. F. W. Pease
+            year: 1981
+            venue: IEEE Electron Device Letters
+            url: https://doi.org/10.1109/EDL.1981.25367
+            note: Seminal microchannel liquid-cooling paper demonstrating $790\text{ W/cm}^2$ heat-flux dissipation with sub-$71^\circ\text{C}$ silicon rise.
+        labs:
+          - title: Transient 3D Heat-Spreader & Microchannel Thermal Resistance Solver
+            kind: simulation
+            stack: Python (NumPy/SciPy), CalculiX Thermal (*HEAT TRANSFER), ParaView
+            description: >-
+              Implement an implicit Crank-Nicolson 2D transient conduction solver in Python with convective Robin boundaries, then build a 3D copper heat-spreader with non-uniform GPU die hotspots in CalculiX to evaluate spreading resistance $R_{\text{spread}}$ and junction temperature $T_j$.
+            deliverable: Verified $R_{\theta,ja}$ thermal-network script plus ParaView 3D temperature-field and hotspot contour report.
+        competing_schools:
+          - Lumped-capacitance thermal RC network models (fast SPICE-compatible transient estimation) vs. 3D continuum PDE/FEM conjugate heat transfer (spatially resolved spreading and interface resistance).
+        cross_domain_bridge: >-
+          Directly couples with silicon power density and electro-thermal reliability (SEMI-0.1, EE-1.2) and prepares conjugate heat transfer CFD (ME-1.2).
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Checked AnkiWeb, GitHub, and Reddit r/Anki/r/EngineeringStudents for engineering thermodynamics and heat transfer decks; AnkiWeb Thermodynamics (803148055, +1/-0), Thermodynamics 1.1 (377915427, +1/-0), and PHYS3: Physical Thermodynamics and Fluids (1443720812, +0/-0) all fail the >= 3 thumbs-up threshold, and no GitHub deck >= 10 stars covers engineering heat transfer or thermal-fluid cycles.
+
+      - id: me-s1-fluids-cfd
+        code: ME-1.2
+        title: Fluid Mechanics, Turbulence Modeling & Computational Fluid Dynamics (OpenFOAM)
+        why_it_matters: >-
+          Incompressible and compressible Navier-Stokes equations, boundary-layer separation, pressure-drop scaling, and RANS/LES turbulence modeling underlie liquid cooling loops, aerodynamic drones, and hydraulic/pneumatic actuation.
+        prerequisites:
+          - me-s1-thermo-heat
+          - phys-s0-multivar
+        math_or_conceptual_prereqs: Vector calculus (divergence, curl, Reynolds transport theorem), index notation, and PDE discretization.
+        courses:
+          - title: MIT OCW 2.25 — Advanced Fluid Mechanics
+            institution: MIT
+            instructor: Gareth McKinley
+            url: https://ocw.mit.edu/courses/2-25-advanced-fluid-mechanics-fall-2013/
+            note: Continuum conservation laws, Navier-Stokes scaling, boundary layers, vorticity, and surface tension flows.
+          - title: MIT OCW 2.27 — Turbulent Flow and Transport
+            institution: MIT
+            url: https://ocw.mit.edu/courses/2-27-turbulent-flow-and-transport-spring-2002/
+          - title: ETH Zürich — Institute of Fluid Dynamics Education Portal
+            institution: ETH Zürich
+            url: https://ifd.ethz.ch/education.html
+        books:
+          - tier: standard
+            title: Fluid Mechanics
+            author: Frank M. White
+          - tier: advanced
+            title: "An Introduction to Computational Fluid Dynamics: The Finite Volume Method"
+            author: H. K. Versteeg & W. Malalasekera
+          - tier: advanced
+            title: Turbulent Flows
+            author: Stephen B. Pope
+        labs:
+          - title: OpenFOAM FVM Channel Flow & Conjugate Heat Transfer (chtMultiRegionFoam)
+            kind: simulation
+            stack: OpenFOAM, FreeCAD CfdOF, snappyHexMesh, ParaView, Python
+            description: >-
+              Construct a 2D/3D finned cooling channel mesh with prism boundary layers ($y^+ < 1$), solve steady incompressible flow via `simpleFoam` ($k$-$\omega$ SST) and coupled solid-fluid heat transfer via `chtMultiRegionFoam`, and benchmark numerical pressure drop against Darcy-Weisbach correlations.
+            deliverable: OpenFOAM case directory, grid-independence convergence table, $\Delta P$ vs. flow-rate curve, and ParaView velocity/temperature plots.
+            url: https://www.openfoam.com/documentation/tutorial-guide
+        competing_schools:
+          - RANS turbulence closures ($k$-$\epsilon$, $k$-$\omega$ SST for industrial design speed) vs. Large-Eddy Simulation (LES) and Direct Numerical Simulation (DNS) resolving unsteady vortex shedding and transition.
+        cross_domain_bridge: >-
+          Provides fluid-side convective coefficients and pumping-power curves for data-center liquid cold plates and UAV aerodynamic drag modeling.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Checked AnkiWeb, GitHub, and Reddit r/Anki/r/MechanicalEngineering for fluid mechanics and CFD decks; PHYS3: Physical Thermodynamics and Fluids (1443720812, +0/-0) fails the >= 3 thumbs-up threshold, old AnkiWeb Fluid Dynamics links (1179611299) are missing/removed, and no GitHub repository >= 10 stars covers Navier-Stokes, boundary layers, or finite-volume CFD.
+
+  - id: me-stage-2
+    number: 2
+    title: Stage 2 — Machine Design, CAD/FEA & Mechatronic Actuation
+    summary: >-
+      Synthesizes mechanics of materials, dynamics, power electronics, and feedback control into precision CAD assemblies, nonlinear CalculiX finite-element verification, and high-torque BLDC/PMSM actuators.
+    modules:
+      - id: me-s2-machine-cad-fea
+        code: ME-2.1
+        title: Machine Design, Parametric CAD & Nonlinear Finite Element Analysis
+        why_it_matters: >-
+          Translating analytical sizing into manufacturable hardware requires exact-constraint kinematic design, bearing/gear/shaft fatigue margining, and nonlinear contact finite-element verification before cutting metal or ordering CNC/3D parts.
+        prerequisites:
+          - me-s0-statics-solids
+          - me-s0-dynamics-vibrations
+        math_or_conceptual_prereqs: Weak-form Galerkin variational calculus, isoparametric Jacobian mapping, and Goodman/Soderberg multiaxial fatigue criteria.
+        courses:
+          - title: MIT OCW 2.092 — Finite Element Analysis of Solids and Fluids I
+            institution: MIT
+            instructor: Klaus-Jürgen Bathe
+            url: https://ocw.mit.edu/courses/2-092-finite-element-analysis-of-solids-and-fluids-i-fall-2009/
+            note: Principle of virtual work, isoparametric elements, numerical integration, and convergence requirements.
+          - title: ETH Zürich — Method of Finite Elements I
+            institution: ETH Zürich
+            instructor: Eleni Chatzi
+            url: https://chatzi.ibk.ethz.ch/education/method-of-finite-elements-i.html
+          - title: MIT OCW 2.75 — Precision Machine Design
+            institution: MIT
+            instructor: Alexander H. Slocum
+            url: https://ocw.mit.edu/courses/2-75-precision-machine-design-fall-2001/
+        books:
+          - tier: standard
+            title: Shigley's Mechanical Engineering Design
+            author: Richard G. Budynas & J. Keith Nisbett
+          - tier: advanced
+            title: Finite Element Procedures (2nd Ed.)
+            author: Klaus-Jürgen Bathe
+          - tier: advanced
+            title: Precision Machine Design
+            author: Alexander H. Slocum
+        labs:
+          - title: Parametric Cycloidal/Planetary Gearbox CAD & Nonlinear CalculiX Contact FEA
+            kind: simulation
+            stack: FreeCAD (PartDesign/Assembly), CalculiX (ccx), Gmsh, Python
+            description: >-
+              Design a parametric cycloidal or planetary reduction stage in FreeCAD, script a 2D/3D plane-strain or full-3D CalculiX contact simulation (`*CONTACT PAIR`) for tooth/pin loading, and verify Hertzian contact stress and modified Goodman fatigue safety factors.
+            deliverable: Parametric FreeCAD STEP/FCStd repository + nonlinear CalculiX contact stress and fatigue safety-factor report.
+            url: https://wiki.freecad.org/FEM_CalculiX
+        competing_schools:
+          - Classical empirical handbook sizing (Shigley AGMA gear factors, Hertz closed-form formulas) vs. nonlinear continuum FEA (finite-strain kinematics, penalty/augmented-Lagrangian contact, and topology optimization).
+        cross_domain_bridge: >-
+          Produces validated inertia, stiffness, and STEP/STL geometry exported directly into MuJoCo multi-body simulations (ME-3.1) and thermal enclosures.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Checked AnkiWeb, GitHub, and Reddit r/Anki/r/MechanicalEngineering for machine design, CAD, and FEA decks; AnkiWeb Engineering Math (1714885469, +0/-0) has 0 ratings, referenced Machine Elements decks (800924967, 1324796328, 1238805904) are missing on AnkiWeb, and libishm1/Math4Stone on GitHub has 0 stars.
+
+      - id: me-s2-mechatronics-actuators
+        code: ME-2.2
+        title: Mechatronics, Quasi-Direct-Drive Actuators & Real-Time Embedded Control
+        why_it_matters: >-
+          Modern dynamic robots and precision stages replace stiff, high-ratio gearboxes with low-ratio planetary quasi-direct-drive BLDC actuators running kHz-rate Field-Oriented Control (FOC) torque loops—demanding unified mastery of power inverters, motor electromagnetics, encoders, and real-time control.
+        prerequisites:
+          - me-s0-dynamics-vibrations
+          - ee-s1-power-electronics
+          - ee-s2-feedback-control
+        math_or_conceptual_prereqs: Clarke/Park $dq0$ transformations, state-space discrete-time control, and electromechanical gyrator/transformer analogies.
+        courses:
+          - title: MIT OCW 2.737 — Mechatronics
+            institution: MIT
+            url: https://ocw.mit.edu/courses/2-737-mechatronics-fall-2014/
+            note: Real-time computation, analog/sensor interfacing, power amplifiers, actuators, and closed-loop electromechanical labs.
+          - title: MIT OCW 2.14 — Analysis and Design of Feedback Control Systems
+            institution: MIT
+            url: https://ocw.mit.edu/courses/2-14-analysis-and-design-of-feedback-control-systems-spring-2014/
+          - title: UC Berkeley EE C128 / ME C134 — Feedback Control Systems
+            institution: UC Berkeley
+            url: https://inst.eecs.berkeley.edu/~ee128/
+        books:
+          - tier: standard
+            title: Introduction to Mechatronics and Measurement Systems
+            author: David G. Alciatore
+          - tier: standard
+            title: Feedback Control of Dynamic Systems (8th Ed.)
+            author: Gene F. Franklin, J. David Powell & Abbas Emami-Naeini
+        papers:
+          - title: "Mini Cheetah: A Platform for Pushing the Limits of Dynamic Quadruped Control"
+            authors: Benjamin Katz, Jared Di Carlo & Sangbae Kim
+            year: 2019
+            venue: IEEE ICRA
+            url: https://doi.org/10.1109/ICRA.2019.8793865
+            note: Blueprint for compact quasi-direct-drive (6:1 planetary) brushless actuators enabling impact-mitigating dynamic locomotion.
+        labs:
+          - title: PMSM Field-Oriented Control (FOC) & Coupled Actuator Thermal/Torque Co-Sim
+            kind: hardware
+            stack: Python (NumPy/SciPy), ngspice, FreeCAD, ODrive / VESC / STM32 (optional bench)
+            description: >-
+              Simulate a 3-phase PMSM with Clarke/Park transformations, SVPWM modulation, and cascaded current/velocity PI loops in Python coupled to a thermal winding model ($I^2 R$ Joule heating). Optionally flash and log closed-loop torque step responses on an ODrive, VESC, or STM32 BLDC bench setup.
+            deliverable: Coupled $d$-$q$ FOC torque-bandwidth and winding thermal-limit simulation report (plus optional hardware step-response CSV).
+            url: https://docs.odriverobotics.com/
+        competing_schools:
+          - High-ratio harmonic-drive position-controlled actuators (high stiffness, poor backdrivability) vs. quasi-direct-drive BLDC actuators (transparent torque control, high impact resilience, lower peak static efficiency).
+        cross_domain_bridge: >-
+          Direct hardware-software bridge connecting Electrical Engineering power/control (EE-1.2, EE-2.1) with physical robot actuation (ME-3.1).
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Checked AnkiWeb, GitHub, and Reddit r/ControlTheory/r/ECE/r/Anki for mechatronics, FOC motor control, and feedback control decks; no AnkiWeb deck meets >= 3 net-positive votes for mechatronics or control theory, and GitHub mikael-ros/LTH-Anki (5 stars) fails the >= 10 stars threshold.
+
+  - id: me-stage-3
+    number: 3
+    title: Stage 3 — Robotics, Multi-Body Physics & Autonomous Systems
+    summary: >-
+      Unifies Lie-group rigid-body kinematics, contact-rich multi-body dynamics, and optimal/underactuated control (LQR, trajectory optimization, MPC) in high-fidelity MuJoCo physical simulation.
+    modules:
+      - id: me-s3-robotics-phys-sys
+        code: ME-3.1
+        title: Robot Kinematics, Multi-Body Dynamics & Closed-Loop Physical Systems
+        why_it_matters: >-
+          Articulated manipulators and legged robots live on $SE(3)$ Lie groups subject to unilateral contact constraints, friction cones, and actuator torque bounds. Mastering spatial inertia, RNEA/ABA dynamics, and LQR/MPC in MuJoCo closes the full CAD-to-control loop.
+        prerequisites:
+          - me-s1-fluids-cfd
+          - me-s2-machine-cad-fea
+          - me-s2-mechatronics-actuators
+        math_or_conceptual_prereqs: Matrix Lie groups $SO(3)/SE(3)$, twists/wrenches, convex quadratic programming, and dynamic programming / LQR.
+        courses:
+          - title: MIT 6.832 — Underactuated Robotics
+            institution: MIT
+            instructor: Russ Tedrake
+            url: https://ocw.mit.edu/courses/6-832-underactuated-robotics-spring-2009/
+            note: Nonlinear dynamics, Lyapunov verification, iLQR/trajectory optimization, and hybrid legged/aerial control.
+          - title: ETH Zürich 151-0851-00L — Robot Dynamics
+            institution: ETH Zürich
+            instructor: Marco Hutter
+            url: https://rsl.ethz.ch/education-students/lectures/robotdynamics.html
+            note: Kinematics, multi-body dynamics, inverse dynamics control, operational-space control, and legged systems.
+          - title: MIT OCW 2.12 — Introduction to Robotics
+            institution: MIT
+            instructor: Harry Asada
+            url: https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/
+        books:
+          - tier: standard
+            title: "Modern Robotics: Mechanics, Planning, and Control"
+            author: Kevin M. Lynch & Frank C. Park
+            url: https://hades.mech.northwestern.edu/index.php/Modern_Robotics
+            note: Screw-theory $SE(3)$ product-of-exponentials formulation with open Python/MATLAB library.
+          - tier: advanced
+            title: "Underactuated Robotics: Algorithms for Walking, Running, Swimming, Flying, and Manipulation"
+            author: Russ Tedrake
+            url: https://underactuated.csail.mit.edu/
+          - tier: advanced
+            title: Rigid Body Dynamics Algorithms
+            author: Roy Featherstone
+        papers:
+          - title: "MuJoCo: A physics engine for model-based control"
+            authors: Emanuel Todorov, Tom Erez & Yuval Tassa
+            year: 2012
+            venue: IEEE/RSJ IROS
+            url: https://doi.org/10.1109/IROS.2012.6386109
+            note: Convex contact optimization and generalized-coordinate Featherstone dynamics powering modern robotics and RL.
+        labs:
+          - title: FreeCAD-to-MuJoCo 6-DOF Manipulator with Computed-Torque & LQR/MPC Control
+            kind: simulation
+            stack: Python, MuJoCo, Pinocchio / SciPy, FreeCAD (URDF/MJCF)
+            description: >-
+              Export a multi-link robotic arm or hopper from FreeCAD with FEA-derived mass/inertia tensors into MuJoCo MJCF, verify analytical Product-of-Exponentials kinematics and RNEA inverse dynamics against MuJoCo, and implement an operational-space computed-torque and LQR/MPC controller under payload disturbances.
+            deliverable: Reproducible MuJoCo simulation repo demonstrating sub-millimeter $SE(3)$ trajectory tracking, contact stability, and joint-torque saturation handling.
+            url: https://mujoco.readthedocs.io/
+        competing_schools:
+          - Model-based optimal control (LQR, operational-space QP, MPC with explicit rigid-body models) vs. simulation-trained reinforcement learning (PPO/SAC in massively parallel MuJoCo with domain randomization).
+        cross_domain_bridge: >-
+          Connects directly to AI/ML Systems reinforcement learning and embedded real-time firmware (EE-3.1, CE-0.1).
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Checked AnkiWeb, GitHub, and Reddit r/robotics/r/Anki for robotics kinematics, Modern Robotics, Underactuated Robotics, and MuJoCo control decks; AnkiWeb has no qualifying robotics/dynamics deck with >= 3 thumbs up, while GitHub libishm1/Math4Stone (0 stars) and darigovresearch/Wikipedia-Glossary-of-Robotics-Flashcards (1 star) fail the >= 10 stars threshold.
+
+capstones:
+  - id: cap-me-gpu-coldplate
+    title: High-Density GPU Liquid Cold-Plate Electro-Thermo-Mechanical Co-Design
+    stack: FreeCAD, CalculiX (ccx), OpenFOAM (chtMultiRegionFoam), ParaView, Python
+    goal: >-
+      Design a copper skived-fin or microchannel liquid cold plate for a $>700\text{ W}$ GPU package in FreeCAD, run coupled fluid-solid conjugate heat transfer in OpenFOAM to extract pressure drop $\Delta P$ and junction temperature $T_j$, and perform thermo-mechanical bolt-preload and thermal-warpage stress analysis in CalculiX.
+    resume_signal: High-signal thermal-mechanical hardware artifact for NVIDIA/AMD datacenter cooling, AI server thermal engineering, and semiconductor packaging teams.
+    modules_synthesized:
+      - me-s0-statics-solids
+      - me-s1-thermo-heat
+      - me-s1-fluids-cfd
+      - me-s2-machine-cad-fea
+
+  - id: cap-me-mujoco-manipulator
+    title: Full-Stack CAD + FEA + MuJoCo Closed-Loop Robotic Manipulator
+    stack: FreeCAD, CalculiX (ccx), MuJoCo, Pinocchio, Python, ODrive/STM32 (optional bench)
+    goal: >-
+      Parametrically model a 6-DOF manipulator or quasi-direct-drive leg in FreeCAD, validate link deflection and peak-torque modal frequencies in CalculiX, export inertial/collision meshes to MuJoCo MJCF, and close a high-bandwidth operational-space MPC/LQR + simulated $d$-$q$ FOC torque loop.
+    resume_signal: End-to-end physical-AI and mechatronics portfolio project bridging mechanical CAD/FEA, actuator dynamics, and model-based robotics control.
+    modules_synthesized:
+      - me-s0-dynamics-vibrations
+      - me-s2-machine-cad-fea
+      - me-s2-mechatronics-actuators
+      - me-s3-robotics-phys-sys
+
+career_bridges:
+  - specialty: Datacenter Thermal, Liquid Cooling & Silicon Packaging Co-Design
+    key_prerequisites: Heat Transfer (ME-1.1), OpenFOAM CFD (ME-1.2), Continuum Stress & CTE Warpage (ME-0.1), FEA (ME-2.1)
+    target_orgs:
+      - NVIDIA (DGX/NVL Thermal & Mechanical Systems)
+      - AMD / Intel / TSMC Packaging & CoWoS Thermal Teams
+      - AWS / Google / Meta Datacenter Hardware Engineering
+    entry_pathways: Hardware Thermal/Mechanical Engineering Internships, OpenFOAM/CalculiX Co-Design Portfolios
+  - specialty: Robotics, Mechatronics & Dynamic Actuation Engineering
+    key_prerequisites: Dynamics & Vibrations (ME-0.2), CAD & Contact FEA (ME-2.1), FOC Actuators (ME-2.2), MuJoCo Robotics (ME-3.1)
+    target_orgs:
+      - Boston Dynamics / ETH RSL Spinouts (ANYbotics) / Agility Robotics
+      - Figure / Physical Intelligence / Skild AI / Google DeepMind Robotics
+      - Tesla Optimus / SpaceX / Aerospace Flight Actuation Groups
+    entry_pathways: Mechatronics & Controls Internships, Open-Source MuJoCo/Pinocchio Simulation & Actuator Hardware Builds
+  - specialty: Precision Machine Design & Computational Mechanics (FEA/CFD)
+    key_prerequisites: Mechanics of Materials (ME-0.1), Vibrations (ME-0.2), Nonlinear FEA (ME-2.1), CFD (ME-1.2)
+    target_orgs:
+      - ASML (EUV Wafer Stage & Precision Mechatronics)
+      - Zeiss / Applied Materials / CERN Mechanical & Cryogenic Engineering
+      - Ansys / Altair / Open-Source CAE & Robotics Tooling
+    entry_pathways: Precision Engineering & CAE Simulation Roles, MS/PhD Research at MIT, ETH Zürich, or UC Berkeley

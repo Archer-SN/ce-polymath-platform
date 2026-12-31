@@ -137,6 +137,9 @@ export const DISCIPLINE_NAV_LABELS: Record<string, string> = {
   "quant-trading": "Quant",
   philosophy: "Philosophy",
   "meta-learning": "Meta-Learn",
+  "electrical-electronics": "EE",
+  "semiconductors-vlsi": "VLSI",
+  "mechanical-engineering": "MechEng",
   economics: "Economics",
   "international-relations": "IR",
 };
@@ -152,6 +155,9 @@ const DISCIPLINE_ORDER = [
   "quant-trading",
   "philosophy",
   "meta-learning",
+  "electrical-electronics",
+  "semiconductors-vlsi",
+  "mechanical-engineering",
   "economics",
   "international-relations",
 ];
@@ -189,6 +195,13 @@ const DISCIPLINE_GROUP_DEFS: Array<{
     subtitle: "Buddhism, Stoicism & psychology of emotions paired with polymathic learning, memory & problem-solving",
     kind: "flagship",
     ids: ["philosophy", "meta-learning"],
+  },
+  {
+    id: "hardware-silicon-physical",
+    title: "Hardware, Silicon & Physical Engineering",
+    subtitle: "Circuits, power/RF PCB, FinFET/CMOS VLSI Sky130 tapeout, thermal/FEA/CFD & robotics-mechatronics",
+    kind: "flagship",
+    ids: ["electrical-electronics", "semiconductors-vlsi", "mechanical-engineering"],
   },
   {
     id: "secondary-contextual",

@@ -5,7 +5,7 @@ A curated, graduate-and-industry-grade curriculum portal for advanced computer e
 ## Curriculum Domain
 
 **Discipline**:
-A top-level field of study in the curriculum across 12 Disciplines: 10 Flagship (Computer Engineering, Distributed Systems & BFT, AI/ML Systems & LLM Inference, Security Research, Infrastructure Internals, Physics, Quantum Computing, Quantitative Trading, Philosophy/Contemplative Traditions & Psychology of Emotions, and Polymathic Meta-Learning) plus 2 Secondary contextual disciplines (Economics and International Relations).
+A top-level field of study in the curriculum across 15 Disciplines: 13 Flagship (Computer Engineering, Distributed Systems & BFT, AI/ML Systems & LLM Inference, Security Research, Infrastructure Internals, Physics, Quantum Computing, Quantitative Trading, Philosophy/Contemplative Traditions & Psychology of Emotions, Polymathic Meta-Learning, Electrical Engineering & Electronics, Semiconductor Engineering & VLSI Silicon, and Mechanical Engineering & Mechatronics) plus 2 Secondary contextual disciplines (Economics and International Relations).
 _Avoid_: Subject, category, topic, track
 
 **Stage**:
