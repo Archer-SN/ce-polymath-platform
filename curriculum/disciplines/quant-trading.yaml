@@ -22,8 +22,8 @@ stages:
         why_it_matters: >-
           No-arbitrage pricing, Brownian motion, Itô's lemma, Girsanov's theorem, and martingale control underlie every rigorous model of risk, derivatives, and optimal market-making.
         prerequisites:
-          - phys-s0-linalg-hilbert
-          - phys-s0-hep-stats
+          - math-s0-linear-algebra
+          - math-s2-probability
           - phys-s0-ode-pde
         courses:
           - title: MIT 18.600 — Probability and Random Variables
@@ -87,6 +87,7 @@ stages:
         prerequisites:
           - quant-s0-prob-stoch
           - mlsys-s0-ml-math
+          - math-s2-math-stats
         courses:
           - title: MIT 18.S096 — Volatility Modeling, Factor Models & Time Series Modules
             institution: MIT

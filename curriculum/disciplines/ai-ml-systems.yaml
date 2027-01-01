@@ -22,8 +22,9 @@ stages:
         why_it_matters: >-
           You cannot optimize what you do not understand mathematically. Backpropagation, attention scaling, rotary embeddings, Chinchilla compute-optimal frontiers, and RL/DPO post-training dictate every memory and FLOP bottleneck in modern AI systems.
         prerequisites:
-          - phys-s0-linalg-hilbert
-          - phys-s0-hep-stats
+          - math-s0-linear-algebra
+          - math-s2-probability
+          - math-s2-math-stats
           - ce-s0-systems-c
         courses:
           - title: Stanford CS336 — Language Modeling from Scratch

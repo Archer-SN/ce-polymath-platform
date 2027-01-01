@@ -120,6 +120,14 @@ interface ClassProfileSeed {
 }
 
 const CLASS_PROFILES: Record<string, ClassProfileSeed> = {
+  mathematics: {
+    className: "Axiomatic Architect",
+    archetype: "Pure & Statistical Theorist",
+    tier: "Foundation",
+    motto: "Forges proof fluency across abstract linear algebra, measure-theoretic analysis, probability, and statistical inference",
+    primaryWeapon: "Axler, Rudin, Durrett & Casella-Berger",
+    base: { mat: 100, sys: 56, phy: 44, res: 98, crf: 84 },
+  },
   physics: {
     className: "Natural Philosopher",
     archetype: "First-Principles Theorist",

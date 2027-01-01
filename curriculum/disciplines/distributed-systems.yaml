@@ -113,7 +113,7 @@ stages:
         prerequisites:
           - ce-s0-perf-modeling
           - phys-s0-ode-pde
-          - phys-s0-hep-stats
+          - math-s2-probability
         courses:
           - title: MIT OCW 6.262 — Discrete Stochastic Processes
             institution: MIT

@@ -291,7 +291,7 @@ stages:
           From rocket thrust-vectoring and FOC motor drives to atomic force microscopes and PLLs, feedback turns unstable or uncertain physical plants into precision instruments—governed by controllability, observability, Nyquist stability, LQR optimality, and Kalman state estimation.
         prerequisites:
           - ee-s0-signals-dsp
-          - phys-s0-linalg-hilbert
+          - math-s0-linear-algebra
         math_or_conceptual_prereqs: >-
           Eigenvalues/matrix exponentials $e^{At}$, Laplace/Z-domain poles and zeros, and quadratic optimization.
         courses:

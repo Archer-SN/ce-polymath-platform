@@ -14,7 +14,7 @@ stages:
     number: 0
     title: Stage 0 — Mathematical Foundations for Physics
     summary: >-
-      Builds proof-based linear algebra, differential equations, complex/Fourier analysis, probability, and manifold/tensor geometry—explicitly unlocking both Quantum Mechanics and General Relativity independently.
+      Builds multivariable calculus, differential equations, complex/Fourier analysis, and manifold/tensor geometry—explicitly paired with the standalone Mathematics discipline (Linear Algebra & Probability) to unlock both Quantum Mechanics and General Relativity.
     modules:
       - id: phys-s0-multivar
         code: PHYS-0.1
@@ -89,53 +89,8 @@ stages:
               evidence: "AnkiWeb: 8 thumbs up, 0 thumbs down (8 positive reviews); aligned with UIUC MATH 285 and Boyce & DiPrima 10th ed."
               note: "Covers first/second-order ODEs, oscillations, Laplace/Fourier series, and boundary value problems with MathJax derivations."
 
-      - id: phys-s0-linalg-hilbert
-        code: PHYS-0.3
-        title: Proof-Based Linear Algebra & Hilbert Spaces
-        why_it_matters: >-
-          Proof-based linear algebra is the single biggest force multiplier for jumping from rote engineering math to effortless understanding of quantum operators, tensor spaces, and symmetry representations.
-        prerequisites: []
-        courses:
-          - title: MIT OCW 18.06SC — Linear Algebra
-            institution: MIT
-            instructor: Gilbert Strang
-            url: https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/
-          - title: MIT OCW 18.065 — Matrix Methods in Data Analysis, Signal Processing, and Machine Learning
-            institution: MIT
-            instructor: Gilbert Strang
-            url: https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/
-        books:
-          - tier: standard
-            title: Introduction to Linear Algebra
-            author: Gilbert Strang
-          - tier: standard
-            title: "Linear Algebra Done Right (4th Ed.)"
-            author: Sheldon Axler
-            url: https://linear.axler.net/
-            note: Proof-based operator view that bridges directly into Shankar's QM and Quantum Computing.
-          - tier: advanced
-            title: Linear Algebra
-            author: Georgi E. Shilov
-        labs:
-          - title: Spectral Operator & SVD Hermitian Diagonalizer
-            kind: coding
-            stack: C++20 (Eigen) / Python
-            description: >-
-              Implement QR iteration and SVD from scratch to diagonalize symmetric tridiagonal Hamiltonians and compute spectral decompositions of Hermitian operators.
-            deliverable: Benchmark comparing numerical orthogonality error against LAPACK/Eigen.
-        anki_decks:
-          status: available
-          decks:
-            - title: "Mathematics by Brian Spiering (Linear Algebra subdeck)"
-              url: https://github.com/MilesCranmer/anki_science/blob/master/math_ml_statistics/Mathematics_by_Brian_Spiering.apkg
-              source: github
-              access: free
-              evidence: "GitHub: 267 stars on MilesCranmer/anki_science; Mathematics::Linear Algebra subdeck contains 368 cards (246 unique notes)"
-              card_count: 368
-              note: "Covers matrix algebra, rank-nullity, kernels, norms, trace/determinant identities, and least squares (MIT 18.06/18.065); supplement with self-made cards for Axler's proof-based operator theory and infinite-dimensional Hilbert spaces."
-
       - id: phys-s0-complex-fourier
-        code: PHYS-0.4
+        code: PHYS-0.3
         title: Complex Analysis, Fourier Transforms & Green's Functions
         why_it_matters: >-
           Wick rotations, Feynman propagators, residue theorem for scattering/loop integrals, dispersion relations, and linear wave response.
@@ -178,62 +133,14 @@ stages:
               card_count: 61
               note: "Covers complex logarithms, isolated singularities, Cauchy integral formula, conformal maps, and the generalized residue formula; supplement with custom cards for Fourier transforms and Green's functions."
 
-      - id: phys-s0-hep-stats
-        code: PHYS-0.5
-        title: Applied Probability & Statistical Physics Methods
-        why_it_matters: >-
-          Measure-theoretic intuition, Poisson/Gaussian processes, Bayesian inference, and maximum-likelihood estimation power statistical mechanics, quantum error correction, ML systems, and quantitative finance alike.
-        prerequisites:
-          - phys-s0-multivar
-        courses:
-          - title: MIT OCW 18.05 — Introduction to Probability and Statistics
-            institution: MIT
-            url: https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/
-          - title: PDG Review — Probability & Statistics
-            institution: Particle Data Group (LBNL/CERN)
-            url: https://pdg.lbl.gov/2024/reviews/contents_sports.html
-        books:
-          - tier: standard
-            title: Introduction to Probability
-            author: Dimitri P. Bertsekas & John N. Tsitsiklis
-          - tier: standard
-            title: Statistical Data Analysis
-            author: Glen Cowan
-          - tier: advanced
-            title: "Probability Theory: The Logic of Science"
-            author: E. T. Jaynes
-        labs:
-          - title: Bayesian vs. Profile-Likelihood Inference Monte Carlo Suite
-            kind: simulation
-            stack: Python, SciPy, iminuit
-            description: >-
-              Simulate Poisson/Gaussian signal-plus-background datasets with nuisance parameters, comparing Bayesian posterior credible intervals against profile-likelihood ratios and asymptotic significance formulas.
-            deliverable: Statistical hypothesis-testing benchmark notebook.
-        anki_decks:
-          status: available
-          decks:
-            - title: "🍒 MIT 6.3700[6.041SC] Intro to Probability"
-              url: https://ankiweb.net/shared/info/74486892
-              source: ankiweb
-              access: free
-              evidence: "AnkiWeb: 28 thumbs up, 0 thumbs down (28 positive reviews); aligned with MIT OCW 6.041SC and Bertsekas & Tsitsiklis"
-              note: "Directly aligned with Bertsekas & Tsitsiklis's Introduction to Probability listed in this module."
-            - title: "Probability Theory and Mathematical Statistics (MilesCranmer/anki_science)"
-              url: https://github.com/MilesCranmer/anki_science/blob/master/math_ml_statistics/Probability_Theory_and_Mathematical_Statistics.apkg
-              source: github
-              access: free
-              evidence: "GitHub: 267 stars on MilesCranmer/anki_science; contains 413 cards (254 notes) by Marcus Helmer alongside Bayesian_Statistics.apkg (48 notes)"
-              card_count: 413
-              note: "Covers measure/discrete probability spaces, Bayes' theorem, inference, and statistical distributions."
-
       - id: phys-s0-tensors-groups
-        code: PHYS-0.6
+        code: PHYS-0.4
         title: Differential Geometry, Tensor Calculus & Lie Groups
         why_it_matters: >-
           Smooth manifolds, covariant derivatives, Riemann curvature, and Lie algebras ($SO(3), SU(2), SU(3), U(1)$) directly unlock **General Relativity** (independent of Quantum Mechanics!) and **Gauge Theory / Standard Model**.
         prerequisites:
           - phys-s0-multivar
-          - phys-s0-linalg-hilbert
+          - math-s0-linear-algebra
         courses:
           - title: Lectures on the Geometric Anatomy of Theoretical Physics
             institution: FAU Erlangen-Nürnberg
@@ -295,7 +202,7 @@ stages:
         prerequisites:
           - phys-s0-multivar
           - phys-s0-ode-pde
-          - phys-s0-linalg-hilbert
+          - math-s0-linear-algebra
         courses:
           - title: MIT OCW 8.01SC — Classical Mechanics
             institution: MIT
@@ -423,7 +330,7 @@ stages:
         why_it_matters: >-
           Lorentz invariance, Minkowski metric signature, proper time, and 4-vector covariance unify space and time—showing why magnetism is a relativistic effect and setting up both GR and QFT.
         prerequisites:
-          - phys-s0-linalg-hilbert
+          - math-s0-linear-algebra
           - phys-s0-tensors-groups
           - phys-s1-em
         courses:
@@ -461,7 +368,7 @@ stages:
           Partition functions, ensembles, entropy, Fermi-Dirac/Bose-Einstein statistics, critical phase transitions, and Monte Carlo importance sampling bridge microscopic laws to macroscopic emergence—and mirror Euclidean path integrals and diffusion/energy-based ML.
         prerequisites:
           - phys-s0-multivar
-          - phys-s0-hep-stats
+          - math-s2-probability
           - phys-s1-classical
         courses:
           - title: MIT OCW 8.044 — Statistical Physics I
@@ -510,7 +417,7 @@ stages:
         why_it_matters: >-
           Dirac bra-ket formalism, spin/angular momentum, perturbation theory, entanglement, and scattering—directly feeding Quantum Computing, Quantum Field Theory, and Philosophy of Physics.
         prerequisites:
-          - phys-s0-linalg-hilbert
+          - math-s0-linear-algebra
           - phys-s0-complex-fourier
           - phys-s1-waves-optics
         courses:

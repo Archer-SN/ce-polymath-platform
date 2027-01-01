@@ -62,7 +62,7 @@ stages:
           Modern distributed systems, Sigstore signing, WireGuard tunnels, TLS 1.3, and BFT consensus depend on AEAD, signatures, Merkle trees, threshold cryptography, and rigorous reduction-based security assumptions.
         prerequisites:
           - ce-s0-systems-c
-          - phys-s0-hep-stats
+          - math-s2-probability
         courses:
           - title: Stanford CS255 — Introduction to Cryptography
             institution: Stanford University

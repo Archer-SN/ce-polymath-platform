@@ -22,7 +22,7 @@ stages:
         why_it_matters: >-
           Real quantum hardware never stays in pure states—density operators ($\rho$), partial traces, Kraus noise channels ($T_1$/$T_2$ decoherence), and von Neumann entropy govern every error budget and fidelity benchmark.
         prerequisites:
-          - phys-s0-linalg-hilbert
+          - math-s0-linear-algebra
           - phys-s1-qm
         courses:
           - title: Caltech Physics 219 / CS 219 — Quantum Computation (Lecture Notes)
@@ -203,7 +203,7 @@ stages:
         prerequisites:
           - qc-s0-hilbert-qubits
           - qc-s1-algorithms
-          - phys-s0-hep-stats
+          - math-s2-probability
         courses:
           - title: Surviving as a Quantum Computer in a Classical World (Textbook & Lectures)
             institution: University of Maryland / Perimeter Institute

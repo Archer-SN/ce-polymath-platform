@@ -37,10 +37,11 @@ const EXPECTED_DISCIPLINES = new Map([
   ["electrical-electronics", 7],
   ["infrastructure-internals", 7],
   ["international-relations", 4],
+  ["mathematics", 8],
   ["mechanical-engineering", 7],
   ["meta-learning", 6],
   ["philosophy", 9],
-  ["physics", 17],
+  ["physics", 15],
   ["quant-trading", 7],
   ["quantum-computing", 7],
   ["security-research", 7],
@@ -452,14 +453,14 @@ describe("1. Schema & Validator Contract", () => {
   });
 });
 
-describe("2. 15 Disciplines / 113 Modules Coverage & Quality", () => {
-  it("all 15 discipline YAML files exist, total 113 modules, and satisfy Anki deck quality invariants", () => {
+describe("2. 16 Disciplines / 119 Modules Coverage & Quality", () => {
+  it("all 16 discipline YAML files exist, total 119 modules, and satisfy Anki deck quality invariants", () => {
     const files = fs
       .readdirSync(DISCIPLINES_DIR)
       .filter((f) => f.endsWith(".yaml") || f.endsWith(".yml"))
       .sort();
 
-    assert.equal(files.length, 15, `Expected 15 discipline YAML files, found ${files.length}`);
+    assert.equal(files.length, 16, `Expected 16 discipline YAML files, found ${files.length}`);
 
     let totalModules = 0;
     const seenDisciplineIds = new Set();
@@ -570,8 +571,8 @@ describe("2. 15 Disciplines / 113 Modules Coverage & Quality", () => {
       );
     }
 
-    assert.equal(seenDisciplineIds.size, 15, "Must cover all 15 expected disciplines");
-    assert.equal(totalModules, 113, `Expected 113 total modules across 15 disciplines, found ${totalModules}`);
+    assert.equal(seenDisciplineIds.size, 16, "Must cover all 16 expected disciplines");
+    assert.equal(totalModules, 119, `Expected 119 total modules across 16 disciplines, found ${totalModules}`);
   });
 
   it("node curriculum/scripts/validate.mjs exits 0 on the repository", () => {
@@ -584,12 +585,12 @@ describe("2. 15 Disciplines / 113 Modules Coverage & Quality", () => {
       0,
       `validate.mjs failed (exit ${res.status}):\n${res.stdout}\n${res.stderr}`
     );
-    assert.match(res.stdout, /15 disciplines,\s*113 modules/);
+    assert.match(res.stdout, /16 disciplines,\s*119 modules/);
   });
 });
 
 describe("3. Curated List Synchronization (docs/anki-decks.md)", () => {
-  it("docs/anki-decks.md exists and mentions all 15 disciplines and 113 module codes/titles", () => {
+  it("docs/anki-decks.md exists and mentions all 16 disciplines and 119 module codes/titles", () => {
     assert.ok(fs.existsSync(CURATED_DOC_PATH), "docs/anki-decks.md must exist");
     const docText = fs.readFileSync(CURATED_DOC_PATH, "utf8");
     const normalizedDoc = normalizeText(docText);
@@ -630,7 +631,7 @@ describe("3. Curated List Synchronization (docs/anki-decks.md)", () => {
       }
     }
 
-    assert.equal(checkedModules, 113, "Expected to verify 113 modules in docs/anki-decks.md");
+    assert.equal(checkedModules, 119, "Expected to verify 119 modules in docs/anki-decks.md");
   });
 
   it("node curriculum/scripts/generate-anki-decks.mjs --check exits 0", () => {
@@ -653,7 +654,7 @@ describe("3. Curated List Synchronization (docs/anki-decks.md)", () => {
 describe("4. Portal Build Artifacts (portal/dist/)", () => {
   const requirePortalDist = process.env.REQUIRE_PORTAL_DIST === "1";
 
-  it("portal/dist/api/urls.json and all 15 discipline HTML pages render Anki decks and gap statuses", (t) => {
+  it("portal/dist/api/urls.json and all 16 discipline HTML pages render Anki decks and gap statuses", (t) => {
     if (!fs.existsSync(PORTAL_DIST_DIR)) {
       if (requirePortalDist) {
         assert.fail("REQUIRE_PORTAL_DIST=1 is set, but portal/dist does not exist");

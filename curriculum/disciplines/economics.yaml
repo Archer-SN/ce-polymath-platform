@@ -71,7 +71,7 @@ stages:
           Correlation proves nothing in macroeconomics or policy—instrumental variables, difference-in-differences, regression discontinuity, and synthetic controls separate real causal effects from noise.
         prerequisites:
           - econ-s0-micro-game
-          - phys-s0-hep-stats
+          - math-s2-math-stats
         courses:
           - title: MIT OCW 14.32 — Econometric Data Science
             institution: MIT

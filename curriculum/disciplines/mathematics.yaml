@@ -1,0 +1,548 @@
+id: mathematics
+title: "Mathematics — From Proof Foundations to Modern Analysis, Probability & Statistics"
+subtitle: "Proof Fluency, Abstract & Numerical Linear Algebra, Real/Measure/Functional Analysis, Measure-Theoretic Probability & Mathematical Statistics"
+category: stem
+status: flagship
+accent: blue
+summary: >-
+  A proof-first 4-stage mathematics curriculum built to move seamlessly between abstract structures, rigorous arguments, analysis, measure-theoretic probability, and mathematical statistics. Starts with selective proof diagnostics rather than elementary arithmetic, develops Linear Algebra (Axler + Strang + Trefethen-Bau) alongside Real Analysis (Abbott → Rudin/Pugh/Tao), and advances through Measure Theory (Stein-Shakarchi → Folland), Probability (Blitzstein → Rosenthal → Durrett), Mathematical Statistics (Casella-Berger → van der Vaart), and Functional Analysis / High-Dimensional Theory.
+target_audience: >-
+  Computer Engineering and Physics students who have computational math exposure but want genuine proof fluency and research-level maturity across Pure/Applied Mathematics, Theoretical ML, Quantitative Research, Quantum Information, and Mathematical Physics.
+
+stages:
+  - id: math-stage-0
+    number: 0
+    title: Stage 0 — Proof Fluency & Abstract Linear Algebra
+    summary: >-
+      Establishes mathematical language, logic, and proof construction through diagnostic problem-solving while building abstract vector-space and operator fluency alongside computational linear algebra.
+    modules:
+      - id: math-s0-proofs
+        code: MATH-0.1
+        title: "Mathematical Language, Logic & Proof Construction"
+        why_it_matters: >-
+          Exposure to engineering calculus does not guarantee proof fluency. Mastering sets, mappings, equivalence classes, cardinality, quantifiers, contradiction, induction, and counterexample construction turns mathematical reading into independent mathematical creation.
+        prerequisites: []
+        courses:
+          - title: "MIT OCW 6.042J — Mathematics for Computer Science"
+            institution: MIT
+            url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/
+            note: "Covers logic, quantifiers, induction, relations, cardinality, and discrete proof construction."
+        books:
+          - tier: intuitive
+            title: "Book of Proof"
+            author: Richard Hammack
+            url: https://richardhammack.github.io/BookOfProof/
+            note: "Free, accessible introduction to mathematical proofs; use selectively to close gaps."
+          - tier: standard
+            title: "How to Prove It: A Structured Approach"
+            author: Daniel J. Velleman
+            note: "Primary reference for logic, quantifiers, sets, relations, and proof strategy."
+          - tier: advanced
+            title: "Naive Set Theory"
+            author: Paul R. Halmos
+            note: "Mathematically mature treatment of sets, functions, order, and cardinality."
+        labs:
+          - title: "8-Problem Mathematical Diagnostic, Theorem Notebook & Counterexample Log"
+            kind: applied-inquiry
+            stack: "LaTeX / Markdown, Git"
+            description: >-
+              Independently solve and write full proofs for the 8 diagnostic problems: (1) subspace intersection, (2) bounded monotone convergence, (3) countability of $\mathbb{Q}$, (4) continuous non-uniformly continuous function, (5) pairwise vs. mutual independence, (6) Bernoulli moments, (7) coin-flip MLE, and (8) why unbiasedness need not minimize MSE. Initialize a structured `mathematics/` repository with separate folders for theorems, counterexamples, problem journal, and error log.
+            deliverable: "Diagnostic proof dossier plus initialized theorem/counterexample/error-log repository."
+        anki_decks:
+          status: available
+          decks:
+            - title: "dzackgarza/math-flashcards — Logic::Set Theory"
+              url: https://github.com/dzackgarza/math-flashcards/blob/main/decks/Logic/Set%20Theory.md
+              source: github
+              access: free
+              card_count: 10
+              evidence: "GitHub: 30 stars on dzackgarza/math-flashcards; 10 graduate Markdown-to-apkg cards covering set theory, countability, and Zorn's Lemma"
+              note: "Concise graduate set-theory cards covering cardinality and Zorn's Lemma; supplement with personal cards for proof templates and counterexamples."
+            - title: "Logic, Probability, and Applied Epistemology"
+              url: https://ankiweb.net/shared/info/3158098502
+              source: ankiweb
+              access: free
+              card_count: 224
+              evidence: "AnkiWeb: 4 thumbs up, 0 thumbs down (4 reviews, 224 notes)"
+              note: "Covers formal logical deduction, quantifiers, and probabilistic reasoning based on Gensler and Skyrms."
+
+      - id: math-s0-linear-algebra
+        code: MATH-0.2
+        title: "Abstract Linear Algebra, Spectral Theory & Multilinear Operators"
+        why_it_matters: >-
+          Proof-based linear algebra is the single greatest force multiplier across quantum mechanics, tensor networks, ML/attention, covariance geometry, least squares, and differential equations—bridging finite-dimensional matrices to bounded operators on Hilbert spaces.
+        prerequisites:
+          - math-s0-proofs
+        courses:
+          - title: "MIT OCW 18.06SC — Linear Algebra"
+            institution: MIT
+            instructor: Gilbert Strang
+            url: https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/
+            note: "Computational and geometric companion for the four fundamental subspaces, orthogonality, and matrix factorizations."
+          - title: "UC Berkeley MATH 110 — Abstract Linear Algebra"
+            institution: UC Berkeley
+            url: https://undergraduate.catalog.berkeley.edu/courses/1145111
+            note: "Theoretical undergraduate benchmark for abstract vector spaces, transformations, and canonical forms."
+          - title: "MIT OCW 18.065 — Matrix Methods in Data Analysis, Signal Processing, and Machine Learning"
+            institution: MIT
+            instructor: Gilbert Strang
+            url: https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/
+        books:
+          - tier: intuitive
+            title: "Introduction to Linear Algebra"
+            author: Gilbert Strang
+            note: "Computational companion alongside Axler; strong geometric intuition for least squares and SVD."
+          - tier: standard
+            title: "Linear Algebra Done Right (4th Ed.)"
+            author: Sheldon Axler
+            url: https://linear.axler.net/
+            note: "Primary proof-oriented text developing linear operators, invariant subspaces, and spectral theory before determinants."
+          - tier: standard
+            title: "Linear Algebra"
+            author: "Stephen H. Friedberg, Arnold J. Insel & Lawrence E. Spence"
+            note: "Alternative systematic proof-based text balancing abstract theory with determinants and canonical forms."
+          - tier: advanced
+            title: "Linear Algebra"
+            author: "Kenneth Hoffman & Ray Kunze"
+            note: "Abstract reference for canonical forms and dual/quotient spaces after completing a first proof course."
+          - tier: advanced
+            title: "Matrix Analysis"
+            author: "Roger A. Horn & Charles R. Johnson"
+            note: "Save for advanced matrix inequalities, spectral perturbation, and matrix functions."
+        labs:
+          - title: "Gaussian Elimination, Four Fundamental Subspaces & Spectral Operator Diagonalizer"
+            kind: coding
+            stack: "Python (NumPy/SciPy) or C++20 (Eigen)"
+            description: >-
+              Implement row reduction with partial pivoting, rank/nullspace basis extraction, Gram-Schmidt orthogonal projection, and QR/SVD spectral decomposition of symmetric Hermitian operators from scratch; compare numerical orthogonality error against LAPACK/Eigen.
+            deliverable: "Tested linear-algebra library + orthogonality/projection error benchmark notebook."
+        anki_decks:
+          status: available
+          decks:
+            - title: "Mathematics by Brian Spiering (Linear Algebra subdeck)"
+              url: https://github.com/MilesCranmer/anki_science/blob/master/math_ml_statistics/Mathematics_by_Brian_Spiering.apkg
+              source: github
+              access: free
+              card_count: 368
+              evidence: "GitHub: 267 stars on MilesCranmer/anki_science; Mathematics::Linear Algebra subdeck contains 368 cards (246 unique notes)"
+              note: "Covers matrix algebra, rank-nullity, kernels, norms, trace/determinant identities, and least squares (MIT 18.06/18.065); supplement with self-made cards for Axler's operator proofs."
+            - title: "dzackgarza/math-flashcards — Algebra::Modules and Linear Algebra"
+              url: https://github.com/dzackgarza/math-flashcards/blob/main/decks/Algebra/Modules%20and%20Linear%20Algebra.md
+              source: github
+              access: free
+              card_count: 21
+              evidence: "GitHub: 30 stars on dzackgarza/math-flashcards; 21 graduate cards covering linear algebra counterexamples, modules, and canonical forms"
+              note: "Graduate-level theorem and counterexample cards compiled from Markdown via ankdown-for-math."
+
+  - id: math-stage-1
+    number: 1
+    title: Stage 1 — Rigorous Real Analysis & Numerical Linear Algebra
+    summary: >-
+      Builds epsilon-delta rigor, completeness, compactness, uniform convergence, and metric-space topology alongside floating-point stability, conditioning, and iterative Krylov solvers.
+    modules:
+      - id: math-s1-real-analysis
+        code: MATH-1.1
+        title: "Rigorous Real Analysis, Metric Spaces & Topology"
+        why_it_matters: >-
+          Analysis is the backbone of convergence proofs, optimization, probability, and mathematical physics. Knowing why completeness, compactness, and uniform convergence are required separates mathematical fluency from memorizing calculus formulas.
+        prerequisites:
+          - math-s0-proofs
+          - math-s0-linear-algebra
+        courses:
+          - title: "MIT OCW 18.100B — Real Analysis"
+            institution: MIT
+            url: https://ocw.mit.edu/courses/18-100b-real-analysis-spring-2025/
+            note: "Emphasizes rigorous proof construction, metric spaces, convergence, differentiation, and integration with 2025 notes and 10 problem sets."
+          - title: "MIT OCW 18.100C — Real Analysis"
+            institution: MIT
+            url: https://ocw.mit.edu/courses/18-100c-real-analysis-fall-2012/
+            note: "Compressed Rudin-based syllabus model for demanding proof practice."
+        books:
+          - tier: intuitive
+            title: "Understanding Analysis"
+            author: Stephen Abbott
+            note: "Recommended first proof-based analysis text if epsilon-delta and proof construction need rebuilding."
+          - tier: standard
+            title: "Principles of Mathematical Analysis"
+            author: Walter Rudin
+            note: "Primary rigorous benchmark covering metric spaces, sequences, differentiation, Riemann-Stieltjes integration, and uniform convergence."
+          - tier: standard
+            title: "Real Mathematical Analysis"
+            author: Charles Chapman Pugh
+            note: "Geometric, example-rich companion ideal when Rudin's compressed proofs feel opaque."
+          - tier: advanced
+            title: "Analysis I & II"
+            author: Terence Tao
+            note: "Extended systematic construction of real numbers, analysis, and multivariable differentiation/integration."
+        labs:
+          - title: "Pointwise vs. Uniform Convergence, Pathological Functions & Quadrature Lab"
+            kind: simulation
+            stack: "Python, NumPy, Matplotlib"
+            description: >-
+              Construct continuous function sequences converging pointwise to discontinuous limits, visualize partial sums of Weierstrass nowhere-differentiable approximations, and study numerical differentiation/integration error scaling—explicitly documenting why simulations suggest theorems rather than prove them.
+            deliverable: "Reproducible analysis experiments notebook paired with written proof notes."
+        anki_decks:
+          status: available
+          decks:
+            - title: "dzackgarza/math-flashcards — Topology::Point-Set Topology"
+              url: https://github.com/dzackgarza/math-flashcards/blob/main/decks/Topology/Point-Set%20Topology.md
+              source: github
+              access: free
+              card_count: 35
+              evidence: "GitHub: 30 stars on dzackgarza/math-flashcards; 35 graduate cards covering compactness, connectedness, and metric/topological spaces"
+              note: "Covers compactness, local compactness, separation axioms, and topological definitions supporting metric-space analysis; supplement with custom Rudin Ch. 1-7 epsilon-delta cards."
+
+      - id: math-s1-numerical-linalg
+        code: MATH-1.2
+        title: "Numerical Linear Algebra, Conditioning & Krylov Solvers"
+        why_it_matters: >-
+          Exact mathematical correctness breaks down in finite precision. Conditioning, backward stability, Householder QR/SVD, and preconditioned Krylov methods bridge pure linear algebra directly into GPU computing, scientific simulation, and ML systems.
+        prerequisites:
+          - math-s0-linear-algebra
+          - math-s1-real-analysis
+        courses:
+          - title: "MIT OCW 18.335J — Introduction to Numerical Methods"
+            institution: MIT
+            url: https://ocw.mit.edu/courses/18-335j-introduction-to-numerical-methods-spring-2019/
+        books:
+          - tier: standard
+            title: "Numerical Linear Algebra"
+            author: "Lloyd N. Trefethen & David Bau III"
+            note: "Core text for conditioning, stability, QR, SVD algorithms, eigenvalue iterations, and Krylov methods."
+          - tier: advanced
+            title: "Matrix Computations"
+            author: "Gene H. Golub & Charles F. Van Loan"
+            note: "Definitive reference for structured matrix algorithms and numerical stability."
+        labs:
+          - title: "Ill-Conditioning Audit, Householder QR/SVD & Preconditioned Conjugate Gradient"
+            kind: coding
+            stack: "Python (NumPy/SciPy) or Julia / C++20"
+            description: >-
+              Compare classical Gram-Schmidt, modified Gram-Schmidt, and Householder QR orthogonality loss on ill-conditioned Hilbert matrices; measure forward vs. backward error; implement Conjugate Gradient and verify convergence rate bounds as a function of condition number $\kappa(A)$.
+            deliverable: "Numerical stability benchmark report with conditioning curves and preconditioning ablation."
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Checked AnkiWeb and GitHub (awesome-anki, MilesCranmer/anki_science, dzackgarza/math-flashcards) for Trefethen & Bau, numerical linear algebra, matrix conditioning, backward stability, and Krylov subspace methods; no community-approved deck exists meeting >=3 thumbs-up or >=10 GitHub stars.
+
+  - id: math-stage-2
+    number: 2
+    title: Stage 2 — Measure Theory, Probability & Mathematical Statistics
+    summary: >-
+      Unifies integration and probability via measure spaces $(\Omega, \mathcal{F}, P)$—connecting Lebesgue convergence theorems, martingales, and stochastic processes straight to rigorous statistical inference, Bayesian updating, and regression.
+    modules:
+      - id: math-s2-measure-theory
+        code: MATH-2.1
+        title: "Measure Theory, Lebesgue Integration & $L^p$ Spaces"
+        why_it_matters: >-
+          Measure theory generalizes integration from curves to arbitrary measurable spaces—unlocking Monotone/Dominated Convergence, Fubini-Tonelli, Radon-Nikodym derivatives, $L^p$ spaces, and the rigorous foundation of modern probability and functional analysis.
+        prerequisites:
+          - math-s1-real-analysis
+        courses:
+          - title: "MIT OCW 18.125 — Measure and Integration"
+            institution: MIT
+            url: https://ocw.mit.edu/courses/18-125-measure-and-integration-fall-2003/
+            note: "Covers measurable spaces, Lebesgue integration, monotone convergence, Fatou's lemma, and dominated convergence."
+        books:
+          - tier: standard
+            title: "Real Analysis: Measure Theory, Integration, and Hilbert Spaces"
+            author: "Elias M. Stein & Rami Shakarchi"
+            note: "Preferred guided introduction bridging Lebesgue integration, Fourier analysis, and Hilbert spaces."
+          - tier: standard
+            title: "Real Analysis"
+            author: "Halsey L. Royden & Patrick M. Fitzpatrick"
+            note: "Classic substantial alternative perspective on measure and integration."
+          - tier: advanced
+            title: "Real Analysis: Modern Techniques and Their Applications"
+            author: Gerald B. Folland
+            note: "Primary graduate-level reference for measure theory, signed measures, Radon-Nikodym, and $L^p$ spaces."
+        labs:
+          - title: "Lebesgue Convergence Counterexample Portfolio & Radon-Nikodym Study"
+            kind: applied-inquiry
+            stack: "LaTeX / Markdown, Python"
+            description: >-
+              Construct explicit counterexamples demonstrating failure of Monotone Convergence, Fatou's Lemma, Dominated Convergence, and Fubini-Tonelli when individual hypotheses are dropped (e.g., sliding/escaping bumps, non-integrable dominating functions, non-sigma-finite spaces), plus a written proof note explaining conditional expectation as a Radon-Nikodym derivative.
+            deliverable: "Structured counterexample dossier with written proofs and visual plots of escaping mass."
+        anki_decks:
+          status: available
+          decks:
+            - title: "dzackgarza/math-flashcards — Analysis::Real Analysis"
+              url: https://github.com/dzackgarza/math-flashcards/blob/main/decks/Analysis/Real%20Analysis.md
+              source: github
+              access: free
+              card_count: 74
+              evidence: "GitHub: 30 stars on dzackgarza/math-flashcards; 74 graduate cards covering Fatou's Lemma, MCT, DCT, Lebesgue integration, and Lp spaces"
+              note: "Strong graduate measure-theory card set covering convergence theorems, product measures, and $L^p$ inequalities."
+
+      - id: math-s2-probability
+        code: MATH-2.2
+        title: "Probability Theory — From Combinatorics to Measure-Theoretic Martingales"
+        why_it_matters: >-
+          Builds probabilistic reasoning first via conditioning, distributions, and limit theorems, then unifies it inside $(\Omega, \mathcal{F}, P)$ with expectation as Lebesgue integral $\mathbb{E}[X] = \int_\Omega X\,dP$, almost-sure/in-probability/weak convergence, martingales, Markov chains, and Brownian motion.
+        prerequisites:
+          - math-s0-linear-algebra
+          - math-s2-measure-theory
+        courses:
+          - title: "Harvard STAT 110 — Introduction to Probability (Online Textbook & Resources)"
+            institution: Harvard University
+            instructor: Joseph K. Blitzstein
+            url: https://probabilitybook.net/
+            note: "Free online edition of Blitzstein & Hwang's Introduction to Probability; best first stop for conditioning and probabilistic intuition."
+          - title: "MIT OCW 18.600 — Probability and Random Variables"
+            institution: MIT
+            instructor: Scott Sheffield
+            url: https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/
+            note: "Structured problem sets, midterms, and finals across discrete and continuous probability."
+          - title: "MIT OCW 18.175 — Theory of Probability"
+            institution: MIT
+            url: https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/
+            note: "Graduate milestone covering limit theorems, Lévy processes, Brownian motion, conditioning, and martingales."
+        books:
+          - tier: intuitive
+            title: "Introduction to Probability (2nd Ed.)"
+            author: "Joseph K. Blitzstein & Jessica Hwang"
+            url: https://probabilitybook.net/
+            note: "Primary introductory probability text building intuition in conditioning, distributions, and Markov chains."
+          - tier: standard
+            title: "A First Look at Rigorous Probability Theory"
+            author: Jeffrey S. Rosenthal
+            note: "Clean bridge from elementary probability to measure-theoretic proofs."
+          - tier: standard
+            title: "Probability: Theory and Examples (5th Ed.)"
+            author: Rick Durrett
+            url: https://services.math.duke.edu/~rtd/PTE/pte.html
+            note: "Primary graduate probability text covering convergence modes, CLT, martingales, and stochastic processes."
+          - tier: advanced
+            title: "Probability and Measure"
+            author: Patrick Billingsley
+            note: "Classical measure-theoretic reference unifying integration and probability."
+          - tier: advanced
+            title: "Foundations of Modern Probability"
+            author: Olav Kallenberg
+            note: "Selective advanced graduate reference after Durrett."
+        labs:
+          - title: "Modes of Convergence, Martingale Stopping & Brownian Motion Monte Carlo Suite"
+            kind: simulation
+            stack: "Python, NumPy, SciPy"
+            description: >-
+              Simulate the typewriter sequence (converges in probability and $L^p$ without almost-sure convergence), verify WLLN/SLLN/CLT rates versus heavy-tailed Cauchy sums, implement Markov chain stationary-distribution convergence, and simulate optional stopping on random walks and Brownian paths.
+            deliverable: "Simulation notebook contrasting $X_n \\xrightarrow{a.s.} X$, $X_n \\xrightarrow{P} X$, and $X_n \\xrightarrow{d} X$ with theoretical explanations."
+        anki_decks:
+          status: available
+          decks:
+            - title: "🍒 MIT 6.3700[6.041SC] Intro to Probability"
+              url: https://ankiweb.net/shared/info/74486892
+              source: ankiweb
+              access: free
+              card_count: 420
+              evidence: "AnkiWeb: 28 thumbs up, 0 thumbs down (28 positive reviews); aligned with MIT OCW 6.041SC and Bertsekas & Tsitsiklis"
+              note: "Clean MathJax deck covering probability spaces, conditioning, limit theorems, and Markov processes."
+            - title: "Probability Theory and Mathematical Statistics (MilesCranmer/anki_science)"
+              url: https://github.com/MilesCranmer/anki_science/blob/master/math_ml_statistics/Probability_Theory_and_Mathematical_Statistics.apkg
+              source: github
+              access: free
+              card_count: 413
+              evidence: "GitHub: 267 stars on MilesCranmer/anki_science; contains 413 cards (254 notes) by Marcus Helmer alongside Bayesian_Statistics.apkg (48 notes)"
+              note: "Covers formal probability axioms, distributions, expectations, and mathematical statistics."
+            - title: "Probability Distributions"
+              url: https://ankiweb.net/shared/info/264225465
+              source: ankiweb
+              access: free
+              card_count: 8
+              evidence: "AnkiWeb: 4 thumbs-up, 0 thumbs-down; 4 positive user reviews"
+              note: "Ultra-concise reference cards for PDF, CDF, mean, variance, and MGF of core distributions."
+
+      - id: math-s2-math-stats
+        code: MATH-2.3
+        title: "Mathematical Statistics, Inference, Bayesian Methods & Regression"
+        why_it_matters: >-
+          Inverts probability: given observations $X_1, \ldots, X_n \sim P_\theta$, what can be inferred rigorously about $\theta$? Masters sufficiency, Cramér-Rao, Rao-Blackwell, Neyman-Pearson testing, Bayesian updating, MCMC, and the linear-algebraic geometry of regression.
+        prerequisites:
+          - math-s0-linear-algebra
+          - math-s2-probability
+        courses:
+          - title: "MIT OCW 18.650 — Statistics for Applications"
+            institution: MIT
+            url: https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/
+            note: "Covers estimation, testing, regression, Bayesian methods, and PCA."
+          - title: "MIT OCW 18.655 — Mathematical Statistics"
+            institution: MIT
+            url: https://ocw.mit.edu/courses/18-655-mathematical-statistics-spring-2016/
+            note: "Graduate benchmark covering decision theory, estimation, hypothesis testing, and asymptotic theory."
+        books:
+          - tier: intuitive
+            title: "Mathematical Statistics and Data Analysis"
+            author: John A. Rice
+            note: "Accessible bridge from probability into modeling, estimation, and inference."
+          - tier: standard
+            title: "Statistical Inference (2nd Ed.)"
+            author: "George Casella & Roger L. Berger"
+            note: "Primary mathematical statistics text covering point estimation, sufficiency, testing, intervals, and asymptotic evaluation."
+          - tier: standard
+            title: "All of Statistics: A Concise Course in Statistical Inference"
+            author: Larry Wasserman
+            note: "Broad compact bridge linking classical statistical inference with modern statistical learning."
+          - tier: advanced
+            title: "Testing Statistical Hypotheses"
+            author: "Erich L. Lehmann & Joseph P. Romano"
+            note: "Specialized graduate reference on optimal hypothesis testing and decision theory."
+        labs:
+          - title: "MLE vs. Shrinkage MSE, Bootstrap Intervals & MCMC Posterior Sampler"
+            kind: coding
+            stack: "Python, NumPy, SciPy"
+            description: >-
+              Empirically compare unbiased MLE against biased shrinkage estimators verifying $\operatorname{MSE}(\hat\theta) = \operatorname{Var}(\hat\theta) + \operatorname{Bias}(\hat\theta)^2$, plot Neyman-Pearson likelihood-ratio power curves against the Cramér-Rao bound, build bootstrap confidence intervals, and implement Metropolis-Hastings and Gibbs samplers from scratch for conjugate and non-conjugate posteriors.
+            deliverable: "Inference benchmark suite comparing frequentist, bootstrap, and Bayesian estimators under misspecification."
+        anki_decks:
+          status: available
+          decks:
+            - title: "Basic statistical terms and intuition"
+              url: https://ankiweb.net/shared/info/1910277426
+              source: ankiweb
+              access: free
+              card_count: 186
+              evidence: "AnkiWeb: 4 thumbs up, 0 thumbs down (3 reviews, 186 notes)"
+              note: "Intuition-focused cards covering regression, independence, cross-validation, and causality."
+            - title: "Statistics by Brian Spiering"
+              url: https://ankiweb.net/shared/info/1185285155
+              source: ankiweb
+              access: free
+              card_count: 830
+              evidence: "AnkiWeb: 3 thumbs up, 0 thumbs down (3 reviews, 830 notes)"
+              note: "Broad statistical foundations covering distributions, hypothesis testing, regression, and Bayesian inference."
+
+  - id: math-stage-3
+    number: 3
+    title: Stage 3 — Functional Analysis, Asymptotics & High-Dimensional Theory
+    summary: >-
+      Unifies linear algebra, measure theory, probability, and statistics at graduate research maturity—operators on Banach/Hilbert spaces, asymptotic statistics, convex optimization, and high-dimensional concentration inequalities.
+    modules:
+      - id: math-s3-functional-highdim
+        code: MATH-3.1
+        title: "Functional Analysis, Asymptotic Statistics & High-Dimensional Probability"
+        why_it_matters: >-
+          Infinite-dimensional Hilbert spaces ($L^2$), compact spectral operators, Hahn-Banach, convex duality, asymptotic normality, and matrix concentration bounds form the shared language of quantum mechanics, PDEs, theoretical ML, and quantitative research.
+        prerequisites:
+          - math-s1-numerical-linalg
+          - math-s2-measure-theory
+          - math-s2-probability
+          - math-s2-math-stats
+        courses:
+          - title: "MIT OCW 18.102 — Introduction to Functional Analysis"
+            institution: MIT
+            url: https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/
+            note: "Covers normed/Banach/Hilbert spaces, bounded and compact operators, Hahn-Banach, and spectral theory."
+          - title: "MIT OCW 18.655 — Mathematical Statistics (Asymptotics & Decision Theory)"
+            institution: MIT
+            url: https://ocw.mit.edu/courses/18-655-mathematical-statistics-spring-2016/
+        books:
+          - tier: standard
+            title: "Functional Analysis"
+            author: Peter D. Lax
+            note: "Strong mathematical and applied treatment of Banach/Hilbert spaces and operator theory."
+          - tier: advanced
+            title: "Functional Analysis"
+            author: Walter Rudin
+            note: "Concise, demanding graduate functional-analysis reference."
+          - tier: standard
+            title: "High-Dimensional Probability"
+            author: Roman Vershynin
+            url: https://www.math.uci.edu/~rvershyn/papers/HDP-book/HDP-book.html
+            note: "Free online text covering sub-Gaussian concentration, random matrices, and geometric functional analysis."
+          - tier: advanced
+            title: "Asymptotic Statistics"
+            author: A. W. van der Vaart
+            note: "Graduate reference for asymptotic efficiency, empirical processes, and weak convergence."
+          - tier: advanced
+            title: "High-Dimensional Statistics: A Non-Asymptotic Viewpoint"
+            author: Martin J. Wainwright
+            note: "Modern theory of concentration inequalities, sparse recovery, and minimax bounds."
+          - tier: standard
+            title: "Convex Optimization"
+            author: "Stephen Boyd & Lieven Vandenberghe"
+            url: https://web.stanford.edu/~boyd/cvxbook/
+            note: "Free canonical optimization bridge for ML, control, and quantitative risk."
+          - tier: standard
+            title: "The Elements of Statistical Learning"
+            author: "Trevor Hastie, Robert Tibshirani & Jerome Friedman"
+            url: https://hastie.su.domains/ElemStatLearn/
+            note: "Free applied/theoretical bridge into modern statistical learning and regularization."
+        labs:
+          - title: "Spectral Integral-Operator Approximation, Matrix Concentration & High-Dimensional Lasso"
+            kind: coding
+            stack: "Python, NumPy, SciPy"
+            description: >-
+              Discretize compact Hilbert-Schmidt integral operators to verify eigenvalue decay and spectral approximation error; simulate empirical random-matrix spectra against the Marchenko-Pastur law and matrix Bernstein bounds; map sparse Lasso recovery phase transitions in the high-dimensional $p \gg n$ regime.
+            deliverable: "Research-style monograph notebook connecting operator spectra, concentration bounds, and Lasso recovery curves."
+        anki_decks:
+          status: available
+          decks:
+            - title: "dzackgarza/math-flashcards — Analysis::Functional Analysis"
+              url: https://github.com/dzackgarza/math-flashcards/blob/main/decks/Analysis/Functional%20Analysis.md
+              source: github
+              access: free
+              card_count: 7
+              evidence: "GitHub: 30 stars on dzackgarza/math-flashcards; 7 graduate cards covering Riesz Representation, Banach/Hilbert spaces, and bounded linear operators"
+              note: "Compact graduate reference for Riesz Representation and operator definitions; supplement with personal cards for Hahn-Banach, Open Mapping, Uniform Boundedness, and concentration inequalities."
+
+capstones:
+  - id: math-cap-numlinalg
+    title: "From-Scratch Numerical Linear Algebra & Krylov Engine"
+    stack: "Python (NumPy) or C++20"
+    goal: >-
+      Build an educational numerical linear-algebra engine implementing LU with pivoting, Householder QR, Golub-Reinsch/Jacobi SVD, and Preconditioned Conjugate Gradient with automated backward-error and conditioning diagnostics against LAPACK.
+    resume_signal: "Demonstrates rare mastery uniting proof-based linear algebra with finite-precision scientific computing stability."
+    modules_synthesized:
+      - math-s0-linear-algebra
+      - math-s1-real-analysis
+      - math-s1-numerical-linalg
+  - id: math-cap-prob-stats
+    title: "Measure-Theoretic Monte Carlo & Bayesian/Frequentist Inference Benchmark"
+    stack: "Python, NumPy, SciPy, LaTeX"
+    goal: >-
+      Pair a rigorous theorem/counterexample monograph (convergence modes, Radon-Nikodym conditional expectation, Cramér-Rao, Neyman-Pearson) with a reproducible simulation suite benchmarking MLE, James-Stein shrinkage, bootstrap CIs, and Metropolis-Hastings/HMC samplers under heavy tails and misspecification.
+    resume_signal: "Proves both graduate probability/statistics rigor and disciplined empirical validation."
+    modules_synthesized:
+      - math-s2-measure-theory
+      - math-s2-probability
+      - math-s2-math-stats
+  - id: math-cap-highdim
+    title: "Functional-Analytic Kernel & High-Dimensional Concentration Research Monograph"
+    stack: "Python, NumPy, SciPy, LaTeX"
+    goal: >-
+      Investigate compact RKHS integral operators, spectral decay, Marchenko-Pastur covariance shrinkage, and sparse Lasso/ridge generalization curves in the high-dimensional $p \gg n$ setting.
+    resume_signal: "Research-ready synthesis bridging functional analysis, high-dimensional probability, and modern statistical learning."
+    modules_synthesized:
+      - math-s1-numerical-linalg
+      - math-s2-probability
+      - math-s2-math-stats
+      - math-s3-functional-highdim
+
+career_bridges:
+  - specialty: "Quantitative Research & Stochastic Modeling"
+    key_prerequisites: "Measure-theoretic probability, martingales, asymptotic statistics, convex optimization, and numerical linear algebra"
+    target_orgs:
+      - Two Sigma
+      - Citadel Securities
+      - Jane Street
+      - Renaissance Technologies
+      - XTX Markets
+    entry_pathways: "Quant Research Internships, Graduate Applied Math/Statistics Fellowships, Stochastic Modeling Tracks"
+  - specialty: "Theoretical ML & High-Dimensional Statistics Research"
+    key_prerequisites: "Functional analysis, high-dimensional probability, concentration inequalities, statistical inference, and optimization"
+    target_orgs:
+      - Google DeepMind
+      - OpenAI
+      - Anthropic
+      - Microsoft Research
+      - MIT / Stanford / Berkeley Stats & CS Labs
+    entry_pathways: "PhD Admissions, Research Scientist Internships, Published Theoretical/Empirical Preprints"
+  - specialty: "Mathematical Physics & Scientific Computing"
+    key_prerequisites: "Real/functional analysis, operator spectral theory, numerical linear algebra, differential geometry, and measure theory"
+    target_orgs:
+      - CERN
+      - National Laboratories (Sandia, Los Alamos, LBNL)
+      - NVIDIA Applied Math / Scientific AI
+      - Quantum Research Groups
+    entry_pathways: "Computational Science Internships, Graduate Mathematical Physics & Numerical PDE Programs"

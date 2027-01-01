@@ -10,27 +10,28 @@ const NODE_W = 196;
 const NODE_H = 66;
 const NODE_POS: Record<string, { x: number; y: number }> = {
   // Column 1 — Foundations
-  physics: { x: 120, y: 112 },
-  "computer-engineering": { x: 120, y: 248 },
-  philosophy: { x: 120, y: 384 },
-  economics: { x: 120, y: 496 },
+  mathematics: { x: 120, y: 92 },
+  physics: { x: 120, y: 202 },
+  "computer-engineering": { x: 120, y: 312 },
+  philosophy: { x: 120, y: 422 },
+  economics: { x: 120, y: 532 },
 
   // Column 2 — Core Bridges
   "electrical-electronics": { x: 400, y: 112 },
   "infrastructure-internals": { x: 400, y: 248 },
   "meta-learning": { x: 400, y: 384 },
-  "international-relations": { x: 400, y: 496 },
+  "international-relations": { x: 400, y: 520 },
 
   // Column 3 — Specialization Frontier
-  "mechanical-engineering": { x: 685, y: 92 },
-  "semiconductors-vlsi": { x: 685, y: 204 },
-  "ai-ml-systems": { x: 685, y: 320 },
-  "distributed-systems": { x: 685, y: 444 },
+  "mechanical-engineering": { x: 685, y: 98 },
+  "semiconductors-vlsi": { x: 685, y: 224 },
+  "ai-ml-systems": { x: 685, y: 354 },
+  "distributed-systems": { x: 685, y: 488 },
 
   // Column 4 — Apex Synthesis
-  "quantum-computing": { x: 960, y: 128 },
-  "quant-trading": { x: 960, y: 274 },
-  "security-research": { x: 960, y: 420 },
+  "quantum-computing": { x: 960, y: 148 },
+  "quant-trading": { x: 960, y: 310 },
+  "security-research": { x: 960, y: 472 },
 };
 
 const COL_HEADERS = [
@@ -126,15 +127,15 @@ const serializedClasses = classes.map((c) => ({
         {classes.length} interconnected disciplines · {edges.length} cross-field bridges · {totalBridgeLinks} real module prerequisites flowing left to right
       </p>
     </div>
-    <a href="/classes/" class="btn">All 15 RPG Class Sheets →</a>
+    <a href="/classes/" class="btn">All {classes.length} RPG Class Sheets →</a>
   </div>
 
   <div class="constellation-toolbar no-print">
     <div class="filter-chips" role="group" aria-label="Filter constellation by pillar">
-      <button type="button" class="filter-chip is-active" data-pillar="all">All 15</button>
+      <button type="button" class="filter-chip is-active" data-pillar="all">All {classes.length}</button>
       <button type="button" class="filter-chip" data-pillar="systems-ai-security">Systems, AI &amp; Security</button>
       <button type="button" class="filter-chip" data-pillar="hardware-silicon-physical">Hardware &amp; Silicon</button>
-      <button type="button" class="filter-chip" data-pillar="physics-quantum-quant">Physics, Quantum &amp; Quant</button>
+      <button type="button" class="filter-chip" data-pillar="physics-quantum-quant">Math, Physics &amp; Quant</button>
       <button type="button" class="filter-chip" data-pillar="mind-secondary">Mind &amp; Secondary</button>
     </div>
     <button type="button" id="constellation-reset" class="btn">Clear focus (show all {totalBridgeLinks} links)</button>
@@ -143,10 +144,10 @@ const serializedClasses = classes.map((c) => ({
   <div class="constellation-frame">
     <svg
       id="constellation-svg"
-      viewBox="0 0 1080 564"
+      viewBox="0 0 1080 620"
       class="constellation-svg"
       role="img"
-      aria-label="Interactive graph showing prerequisite connections among all 15 disciplines"
+      aria-label={`Interactive graph showing prerequisite connections among all ${classes.length} disciplines`}
     >
       <defs>
         <marker id="const-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
@@ -248,7 +249,7 @@ const serializedClasses = classes.map((c) => ({
         <div class="const-inspector-sprite-slot">
           {classes.map((c) => (
             <span
-              class={`const-inspector-sprite-item${c.discipline.id === "physics" ? " is-active" : ""}`}
+              class={`const-inspector-sprite-item${c.discipline.id === "mathematics" ? " is-active" : ""}`}
               data-inspector-sprite={c.discipline.id}
             >
               <ClassSprite disciplineId={c.discipline.id} size="md" />
@@ -256,14 +257,14 @@ const serializedClasses = classes.map((c) => ({
           ))}
         </div>
         <div>
-          <div class="const-inspector-kicker" id="ci-kicker">Foundation Class · Systems &amp; Physics</div>
-          <h3 id="ci-title">Natural Philosopher</h3>
-          <p id="ci-sub" class="const-inspector-sub">Physics — Decodes motion, fields, spacetime curvature, and quantum reality from first principles</p>
+          <div class="const-inspector-kicker" id="ci-kicker">Foundation Class · Mathematics, Physics, Quantum &amp; Quant</div>
+          <h3 id="ci-title">Axiomatic Architect</h3>
+          <p id="ci-sub" class="const-inspector-sub">Mathematics — Forges proof fluency across abstract linear algebra, measure-theoretic analysis, probability, and statistical inference</p>
         </div>
       </div>
       <div class="const-inspector-actions">
-        <a id="ci-stats-link" href="/classes/physics/" class="btn btn-primary">View Class Stats →</a>
-        <a id="ci-syllabus-link" href="/disciplines/physics/" class="btn">Read Syllabus →</a>
+        <a id="ci-stats-link" href="/classes/mathematics/" class="btn btn-primary">View Class Stats →</a>
+        <a id="ci-syllabus-link" href="/disciplines/mathematics/" class="btn">Read Syllabus →</a>
       </div>
     </div>
 
@@ -297,7 +298,7 @@ const serializedClasses = classes.map((c) => ({
     const outEl = document.getElementById("ci-outgoing");
 
     let activePillar = "all";
-    let selectedId = "physics";
+    let selectedId = "mathematics";
 
     const getLevelInfo = (cls) => {
       const state = window.polymathProgress?.read?.() || { modules: {}, labs: {} };
