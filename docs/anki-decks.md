@@ -1,6 +1,6 @@
 # Curated Community-Approved Anki Decks
 
-This catalog maps every discipline and module in the **CE Polymath Platform** (**17 disciplines**, **127 modules**) to free, community-approved Anki decks—or records an explicit, evidence-backed gap where no qualifying deck exists.
+This catalog maps every discipline and module in the **CE Polymath Platform** (**18 disciplines**, **135 modules**) to free, community-approved Anki decks—or records an explicit, evidence-backed gap where no qualifying deck exists.
 
 > **Generated artifact**: Synchronized deterministically from `curriculum/disciplines/*.yaml` via `node curriculum/scripts/generate-anki-decks.mjs`. Verify sync with `node curriculum/scripts/generate-anki-decks.mjs --check`.
 
@@ -26,12 +26,13 @@ This catalog maps every discipline and module in the **CE Polymath Platform** (*
 | [Quantitative Trading & Low-Latency Systems](#quant-trading) | `quant-trading` | flagship | 7 | 2 | 5 | 4 |
 | [Philosophy, Contemplative Traditions & Psychology of Emotions](#philosophy) | `philosophy` | flagship | 9 | 4 | 5 | 10 |
 | [Polymathic Meta-Learning, Memory & Problem-Solving](#meta-learning) | `meta-learning` | flagship | 6 | 3 | 3 | 3 |
+| [Communication, Rhetoric, Writing, Career & Relationships](#communication-career) | `communication-career` | flagship | 8 | 3 | 5 | 5 |
 | [Electrical Engineering & Electronics](#electrical-electronics) | `electrical-electronics` | flagship | 7 | 3 | 4 | 4 |
 | [Semiconductor Engineering & VLSI Silicon](#semiconductors-vlsi) | `semiconductors-vlsi` | flagship | 7 | 0 | 7 | 0 |
 | [Mechanical Engineering & Mechatronics](#mechanical-engineering) | `mechanical-engineering` | flagship | 7 | 0 | 7 | 0 |
 | [Economics & Economic History](#economics) | `economics` | seeded | 6 | 3 | 3 | 6 |
 | [International Relations & Geopolitics](#international-relations) | `international-relations` | seeded | 4 | 0 | 4 | 0 |
-| **Total** | **17 disciplines** | **15 flagship, 2 seeded** | **127** | **43** | **84** | **77** |
+| **Total** | **18 disciplines** | **16 flagship, 2 seeded** | **135** | **46** | **89** | **82** |
 
 ## Computer Engineering & Systems Architecture
 
@@ -242,6 +243,23 @@ This catalog maps every discipline and module in the **CE Polymath Platform** (*
 | Stage 2 | **META-2.1** — Accelerated Multi-Language Acquisition & Immersion Pipelines (`meta-s2-languages`) | Available | [International Phonetic Alphabet (IPA), with definitions](https://ankiweb.net/shared/info/81778780) | AnkiWeb (Free, `free`) | AnkiWeb: 13 thumbs up, 2 thumbs down (15 reviews, 192 notes) | Articulatory IPA phonetics and phonology deck based on Ladefoged & Johnson's A Course in Phonetics, directly matching the module's IPA companion study track. |
 | Stage 2 | **META-2.2** — Primary-Literature Mastery, Citation-Graph Navigation & Research Methodology (`meta-s2-research-craft`) | Gap | — | — | Searched AnkiWeb, Reddit (r/Anki), HN, and GitHub for Keshav's How to Read a Paper, Hamming, and primary-literature research craft; no community-approved pre-made deck exists. | — |
 | Stage 3 | **META-3.1** — Polymathic Synthesis & Cross-Domain Intellectual Architecture (`meta-s3-polymath-synthesis`) | Gap | — | — | Searched AnkiWeb, Reddit, HN, and GitHub for Michael Nielsen's Augmenting Long-term Memory, polymathic synthesis, and cross-domain structural isomorphisms; no qualifying pre-made deck exists. | — |
+
+## Communication, Rhetoric, Writing, Career & Relationships
+
+<a id="communication-career"></a>**Discipline ID**: `communication-career` · **Category**: humanities · **Tier**: flagship · **Coverage**: 3/8 modules with verified decks (5 explicit gaps, 5 verified deck links)
+
+| Stage | Module | Status | Deck & Source URL | Source / Access | Community-Approval Evidence / Gap Reason | Study Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| Stage 0 | **COMM-0.1** — Clear Thinking, Verbal Precision, Self-Introductions & Technical Explanation (`comm-s0-thought-speaking`) | Gap | — | — | Checked AnkiWeb ('public speaking', 'self introduction', 'communication frameworks') and GitHub; articulate speaking and technical explanation require recorded verbal practice and listener feedback rather than flashcard recall, and no qualifying community deck exists. | — |
+| Stage 0 | **COMM-0.2** — Technical Career Strategy, Resume/Portfolio Craft & Interview Mastery (Thailand & Global) (`comm-s0-career-interviews`) | Gap | — | — | Checked AnkiWeb ('technical interviews', 'behavioral interview', 'resume writing') and GitHub; career strategy and interview mastery depend on live mock interviews, real-market targeting, and portfolio iteration rather than pre-made flashcards (algorithmic/CS flashcards are covered in CE modules). | — |
+| Stage 1 | **COMM-1.1** — Writing Craft, Syntax, Essays & Personal Voice (`comm-s1-writing-style`) | Gap | — | — | Checked AnkiWeb ('writing style', 'Joseph Williams', 'Zinsser', 'essay writing') and GitHub; clear prose and personal voice develop through drafting, structural revision, and reading aloud rather than card memorization, and no qualifying community deck exists. | — |
+| Stage 1 | **COMM-1.2** — Academic, Technical & Application Writing (RFCs, Research Statements & Correspondence) (`comm-s1-technical-app-writing`) | Gap | — | — | Checked AnkiWeb ('technical writing', 'engineering RFC', 'statement of purpose') and GitHub; technical documentation and application writing are production skills honed via templates, peer editing, and iterative drafts rather than spaced-repetition decks. | — |
+| Stage 2 | **COMM-2.1** — Public Speaking, Classical Rhetoric, Argumentation & Ethical Negotiation (`comm-s2-rhetoric-persuasion`) | Available | [School of Thought - Fallacies and Biases](https://ankiweb.net/shared/info/451823976) | AnkiWeb (Free, `free` · 48 cards) | AnkiWeb: 28 thumbs up, 0 thumbs down (28 reviews, 48 notes); widely recommended across debate and critical-thinking communities. | Sharpens rapid detection of rhetorical fallacies and cognitive biases during arguments, talks, and negotiations. |
+| Stage 2 (cont.) | ↳ **COMM-2.1** — Public Speaking, Classical Rhetoric, Argumentation & Ethical Negotiation (`comm-s2-rhetoric-persuasion`) | Available | [Philosophy 101 - Arguments and Fallacies](https://ankiweb.net/shared/info/1952532425) | AnkiWeb (Free, `free` · 43 cards) | AnkiWeb: 3 thumbs up, 0 thumbs down (3 reviews, 43 notes); concise reference for inductive/deductive argument structures and rhetorical errors. | Reinforces premise evaluation and sound argumentation structure. |
+| Stage 2 | **COMM-2.2** — Social Psychology, Conversation, Active Listening & Authentic Networking (`comm-s2-social-networking`) | Available | [Brain-driven psychological concepts and tendencies](https://ankiweb.net/shared/info/153746441) | AnkiWeb (Free, `free` · 272 cards) | AnkiWeb: 11 thumbs up, 0 thumbs down (10 reviews, 272 notes); covers attribution errors, social perception, and cognitive heuristics. | Builds fluent recognition of social cognition patterns, impression formation, and attribution errors. |
+| Stage 2 (cont.) | ↳ **COMM-2.2** — Social Psychology, Conversation, Active Listening & Authentic Networking (`comm-s2-social-networking`) | Available | [Mr. Pankow P/S](https://ankiweb.net/shared/info/710572280) | AnkiWeb (Free, `free` · 1761 cards) | AnkiWeb: 3 thumbs up, 0 thumbs down (3 reviews, 1,761 notes); widely recommended on r/Anki for empirical psychology and sociology concepts. | Use selectively for social interaction, group dynamics, conformity, and interpersonal perception tags. |
+| Stage 3 | **COMM-3.1** — Emotional Intelligence, Empathy, Boundaries, Conflict Resolution & Relationships (`comm-s3-ei-relationships`) | Gap | — | — | Checked AnkiWeb ('emotional intelligence', 'nonviolent communication', 'conflict resolution', 'boundaries') and GitHub; interpersonal maturity, boundary setting, and relational repair are lived behavioral skills practiced via reflection journals and real conversations rather than flashcards. | — |
+| Stage 3 | **COMM-3.2** — Cross-Cultural Communication (Thailand & International) & Advanced Professional English (`comm-s3-cross-cultural-english`) | Available | [International Phonetic Alphabet (IPA), with definitions](https://ankiweb.net/shared/info/81778780) | AnkiWeb (Free, `free` · 192 cards) | AnkiWeb: 13 thumbs up, 2 thumbs down (15 reviews, 192 notes); community-standard phonology deck for precise spoken English articulation. | Supports clear, internationally intelligible English pronunciation without artificial accent imitation. |
 
 ## Electrical Engineering & Electronics
 

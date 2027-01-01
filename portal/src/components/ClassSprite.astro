@@ -48,11 +48,12 @@ interface CharacterPalette {
     | "scales"
     | "globe"
     | "polyhedron"
-    | "neuralnet";
+    | "neuralnet"
+    | "quill";
   label: string;
 }
 
-// 17 16Personalities (ENTJ Commander)-inspired flat-geometric vector characters
+// 18 16Personalities (ENTJ Commander)-inspired flat-geometric vector characters
 const CHARACTERS: Record<string, CharacterPalette> = {
   // Axiomatic Architect (Mathematics) — Royal indigo & antique-gold scholar-commander with icosahedron
   mathematics: {
@@ -256,6 +257,28 @@ const CHARACTERS: Record<string, CharacterPalette> = {
     eyewear: "round",
     prop: "neuralnet",
     label: "Neural Theorist — ML, Deep Learning & Frontier LLM Research",
+  },
+
+  // Civic Rhetorician (Communication, Writing, Career & Relationships) — Warm burgundy-gold commander blazer with luminous quill & resonance arcs
+  "communication-career": {
+    bg: "#2e1a24",
+    bgShape: "#4a2838",
+    ring: "#e88fa8",
+    glow: "rgba(232, 143, 168, 0.42)",
+    skin: "#f2c9a9",
+    skinShade: "#d6a482",
+    hair: "#2d1d24",
+    hairHi: "#543844",
+    coat: "#9e3b5c",
+    coatShade: "#70243e",
+    lapel: "#f0c869",
+    shirt: "#fdf4f6",
+    accent: "#f5cd79",
+    accentHi: "#fff2c2",
+    hairStyle: "commander",
+    outfit: "blazer",
+    prop: "quill",
+    label: "Civic Rhetorician — Communication, Writing, Career & Relationships",
   },
 
   // Cryptographic Sentinel (Security Research) — Crimson/slate upturned collar & ward shield
@@ -759,6 +782,17 @@ const c = CHARACTERS[disciplineId] || CHARACTERS["distributed-systems"];
           <circle cx="0" cy="9" r="2.5" fill="#e9d5ff" />
           <circle cx="9" cy="-5" r="2.6" fill={c.accentHi} />
           <circle cx="9" cy="5" r="2.6" fill={c.ring} />
+        </g>
+      )}
+      {c.prop === "quill" && (
+        <g transform="translate(92, 84)">
+          <path d="M 3 10 Q 10 2 10 -6" fill="none" stroke={c.ring} stroke-width="1.6" stroke-linecap="round" opacity="0.82" />
+          <path d="M 7 12 Q 15 3 15 -7" fill="none" stroke={c.accentHi} stroke-width="1.2" stroke-linecap="round" opacity="0.6" />
+          <g transform="rotate(32)">
+            <path d="M 0 -17 C 7 -11 7 2 0 11 C -7 2 -7 -11 0 -17 Z" fill={c.accent} stroke={c.accentHi} stroke-width="1.2" />
+            <line x1="0" y1="-16" x2="0" y2="15" stroke="#3a1926" stroke-width="1.5" stroke-linecap="round" />
+            <polygon points="-2.5,11 2.5,11 0,18" fill={c.accentHi} />
+          </g>
         </g>
       )}
     </g>

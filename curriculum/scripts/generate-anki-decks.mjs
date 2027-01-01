@@ -2,7 +2,7 @@
 /**
  * Deterministic Curated Anki Deck List Generator & Sync Checker
  *
- * Reads all 17 curriculum/disciplines/*.yaml files in canonical portal order
+ * Reads all 18 curriculum/disciplines/*.yaml files in canonical portal order
  * and renders docs/anki-decks.md.
  *
  * Usage:
@@ -46,6 +46,7 @@ const CANONICAL_DISCIPLINE_ORDER = [
   "quant-trading",
   "philosophy",
   "meta-learning",
+  "communication-career",
   "electrical-electronics",
   "semiconductors-vlsi",
   "mechanical-engineering",
@@ -156,9 +157,9 @@ function renderMarkdown(disciplines) {
     grandDeckLinks += st.deckLinks;
   }
 
-  if (disciplines.length !== 17 || grandTotalModules !== 127) {
+  if (disciplines.length !== 18 || grandTotalModules !== 135) {
     console.error(
-      `ERROR: Expected 17 disciplines and 127 modules, found ${disciplines.length} disciplines and ${grandTotalModules} modules.`
+      `ERROR: Expected 18 disciplines and 135 modules, found ${disciplines.length} disciplines and ${grandTotalModules} modules.`
     );
     process.exit(1);
   }
@@ -166,7 +167,7 @@ function renderMarkdown(disciplines) {
   lines.push("# Curated Community-Approved Anki Decks");
   lines.push("");
   lines.push(
-    "This catalog maps every discipline and module in the **CE Polymath Platform** (**17 disciplines**, **127 modules**) to free, community-approved Anki decks—or records an explicit, evidence-backed gap where no qualifying deck exists."
+    "This catalog maps every discipline and module in the **CE Polymath Platform** (**18 disciplines**, **135 modules**) to free, community-approved Anki decks—or records an explicit, evidence-backed gap where no qualifying deck exists."
   );
   lines.push("");
   lines.push("> **Generated artifact**: Synchronized deterministically from `curriculum/disciplines/*.yaml` via `node curriculum/scripts/generate-anki-decks.mjs`. Verify sync with `node curriculum/scripts/generate-anki-decks.mjs --check`.");
@@ -199,7 +200,7 @@ function renderMarkdown(disciplines) {
   }
 
   lines.push(
-    `| **Total** | **17 disciplines** | **15 flagship, 2 seeded** | **${grandTotalModules}** | **${grandAvailableModules}** | **${grandGapModules}** | **${grandDeckLinks}** |`
+    `| **Total** | **18 disciplines** | **16 flagship, 2 seeded** | **${grandTotalModules}** | **${grandAvailableModules}** | **${grandGapModules}** | **${grandDeckLinks}** |`
   );
   lines.push("");
 
@@ -279,9 +280,9 @@ if (checkOnly) {
     );
     process.exit(1);
   }
-  console.log("✓ docs/anki-decks.md is in sync (17 disciplines, 127 modules).");
+  console.log("✓ docs/anki-decks.md is in sync (18 disciplines, 135 modules).");
 } else {
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
   fs.writeFileSync(outputPath, rendered, "utf8");
-  console.log(`✓ Generated ${outputPath} (17 disciplines, 127 modules).`);
+  console.log(`✓ Generated ${outputPath} (18 disciplines, 135 modules).`);
 }

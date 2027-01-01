@@ -1,0 +1,544 @@
+id: communication-career
+title: "Communication, Rhetoric, Writing, Career & Relationships"
+subtitle: "From Clear Thinking, Writing & Articulate Speaking to Technical Career Strategy, Ethical Persuasion, Social Intelligence & Healthy Relationships"
+category: humanities
+status: flagship
+accent: flamingo
+summary: >-
+  A rigorous, evidence-based 4-stage curriculum for Computer Engineering undergraduates and researchers covering clear verbal expression, context-aware self-introductions, Thailand & international internship/career strategy, essay and technical writing craft, classical rhetoric and principled negotiation, social psychology and authentic networking, emotional intelligence, cross-cultural communication, and healthy personal & workplace relationships.
+target_audience: >-
+  Computer Engineering undergraduates and technical researchers (including Thailand-based and international applicants) seeking articulate speech, persuasive writing, honest career positioning, genuine professional networks, and mature human relationships without manipulative tactics or superficial self-help clichés.
+
+stages:
+  - id: comm-stage-0
+    number: 0
+    title: "Stage 0 — Clear Thinking, Verbal Expression & Technical Career Strategy"
+    summary: >-
+      Builds immediate leverage across clear thinking, structured speaking, context-specific self-introductions, tiered technical explanations, and evidence-based internship search and interviewing for Thailand and international remote markets.
+    modules:
+      - id: comm-s0-thought-speaking
+        code: COMM-0.1
+        title: "Clear Thinking, Verbal Precision, Self-Introductions & Technical Explanation"
+        why_it_matters: >-
+          Articulate speech is clear thinking delivered aloud—not inflated vocabulary. Structuring thoughts under time pressure, calibrating technical depth to the listener, and introducing yourself naturally without sounding rehearsed multiply the impact of every engineering skill you build.
+        prerequisites:
+          - phil-s0-logic
+          - ce-s0-systems-c
+        courses:
+          - title: "MIT OCW RES.TLL-005 — How to Speak"
+            institution: MIT
+            instructor: Patrick Henry Winston
+            url: https://ocw.mit.edu/courses/res-tll-005-how-to-speak-january-iap-2018/pages/how-to-speak/
+          - title: "MIT OCW 15.279 — Management Communication for Undergraduates"
+            institution: MIT
+            url: https://ocw.mit.edu/courses/15-279-management-communication-for-undergraduates-fall-2012/
+        books:
+          - tier: standard
+            title: "Thank You for Arguing (4th Ed.)"
+            author: Jay Heinrichs
+          - tier: standard
+            title: "The Pyramid Principle: Logic in Writing and Thinking"
+            author: Barbara Minto
+          - tier: intuitive
+            title: "Resonate: Present Visual Stories that Transform Audiences"
+            author: Nancy Duarte
+        papers:
+          - title: "How to Speak (IAP 2018 Full Recorded Lecture & Heuristics)"
+            authors: Patrick Henry Winston
+            year: 2018
+            venue: MIT OpenCourseWare
+            url: https://www.youtube.com/watch?v=Unzc731iCUY
+        labs:
+          - title: "Multi-Length Self-Introduction Suite & Tiered Technical Explanation Recordings"
+            kind: applied-inquiry
+            stack: "Audio Recorder, Communication Journal, 15s/30s/60s/2min Prompts"
+            description: >-
+              Record unscripted 15-second, 30-second, 60-second, and 2-minute self-introductions for four distinct contexts (casual, professor, systems engineer, recruiter), plus three recordings explaining one CE concept (e.g., virtual memory or Raft consensus) to a beginner, a peer engineer, and a recruiter. Review recordings for filler density, pacing, and structural clarity, logging observations in a running communication journal.
+            deliverable: "Annotated recording set + self-critique communication journal comparing unscripted baseline vs. revised takes."
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: "Checked AnkiWeb ('public speaking', 'self introduction', 'communication frameworks') and GitHub; articulate speaking and technical explanation require recorded verbal practice and listener feedback rather than flashcard recall, and no qualifying community deck exists."
+
+      - id: comm-s0-career-interviews
+        code: COMM-0.2
+        title: "Technical Career Strategy, Resume/Portfolio Craft & Interview Mastery (Thailand & Global)"
+        why_it_matters: >-
+          Strong engineers still lose internships to unfocused resumes, title-inflated job boards, and unstructured interview explanations. Treating the opportunity funnel, honest achievement framing, and mock interviews as engineering systems turns technical ability into concrete offers.
+        prerequisites:
+          - comm-s0-thought-speaking
+        courses:
+          - title: "MIT CAPD — Resumes & Technical Career Positioning Guide"
+            institution: MIT
+            url: https://capd.mit.edu/resources/resumes/
+          - title: "Tech Interview Handbook — Open Engineering Interview & Resume Curriculum"
+            institution: Tech Interview Handbook
+            instructor: Yangshun Tay
+            url: https://www.techinterviewhandbook.org/
+          - title: "MIT — The Missing Semester of Your CS Education"
+            institution: MIT
+            url: https://missing.csail.mit.edu/
+        books:
+          - tier: standard
+            title: "Cracking the Coding Interview (6th Ed.)"
+            author: Gayle Laakmann McDowell
+          - tier: standard
+            title: "Designing Data-Intensive Applications (Systems Interview Architecture Reference)"
+            author: Martin Kleppmann
+          - tier: intuitive
+            title: "Tech Interview Handbook (Open Source Repository)"
+            author: Yangshun Tay
+            url: https://github.com/yangshun/tech-interview-handbook
+        papers:
+          - title: "JobsDB Thailand — Active Engineering & Internship Market Reference"
+            authors: JobsDB Thailand
+            year: 2026
+            venue: Thailand Market Portal
+            url: https://th.jobsdb.com/
+          - title: "JobThai — Bangkok, Pathum Thani & Nationwide Internship Market Reference"
+            authors: JobThai
+            year: 2026
+            venue: Thailand Market Portal
+            url: https://www.jobthai.com/
+        labs:
+          - title: "Target-Company Opportunity Audit, ATS-Clean Resume Revision & 4-Format Mock Interview Funnel"
+            kind: applied-inquiry
+            stack: "Markdown/LaTeX Resume, Application Funnel Tracker, Mock Interview Rubrics"
+            description: >-
+              Research 20 real internship targets across Bangkok/Pathum Thani (Thai tech, banks/fintech infra, semiconductor/embedded firms, university labs) and international remote programs; separate formal undergraduate eligibility from title inflation; rewrite one technical resume turning responsibilities into honest, verifiable engineering outcomes; run 4 timed mock interviews (recruiter screen, behavioral/STAR, live CE/systems reasoning, and 10-step project deep-dive) and track response-rate funnel metrics.
+            deliverable: "1-page ATS-clean technical resume + 20-org opportunity matrix + 4 mock-interview debriefs + live funnel tracker."
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: "Checked AnkiWeb ('technical interviews', 'behavioral interview', 'resume writing') and GitHub; career strategy and interview mastery depend on live mock interviews, real-market targeting, and portfolio iteration rather than pre-made flashcards (algorithmic/CS flashcards are covered in CE modules)."
+
+  - id: comm-stage-1
+    number: 1
+    title: "Stage 1 — Writing as Clear Thinking: Style, Essays & Technical/Application Prose"
+    summary: >-
+      Develops writing as an independent discipline—clarity, syntax, logical progression, multi-draft revision, and personal voice—before applying it to RFCs, postmortems, research statements, and tailored applications.
+    modules:
+      - id: comm-s1-writing-style
+        code: COMM-1.1
+        title: "Writing Craft, Syntax, Essays & Personal Voice"
+        why_it_matters: >-
+          Writing exposes fuzzy thinking immediately. Learning sentence rhythm, nominalization repair, structural coherence, and fair counterargument equips you to think more deeply and write prose that feels lucid, grounded, and unmistakably yours.
+        prerequisites:
+          - phil-s0-logic
+        courses:
+          - title: "Purdue OWL — Academic Writing, Rhetoric & Argumentation Lab"
+            institution: Purdue University
+            url: https://owl.purdue.edu/owl/general_writing/academic_writing/index.html
+          - title: "MIT OCW 21G.222 — Expository Writing for Bilingual Students"
+            institution: MIT
+            url: https://ocw.mit.edu/courses/21g-222-expository-writing-for-bilingual-students-fall-2002/
+        books:
+          - tier: standard
+            title: "Style: Lessons in Clarity and Grace (12th Ed.)"
+            author: Joseph M. Williams & Joseph Bizup
+          - tier: intuitive
+            title: "On Writing Well (30th Anniversary Ed.)"
+            author: William Zinsser
+          - tier: standard
+            title: "The Sense of Style: The Thinking Person's Guide to Writing in the 21st Century"
+            author: Steven Pinker
+          - tier: primary
+            title: "The Elements of Style"
+            author: William Strunk Jr. & E. B. White
+            note: "Study for economy and cadence while critically noting prescriptive myths debunked by Pinker and modern linguistics."
+        papers:
+          - title: "Politics and the English Language"
+            authors: George Orwell
+            year: 1946
+            venue: Horizon
+            url: https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/
+          - title: "The Age of the Essay"
+            authors: Paul Graham
+            year: 2004
+            venue: Essays
+            url: https://www.paulgraham.com/essay.html
+          - title: "Writes and Write-Nots"
+            authors: Paul Graham
+            year: 2024
+            venue: Essays
+            url: https://www.paulgraham.com/writes.html
+        labs:
+          - title: "Five-Genre Essay Portfolio with 10-Step Structural & Read-Aloud Revision"
+            kind: applied-inquiry
+            stack: "Markdown, Multi-Draft Diff Log, Read-Aloud Critique"
+            description: >-
+              Write and revise through at least three documented drafts five complete essays: argumentative (with a steelmanned counterargument), analytical text critique, reflective personal essay without clichés, expository technical explainer, and audience-adapted persuasive piece. Log sentence-level cuts, nominalization repairs, and voice notes between Draft 1 and Draft 3.
+            deliverable: "Version-controlled 5-essay portfolio showing concrete clarity and voice progression across drafts."
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: "Checked AnkiWeb ('writing style', 'Joseph Williams', 'Zinsser', 'essay writing') and GitHub; clear prose and personal voice develop through drafting, structural revision, and reading aloud rather than card memorization, and no qualifying community deck exists."
+
+      - id: comm-s1-technical-app-writing
+        code: COMM-1.2
+        title: "Academic, Technical & Application Writing (RFCs, Research Statements & Correspondence)"
+        why_it_matters: >-
+          In research labs and serious engineering organizations, your written artifacts—RFCs, postmortems, research statements, motivation letters, and concise emails—carry your technical judgment into rooms you are not even in.
+        prerequisites:
+          - comm-s1-writing-style
+          - comm-s0-career-interviews
+        courses:
+          - title: "Google — Technical Writing Courses (One, Two & Specialized Modules)"
+            institution: Google
+            url: https://developers.google.com/tech-writing
+          - title: "MIT OCW 21W.794 — Graduate Technical Writing Workshop"
+            institution: MIT
+            url: https://ocw.mit.edu/courses/21w-794-graduate-technical-writing-workshop-january-iap-2019/
+          - title: "MIT OCW 21G.225 — Advanced Workshop in Writing for Science and Engineering (ELS)"
+            institution: MIT
+            url: https://ocw.mit.edu/courses/21g-225-advanced-workshop-in-writing-for-science-and-engineering-els-spring-2016/
+        books:
+          - tier: standard
+            title: "Writing for Computer Science (3rd Ed.)"
+            author: Justin Zobel
+          - tier: standard
+            title: "Docs for Developers: An Engineer's Field Guide to Technical Writing"
+            author: Jared Bhatti, Zachary Sarah Corleissen, Jen Lambourne, David Nunez & Heidi Waterhouse
+          - tier: advanced
+            title: "The Craft of Research (4th Ed.)"
+            author: Wayne C. Booth, Gregory G. Colomb, Joseph M. Williams, Joseph Bizup & William T. FitzGerald
+        papers:
+          - title: "How to Write a Great Research Paper (Lecture & Writing Principles)"
+            authors: Simon Peyton Jones
+            year: 2016
+            venue: Microsoft Research / Cambridge
+            url: https://www.youtube.com/watch?v=VK51E3gHENc
+        labs:
+          - title: "Engineering RFC, Research Statement & Tailored Application Correspondence Pack"
+            kind: applied-inquiry
+            stack: "Markdown/LaTeX, Peer Review Checklist"
+            description: >-
+              Author four authentic documents grounded in real projects: (1) a 3-page system design RFC or engineering postmortem from a real CE project, (2) a 1-page Statement of Purpose / research interest letter grounded in verifiable work, (3) a tailored internship motivation letter, and (4) five concise professional emails (professor inquiry, recruiter follow-up, referral request, thank-you note, and graceful rejection response).
+            deliverable: "Reusable, honesty-audited technical writing and correspondence portfolio ready for real applications."
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: "Checked AnkiWeb ('technical writing', 'engineering RFC', 'statement of purpose') and GitHub; technical documentation and application writing are production skills honed via templates, peer editing, and iterative drafts rather than spaced-repetition decks."
+
+  - id: comm-stage-2
+    number: 2
+    title: "Stage 2 — Public Speaking, Ethical Persuasion, Social Psychology & Authentic Networking"
+    summary: >-
+      Combines classical rhetoric, principled BATNA negotiation, and empirical social psychology with real-world conversation, active listening, and non-transactional professional networking.
+    modules:
+      - id: comm-s2-rhetoric-persuasion
+        code: COMM-2.1
+        title: "Public Speaking, Classical Rhetoric, Argumentation & Ethical Negotiation"
+        why_it_matters: >-
+          Good technical ideas do not win automatically. Understanding ethos/logos/pathos, steelmanning objections, and principled interest-based negotiation (BATNA) lets you advocate honestly for engineering designs, research directions, and fair compensation.
+        prerequisites:
+          - comm-s0-thought-speaking
+          - comm-s1-writing-style
+        courses:
+          - title: "HarvardX — Rhetoric: The Art of Persuasive Writing and Public Speaking"
+            institution: Harvard University
+            instructor: James Engell
+            url: https://pll.harvard.edu/course/rhetoric-art-persuasive-writing-and-public-speaking
+          - title: "Yale University — Introduction to Negotiation: A Strategic Playbook"
+            institution: Yale University
+            instructor: Barry Nalebuff
+            url: https://www.coursera.org/learn/negotiation
+          - title: "MIT OCW 15.667 — Negotiation and Conflict Management"
+            institution: MIT
+            url: https://ocw.mit.edu/courses/15-667-negotiation-and-conflict-management-spring-2001/
+        books:
+          - tier: primary
+            title: "Rhetoric"
+            author: Aristotle
+            url: https://classics.mit.edu/Aristotle/rhetoric.html
+          - tier: standard
+            title: "Getting to Yes: Negotiating Agreement Without Giving In (3rd Ed.)"
+            author: Roger Fisher, William Ury & Bruce Patton
+          - tier: standard
+            title: "Influence: The Psychology of Persuasion (New & Expanded Ed.)"
+            author: Robert B. Cialdini
+            note: "Study empirically to recognize social influence mechanisms and practice strictly ethical persuasion—never coercion."
+        papers:
+          - title: "Persuasion: So Easily Fooled"
+            authors: Robert V. Levine
+            year: 2024
+            venue: Noba Project / Diener Education Fund
+            url: https://nobaproject.com/modules/persuasion-so-easily-fooled
+        labs:
+          - title: "10-Minute Technical Research Talk & Principled BATNA Negotiation Simulation"
+            kind: applied-inquiry
+            stack: "Slide Deck, Video Recording, Negotiation Prep Sheet"
+            description: >-
+              Deliver and record a 10-minute technical talk (with live Q&A defense) modeled on Aristotelian ethos/logos/pathos and Winston's heuristics, plus run two recorded principled negotiation simulations (an internship offer/scope discussion and an engineering design disagreement) mapping interests, positions, BATNA, and mutual-gain options.
+            deliverable: "Video-recorded 10-min talk + Q&A notes + two BATNA negotiation debriefs separating ethical persuasion from manipulation."
+        anki_decks:
+          status: available
+          decks:
+            - title: "School of Thought - Fallacies and Biases"
+              url: https://ankiweb.net/shared/info/451823976
+              source: ankiweb
+              access: free
+              card_count: 48
+              evidence: "AnkiWeb: 28 thumbs up, 0 thumbs down (28 reviews, 48 notes); widely recommended across debate and critical-thinking communities."
+              note: "Sharpens rapid detection of rhetorical fallacies and cognitive biases during arguments, talks, and negotiations."
+            - title: "Philosophy 101 - Arguments and Fallacies"
+              url: https://ankiweb.net/shared/info/1952532425
+              source: ankiweb
+              access: free
+              card_count: 43
+              evidence: "AnkiWeb: 3 thumbs up, 0 thumbs down (3 reviews, 43 notes); concise reference for inductive/deductive argument structures and rhetorical errors."
+              note: "Reinforces premise evaluation and sound argumentation structure."
+
+      - id: comm-s2-social-networking
+        code: COMM-2.2
+        title: "Social Psychology, Conversation, Active Listening & Authentic Networking"
+        why_it_matters: >-
+          Real professional networks and friendships grow from curiosity, reciprocity, weak-tie bridges, and attentive listening—not collecting contacts or scripting lines. Understanding social cognition helps you navigate unfamiliar groups authentically regardless of introversion or extroversion.
+        prerequisites:
+          - comm-s0-thought-speaking
+          - meta-s0-cognitive-learning
+        courses:
+          - title: "Wesleyan University — Social Psychology"
+            institution: Wesleyan University
+            instructor: Scott Plous
+            url: https://www.coursera.org/learn/social-psych
+          - title: "MIT OCW 9.00SC — Introduction to Psychology (Social Cognition & Interaction Modules)"
+            institution: MIT
+            instructor: John Gabrieli
+            url: https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/
+        books:
+          - tier: standard
+            title: "The Social Animal (12th Ed.)"
+            author: Elliot Aronson & Joshua Aronson
+          - tier: standard
+            title: "Social Psychology (11th Ed.)"
+            author: Elliot Aronson, Timothy D. Wilson & Samuel R. Sommers
+          - tier: intuitive
+            title: "Supercommunicators: How to Unlock the Secret Language of Connection"
+            author: Charles Duhigg
+            note: "Practical bridge pairing empirical communication findings with conversation types (practical, emotional, social)."
+        papers:
+          - title: "A Causal Test of the Strength of Weak Ties"
+            authors: Karthik Rajkumar, Guillaume Saint-Jacques, Iavor Bojinov, Erik Brynjolfsson & Sinan Aral
+            year: 2022
+            venue: Science
+            url: https://ide.mit.edu/wp-content/uploads/2022/09/abl4476.pdf
+          - title: "Social Cognition and Attitudes"
+            authors: Y. Jenny Xiao & Jay J. Van Bavel
+            year: 2024
+            venue: Noba Project
+            url: https://nobaproject.com/modules/social-cognition-and-attitudes
+          - title: "The Psychology of Groups"
+            authors: Donelson R. Forsyth
+            year: 2024
+            venue: Noba Project
+            url: https://nobaproject.com/modules/the-psychology-of-groups
+        labs:
+          - title: "Active-Listening Field Practice & Non-Transactional Informational Outreach Log"
+            kind: applied-inquiry
+            stack: "Communication Journal, Outreach Drafts"
+            description: >-
+              Conduct 4 real-world conversations (university seminar, technical meetup/club, or unfamiliar peer group) practicing open-ended follow-ups, reflective summarization without premature advice, and graceful exits. Send 5 genuinely researched, personalized outreach messages to engineers, researchers, or alumni requesting a 15-minute informational chat and log follow-ups without turning interactions into rigid quotas.
+            deliverable: "Reflective conversation log + 5 personalized outreach notes + mentor/peer follow-up rhythm plan."
+        anki_decks:
+          status: available
+          decks:
+            - title: "Brain-driven psychological concepts and tendencies"
+              url: https://ankiweb.net/shared/info/153746441
+              source: ankiweb
+              access: free
+              card_count: 272
+              evidence: "AnkiWeb: 11 thumbs up, 0 thumbs down (10 reviews, 272 notes); covers attribution errors, social perception, and cognitive heuristics."
+              note: "Builds fluent recognition of social cognition patterns, impression formation, and attribution errors."
+            - title: "Mr. Pankow P/S"
+              url: https://ankiweb.net/shared/info/710572280
+              source: ankiweb
+              access: free
+              card_count: 1761
+              evidence: "AnkiWeb: 3 thumbs up, 0 thumbs down (3 reviews, 1,761 notes); widely recommended on r/Anki for empirical psychology and sociology concepts."
+              note: "Use selectively for social interaction, group dynamics, conformity, and interpersonal perception tags."
+
+  - id: comm-stage-3
+    number: 3
+    title: "Stage 3 — Emotional Intelligence, Healthy Relationships & Cross-Cultural Mastery"
+    summary: >-
+      Deepens long-term human maturity: emotion regulation, empathy, assertive boundaries, conflict repair across friendships, family, workplace, and optional romantic contexts, plus bilingual Thai–international fluency.
+    modules:
+      - id: comm-s3-ei-relationships
+        code: COMM-3.1
+        title: "Emotional Intelligence, Empathy, Boundaries, Conflict Resolution & Relationships"
+        why_it_matters: >-
+          Long-term trust in friendships, families, workplaces, and partnerships depends on emotional awareness, calm boundary-setting, non-defensive listening, and concrete repair after conflict—not avoiding friction or optimizing human bonds for career utility.
+        prerequisites:
+          - comm-s2-social-networking
+          - phil-s2-emotion-psychology
+        courses:
+          - title: "Yale University — Managing Emotions in Times of Uncertainty & Stress"
+            institution: Yale University
+            instructor: Marc Brackett
+            url: https://www.coursera.org/learn/managing-emotions-uncertainty-stress
+          - title: "OpenStax — Psychology 2e (Emotion, Stress, Health & Social Relationships)"
+            institution: OpenStax / Rice University
+            url: https://openstax.org/details/books/psychology-2e
+        books:
+          - tier: standard
+            title: "Difficult Conversations: How to Discuss What Matters Most (3rd Ed.)"
+            author: Douglas Stone, Bruce Patton & Sheila Heen
+          - tier: standard
+            title: "Nonviolent Communication: A Language of Life (3rd Ed.)"
+            author: Marshall B. Rosenberg
+          - tier: standard
+            title: "The Seven Principles for Making Marriage Work / What Predicts Divorce? (Relational Research)"
+            author: John M. Gottman & Nan Silver
+            url: https://www.gottman.com/about/research/
+        papers:
+          - title: "Integrating Emotion Regulation and Emotional Intelligence Traditions: A Meta-Analysis"
+            authors: Ainize Peña-Sarrionandia, Moïra Mikolajczak & James J. Gross
+            year: 2015
+            venue: Frontiers in Psychology
+            url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4338658/
+          - title: "Emotional Intelligence"
+            authors: Marc A. Brackett, Susan E. Rivers & Peter Salovey
+            year: 2024
+            venue: Noba Project
+            url: https://nobaproject.com/modules/emotional-intelligence
+          - title: "Attachment Through the Life Course"
+            authors: R. Chris Fraley
+            year: 2024
+            venue: Noba Project
+            url: https://nobaproject.com/modules/attachment-through-the-life-course
+          - title: "Love, Friendship, and Social Support"
+            authors: Debi Brannan & Cynthia D. Mohr
+            year: 2024
+            venue: Noba Project
+            url: https://nobaproject.com/modules/love-friendship-and-social-support
+        labs:
+          - title: "Difficult-Conversation Deconstruction, Boundary Scripts & Relational Repair Journal"
+            kind: applied-inquiry
+            stack: "Communication Journal, NVC Observation-Feeling-Need-Request Worksheets"
+            description: >-
+              Analyze 3 past or ongoing interpersonal frictions (friendship, family, or workplace/team project) separating observations from accusations, identifying underlying needs, drafting calm assertive boundary statements ('no' without guilt or aggression), and practicing one genuine repair or feedback conversation with post-interaction reflection.
+            deliverable: "3 structured conflict/boundary deconstructions + 1 real-world repair reflection entry."
+        cross_domain_bridge: >-
+          Integrates clinical affective psychology (PHIL-2.2) and Buddhist/Stoic equanimity (PHIL-0.2, PHIL-0.3) into concrete interpersonal boundaries and conflict repair.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: "Checked AnkiWeb ('emotional intelligence', 'nonviolent communication', 'conflict resolution', 'boundaries') and GitHub; interpersonal maturity, boundary setting, and relational repair are lived behavioral skills practiced via reflection journals and real conversations rather than flashcards."
+
+      - id: comm-s3-cross-cultural-english
+        code: COMM-3.2
+        title: "Cross-Cultural Communication (Thailand & International) & Advanced Professional English"
+        why_it_matters: >-
+          Operating fluidly across Thai academic/corporate environments and direct international engineering teams requires reading hierarchy, feedback norms, and politeness contextually—without stereotyping individuals—while speaking clear, internationally intelligible English.
+        prerequisites:
+          - comm-s1-technical-app-writing
+          - comm-s2-rhetoric-persuasion
+          - comm-s3-ei-relationships
+        courses:
+          - title: "Georgia Tech — Speak English Professionally: In Person, Online & On the Phone"
+            institution: Georgia Institute of Technology
+            instructor: Amalia Stephens
+            url: https://www.coursera.org/learn/speak-english-professionally
+          - title: "MIT OCW 21G.228 — Advanced Workshop in Writing for Social Sciences and Architecture (ELS)"
+            institution: MIT
+            url: https://ocw.mit.edu/courses/21g-228-advanced-workshop-in-writing-for-social-sciences-and-architecture-els-spring-2007/
+        books:
+          - tier: standard
+            title: "The Culture Map: Breaking Through the Invisible Boundaries of Global Business"
+            author: Erin Meyer
+            note: "Use dimensional scales—directness, feedback, hierarchy, trust—as context lenses, never as rigid national stereotypes."
+          - tier: standard
+            title: "Working with the Thais: A Guide to Managing in Thailand"
+            author: Henry Holmes & Suchada Tangtongtavy
+            note: "Contextual lens on kreng jai, seniority, and workplace harmony alongside modern Thai tech startups."
+          - tier: intuitive
+            title: "Practical English Usage (4th Ed.)"
+            author: Michael Swan
+        papers:
+          - title: "Culture and Emotion"
+            authors: Jeanne Tsai
+            year: 2024
+            venue: Noba Project
+            url: https://nobaproject.com/modules/culture-and-emotion
+          - title: "Relationships and Well-Being"
+            authors: Kenneth Tan & Louis Tay
+            year: 2024
+            venue: Noba Project
+            url: https://nobaproject.com/modules/relationships-and-well-being
+        labs:
+          - title: "Parallel Thai–International Communication Playbook & Longitudinal Portfolio Review"
+            kind: applied-inquiry
+            stack: "Bilingual Email/Feedback Samples, Recorded English Technical Q&A, Before/After Portfolio Audit"
+            description: >-
+              Produce parallel Thai and English versions of three sensitive workplace or academic interactions (disagreeing with a senior engineer or professor, asking an international recruiter for timeline clarity, and delivering constructive code-review feedback). Record a 5-minute spontaneous English Q&A prioritizing intelligibility and precision over accent imitation, and benchmark your full 18-artifact communication portfolio against Month-1 baselines.
+            deliverable: "Bilingual scenario playbook + 5-min English Q&A recording + longitudinal before/after portfolio audit."
+        cross_domain_bridge: >-
+          Connects directly with language-acquisition pipelines (META-2.1) and global institutional literacy (IR-0.1).
+        anki_decks:
+          status: available
+          decks:
+            - title: "International Phonetic Alphabet (IPA), with definitions"
+              url: https://ankiweb.net/shared/info/81778780
+              source: ankiweb
+              access: free
+              card_count: 192
+              evidence: "AnkiWeb: 13 thumbs up, 2 thumbs down (15 reviews, 192 notes); community-standard phonology deck for precise spoken English articulation."
+              note: "Supports clear, internationally intelligible English pronunciation without artificial accent imitation."
+
+capstones:
+  - id: cap-comm-portfolio-18
+    title: "Complete 18-Artifact Professional & Personal Communication Portfolio (Before/After Audited)"
+    stack: "Markdown/LaTeX, Audio/Video Recordings, GitHub/LinkedIn, Application Funnel Tracker"
+    goal: >-
+      Assemble all 18 core artifacts—multi-length introductions, bio, resume/CV, LinkedIn, cover letter, motivation essay, cold/follow-up emails, research statement, 3 essays (technical, argumentative, reflective), recorded talk, interview library, networking examples, and RFC documentation—with early vs. revised drafts demonstrating measurable growth.
+    resume_signal: Tangible proof of clarity, writing rigor, and self-awareness across technical and human contexts.
+    modules_synthesized:
+      - comm-s0-thought-speaking
+      - comm-s0-career-interviews
+      - comm-s1-writing-style
+      - comm-s1-technical-app-writing
+      - comm-s3-cross-cultural-english
+
+  - id: cap-comm-career-campaign
+    title: "2027 Internship & Research Application Campaign (Bangkok/Pathum Thani & Global Remote)"
+    stack: "Target List, Tailored Resumes, Cold Outreach Log, 6-Round Mock Interview Rubrics"
+    goal: >-
+      Execute a disciplined, non-spammy internship search targeting high-ownership systems, AI infra, security, and research-engineering teams with tracked funnel analytics and continuous bottleneck diagnosis.
+    resume_signal: Repeatable career-navigation system converting real engineering skill into offers.
+    modules_synthesized:
+      - comm-s0-career-interviews
+      - comm-s1-technical-app-writing
+      - comm-s2-social-networking
+
+  - id: cap-comm-talk-and-journal
+    title: "Public Technical Seminar + 12-Week Reflective Communication & Relational Journal"
+    stack: "Slides, Recorded 15-Minute Technical Talk + Q&A, Structured Reflection & Conflict-Repair Log"
+    goal: >-
+      Deliver a public technical seminar to peers or a university/community group and synthesize 12 weeks of real-world conversation, disagreement, boundary, and emotional-regulation reflections.
+    resume_signal: Demonstrates calm presentation mastery, active listening, and interpersonal maturity.
+    modules_synthesized:
+      - comm-s2-rhetoric-persuasion
+      - comm-s2-social-networking
+      - comm-s3-ei-relationships
+
+career_bridges:
+  - specialty: "Systems / AI / Security Engineering Internships (Thailand & International Remote)"
+    key_prerequisites: "Resume/Portfolio Clarity, Live Technical Reasoning, Project Deep-Dive Storytelling, Thai & English Workplace Fluency"
+    target_orgs:
+      - "Bangkok/Pathum Thani Engineering Teams (Agoda, LINE MAN Wongnai, SCB TechX, KBTG, Shopee/Grab TH, NECTEC/NSTDA)"
+      - "Global Remote Engineering Teams"
+      - "NVIDIA / Google / Anthropic / Cloudflare Internships"
+    entry_pathways: "Direct Engineering Applications, Informational Outreach & Referrals, University Research Lab Collaborations"
+  - specialty: "Research Engineering & Graduate School / Fellowship Applications"
+    key_prerequisites: "Research Statements, Literature Reviews, Academic Talks, Professor Outreach, Peer-Reviewed Technical Prose"
+    target_orgs:
+      - "Top CS/CE PhD Programs (MIT, Stanford, CMU, Berkeley, ETH Zurich)"
+      - "Corporate Research Labs (DeepMind, Anthropic, Microsoft Research, FAIR)"
+      - "Thai National Research Labs"
+    entry_pathways: "Cold Research Inquiries Grounded in Code/Papers, Workshop Papers & Conference Talks"
+  - specialty: "Technical Leadership, Staff Engineering & Cross-Functional Collaboration"
+    key_prerequisites: "Engineering RFCs, Ethical Persuasion, Principled Negotiation, Constructive Code/Design Disagreement, Mentorship"
+    target_orgs:
+      - "High-Ownership Systems & Infrastructure Teams Worldwide"
+    entry_pathways: "Open-Source Maintainer Communication, Design Doc Authorship, Cross-Cultural Team Leadership"

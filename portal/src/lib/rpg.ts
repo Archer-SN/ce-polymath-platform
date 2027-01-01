@@ -240,6 +240,14 @@ const CLASS_PROFILES: Record<string, ClassProfileSeed> = {
     primaryWeapon: "FSRS Graph & Desirable Difficulties",
     base: { mat: 66, sys: 62, phy: 40, res: 82, crf: 86 },
   },
+  "communication-career": {
+    className: "Civic Rhetorician",
+    archetype: "Communicator, Writer & Strategist",
+    tier: "Bridge",
+    motto: "Translates deep technical insight into lucid prose, articulate speech, authentic relationships, and principled career momentum",
+    primaryWeapon: "Aristotelian Rhetoric, Clarity & Empathy",
+    base: { mat: 54, sys: 60, phy: 36, res: 86, crf: 96 },
+  },
   economics: {
     className: "Incentive Cartographer",
     archetype: "Political Economy Analyst",
