@@ -1,0 +1,635 @@
+id: ai-ml-research
+title: ML, Deep Learning & Frontier LLM Research
+subtitle: From Statistical Learning Theory & Optimization to Scaling Laws, Diffusion/Flow Matching, RL Post-Training & Mechanistic Interpretability
+category: stem
+status: flagship
+accent: mauve
+summary: >-
+  A research-scientist 4-stage roadmap from statistical learning theory, non-convex optimization, and modern architectures (Transformers, MoE, SSMs, Diffusion/Flow Matching) to LLM pretraining science, scaling laws, RLHF/RLVR reasoning models, mechanistic interpretability, and frontier AI evaluation & alignment.
+target_audience: >-
+  Computer Engineering & STEM researchers targeting ML/DL/LLM Research Scientist roles, AI research internships, and PhD fellowships at Google DeepMind, Anthropic, OpenAI, Meta FAIR, xAI, and top university labs.
+
+stages:
+  - id: mlres-stage-0
+    number: 0
+    title: Stage 0 — Statistical Learning Theory & Deep Learning Foundations
+    summary: >-
+      Establishes rigorous mathematical fluency in generalization bounds, kernel methods, variational inference, convex and non-convex optimization, and the implicit bias of modern deep network training.
+    modules:
+      - id: mlres-s0-stat-ml
+        code: MLRES-0.1
+        title: Statistical Machine Learning, Kernels & Learning Theory
+        why_it_matters: >-
+          Before chasing frontier architectures, researchers must understand why learning generalizes at all: bias-variance trade-offs, Rademacher complexity, PAC-Bayes bounds, RKHS kernels, and variational approximations underpin every rigorous ML paper.
+        prerequisites:
+          - math-s0-linear-algebra
+          - math-s2-probability
+          - math-s2-math-stats
+          - ce-s0-systems-c
+        courses:
+          - title: Stanford CS229 — Machine Learning
+            institution: Stanford University
+            url: https://cs229.stanford.edu/
+          - title: Stanford CS229T / STAT 231 — Statistical Learning Theory
+            institution: Stanford University
+            instructor: Percy Liang / Tengyu Ma
+            url: https://web.stanford.edu/class/cs229t/
+          - title: CMU 10-701 — Machine Learning
+            institution: Carnegie Mellon University
+            instructor: Tom Mitchell
+            url: https://www.cs.cmu.edu/~tom/10701_sp11/
+        books:
+          - tier: standard
+            title: "Foundations of Machine Learning (2nd Ed.)"
+            author: Mehryar Mohri, Afshin Rostamizadeh & Ameet Talwalkar
+            url: https://cs.nyu.edu/~mohri/mlbook/
+          - tier: standard
+            title: "Probabilistic Machine Learning: An Introduction"
+            author: Kevin P. Murphy
+            url: https://probml.github.io/pml-book/book1.html
+          - tier: advanced
+            title: "The Elements of Statistical Learning (2nd Ed.)"
+            author: Trevor Hastie, Robert Tibshirani & Jerome Friedman
+        papers:
+          - title: "Variational Inference: A Review for Statisticians"
+            authors: David M. Blei, Alp Kucukelbir & Jon D. McAuliffe
+            year: 2017
+            venue: JASA
+            url: https://arxiv.org/abs/1601.00670
+        labs:
+          - title: From-Scratch Kernel Ridge, Random Fourier Features & Coordinate-Ascent Variational Inference
+            kind: coding
+            stack: Python, NumPy, SciPy
+            description: >-
+              Implement kernel ridge regression, Random Fourier Features approximation, and coordinate-ascent mean-field variational inference from scratch; measure empirical Rademacher complexity against observed generalization gaps and compare exact posteriors against the mean-field ELBO.
+            deliverable: Reproducible benchmark notebook comparing empirical complexity bounds, RFF scaling, and ELBO convergence curves.
+        anki_decks:
+          status: available
+          decks:
+            - title: Machine Learning by Brian Spiering
+              url: https://ankiweb.net/shared/info/42614021
+              source: ankiweb
+              access: free
+              card_count: 1602
+              evidence: "AnkiWeb: 16 thumbs up, 0 thumbs down (16 reviews); 1,602 notes covering ML foundations, optimization, kernels, and neural networks (also mirrored in MilesCranmer/anki_science with 267 GitHub stars)."
+              note: Broad mathematical and conceptual ML bedrock covering supervised learning, loss functions, kernels, regularization, and probabilistic modeling.
+            - title: Machine Learning Engineering
+              url: https://ankiweb.net/shared/info/1575034413
+              source: ankiweb
+              access: free
+              card_count: 5342
+              evidence: "AnkiWeb: 7 thumbs up, 0 thumbs down (7 reviews); 5,342 notes curated by a Google DeepMind SWE covering ML, mathematics, programming, and computer systems."
+              note: High-volume deck linking statistical ML theory directly to math and systems implementation.
+
+      - id: mlres-s0-opt-dl-theory
+        code: MLRES-0.2
+        title: Deep Learning Foundations, Optimization & Implicit Bias
+        why_it_matters: >-
+          Modern deep learning succeeds despite extreme non-convexity and overparameterization. Understanding convex optimization, residual conditioning, AdamW, zero-shot width transfer (muP), and grokking separates hyperparameter guesswork from research insight.
+        prerequisites:
+          - mlres-s0-stat-ml
+          - math-s1-real-analysis
+          - math-s1-numerical-linalg
+        courses:
+          - title: Stanford CS231n — Deep Learning for Computer Vision
+            institution: Stanford University
+            url: https://cs231n.stanford.edu/
+          - title: Stanford EE364A — Convex Optimization I
+            institution: Stanford University
+            instructor: Stephen Boyd
+            url: https://web.stanford.edu/class/ee364a/
+          - title: CMU 10-725 — Convex Optimization
+            institution: Carnegie Mellon University
+            instructor: Ryan Tibshirani
+            url: https://www.stat.cmu.edu/~ryantibs/convexopt/
+        books:
+          - tier: intuitive
+            title: "Understanding Deep Learning"
+            author: Simon J. D. Prince
+            url: https://udlbook.github.io/udlbook/
+          - tier: standard
+            title: "Deep Learning"
+            author: Ian Goodfellow, Yoshua Bengio & Aaron Courville
+            url: https://www.deeplearningbook.org/
+          - tier: advanced
+            title: "Convex Optimization"
+            author: Stephen Boyd & Lieven Vandenberghe
+            url: https://web.stanford.edu/~boyd/cvxbook/
+        papers:
+          - title: "Deep Residual Learning for Image Recognition"
+            authors: Kaiming He, Xiangyu Zhang, Shaoqing Ren & Jian Sun
+            year: 2015
+            venue: CVPR
+            url: https://arxiv.org/abs/1512.03385
+          - title: "Decoupled Weight Decay Regularization (AdamW)"
+            authors: Ilya Loshchilov & Frank Hutter
+            year: 2019
+            venue: ICLR
+            url: https://arxiv.org/abs/1711.05101
+          - title: "Tensor Programs V: Tuning Large Neural Networks via Zero-Shot Hyperparameter Transfer (muP)"
+            authors: Greg Yang et al.
+            year: 2022
+            venue: NeurIPS
+            url: https://arxiv.org/abs/2203.03466
+          - title: "Grokking: Generalization Beyond Overfitting on Small Algorithmic Datasets"
+            authors: Alethea Power et al.
+            year: 2022
+            venue: arXiv
+            url: https://arxiv.org/abs/2201.02177
+        labs:
+          - title: Zero-Shot muP Width Transfer & Modular-Arithmetic Grokking Experiment
+            kind: coding
+            stack: Python, PyTorch, matplotlib
+            description: >-
+              Reproduce grokking phase transitions on modular arithmetic under varying weight decay and verify optimal learning-rate invariance across widths 64 to 1024 under muP versus Standard Parameterization.
+            deliverable: Experimental report with LR-sweep coordinate plots comparing muP vs SP and grokking phase-transition diagrams.
+        anki_decks:
+          status: available
+          decks:
+            - title: Anki Decks for DeepLearning.ai Specialization
+              url: https://github.com/ViiSkor/Anki-decks-deeplearning.ai
+              source: github
+              access: free
+              card_count: 661
+              evidence: "GitHub: 85 stars; 5 .apkg decks totaling 661 cards covering Neural Networks, Optimization/BatchNorm, CNNs, and Sequence Models & Attention."
+              note: Structured chapter-by-chapter decks reinforcing backpropagation, initialization, regularization, Adam/RMSProp, and BatchNorm.
+            - title: "MLRF: Machine Learning Research Flashcards"
+              url: https://github.com/Mxbonn/MLRF
+              source: github
+              access: free
+              evidence: "GitHub: 96 stars; 55 paper-grounded flashcard sets (including BatchNorm, Lottery Ticket Hypothesis, Large-Minibatch SGD, SimCLR, and Barlow Twins) with source_to_anki.py exporter."
+              note: Paper-grounded cards ideal for retaining empirical optimization and representation-learning breakthroughs.
+
+  - id: mlres-stage-1
+    number: 1
+    title: Stage 1 — Frontier Architectures & Deep Generative Modeling
+    summary: >-
+      Covers modern sequence and multimodal backbones—dense Transformers, sparse Mixture-of-Experts, and selective State-Space Models—alongside continuous-time generative modeling via Diffusion, Score SDEs, and Flow Matching.
+    modules:
+      - id: mlres-s1-seq-transformers
+        code: MLRES-1.1
+        title: Transformers, State-Space Models, MoE & Multimodal Architectures
+        why_it_matters: >-
+          Architectural inductive biases govern both asymptotic expressivity and hardware efficiency. Comparing attention, sparse routing, and linear-time selective state spaces under controlled FLOP budgets is core day-to-day frontier research.
+        prerequisites:
+          - mlres-s0-opt-dl-theory
+        courses:
+          - title: Stanford CS224n — Natural Language Processing with Deep Learning
+            institution: Stanford University
+            url: https://web.stanford.edu/class/cs224n/
+          - title: UvA Deep Learning Course (Notebooks & Lectures)
+            institution: University of Amsterdam
+            instructor: Phillip Lippe & Efstratios Gavves
+            url: https://uvadlc.github.io/
+          - title: Stanford CS336 — Language Modeling from Scratch
+            institution: Stanford University
+            instructor: Percy Liang & Tatsunori Hashimoto
+            url: https://stanford-cs336.github.io/spring2025/
+        books:
+          - tier: standard
+            title: "Speech and Language Processing (3rd Ed. Draft)"
+            author: Daniel Jurafsky & James H. Martin
+            url: https://web.stanford.edu/~jurafsky/slp3/
+          - tier: standard
+            title: "Deep Learning: Foundations and Concepts"
+            author: Christopher M. Bishop & Hugh Bishop
+            edition_or_year: "2024"
+        papers:
+          - title: "Attention Is All You Need"
+            authors: Ashish Vaswani et al.
+            year: 2017
+            venue: NeurIPS
+            url: https://arxiv.org/abs/1706.03762
+          - title: "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale (ViT)"
+            authors: Alexey Dosovitskiy et al.
+            year: 2021
+            venue: ICLR
+            url: https://arxiv.org/abs/2010.11929
+          - title: "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity"
+            authors: William Fedus, Barret Zoph & Noam Shazeer
+            year: 2022
+            venue: JMLR
+            url: https://arxiv.org/abs/2101.03961
+          - title: "Mamba: Linear-Time Sequence Modeling with Selective State Spaces"
+            authors: Albert Gu & Tri Dao
+            year: 2023
+            venue: COLM
+            url: https://arxiv.org/abs/2312.00752
+        labs:
+          - title: "Controlled Architecture Ablation: Dense Transformer vs. Sparse MoE vs. Selective SSM"
+            kind: coding
+            stack: Python, PyTorch, wandb
+            description: >-
+              Implement RoPE + GQA dense Transformer, Top-2 Sparse MoE with auxiliary load-balancing loss, and a selective scan SSM block under matched active FLOPs and parameter budgets; evaluate on synthetic associative recall and language modeling perplexity.
+            deliverable: Controlled ablation table + loss/recall curves isolating inductive bias differences across sequence lengths.
+        anki_decks:
+          status: available
+          decks:
+            - title: "MLRF: Machine Learning Research Flashcards"
+              url: https://github.com/Mxbonn/MLRF
+              source: github
+              access: free
+              evidence: "GitHub: 96 stars; 55 paper-grounded flashcard sets including Attention Is All You Need, Vision Transformers, CLIP, Mixture-of-Experts, Switch Transformers, Expert Choice, and LoRA."
+              note: Covers core mechanics of attention, ViT patching, sparse MoE routing, and multimodal alignment.
+
+      - id: mlres-s1-generative-models
+        code: MLRES-1.2
+        title: Deep Generative Modeling — Diffusion, Flow Matching & Score SDEs
+        why_it_matters: >-
+          Score-based SDEs and Optimal-Transport Flow Matching unify continuous normalizing flows, denoising diffusion, and probability-flow ODEs—driving state-of-the-art synthesis across images, video, audio, proteins, and robotics policies.
+        prerequisites:
+          - mlres-s0-opt-dl-theory
+          - math-s2-measure-theory
+          - math-s3-functional-highdim
+        courses:
+          - title: MIT 6.S184 — Introduction to Flow Matching and Diffusion Models
+            institution: MIT
+            instructor: Peter Holderrieth & Ezra Erives
+            url: https://diffusion.csail.mit.edu/
+          - title: Stanford CS236 — Deep Generative Models
+            institution: Stanford University
+            instructor: Stefano Ermon
+            url: https://deepgenerativemodels.github.io/
+        books:
+          - tier: advanced
+            title: "Probabilistic Machine Learning: Advanced Topics"
+            author: Kevin P. Murphy
+            url: https://probml.github.io/pml-book/book2.html
+          - tier: standard
+            title: "Deep Generative Modeling (2nd Ed.)"
+            author: Jakub M. Tomczak
+            edition_or_year: "2024"
+        papers:
+          - title: "Denoising Diffusion Probabilistic Models (DDPM)"
+            authors: Jonathan Ho, Ajay Jain & Pieter Abbeel
+            year: 2020
+            venue: NeurIPS
+            url: https://arxiv.org/abs/2006.11239
+          - title: "Score-Based Generative Modeling through Stochastic Differential Equations"
+            authors: Yang Song et al.
+            year: 2021
+            venue: ICLR
+            url: https://arxiv.org/abs/2011.13456
+          - title: "Flow Matching for Generative Modeling"
+            authors: Yaron Lipman et al.
+            year: 2023
+            venue: ICLR
+            url: https://arxiv.org/abs/2210.02747
+          - title: "Scalable Diffusion Models with Transformers (DiT)"
+            authors: William Peebles & Saining Xie
+            year: 2023
+            venue: ICCV
+            url: https://arxiv.org/abs/2212.09748
+        labs:
+          - title: From-Scratch Conditional Flow Matching & DiT Sampler
+            kind: coding
+            stack: Python, PyTorch, torchdiffeq
+            description: >-
+              Implement Optimal-Transport Conditional Flow Matching and DDPM/DDIM samplers on a Diffusion Transformer backbone; systematically compare FID versus number of function evaluations (NFE) and classifier-free guidance scales.
+            deliverable: Clean generative modeling repository + FID-vs-NFE Pareto analysis and sample grids across ODE solvers.
+        anki_decks:
+          status: available
+          decks:
+            - title: "MLRF: Machine Learning Research Flashcards"
+              url: https://github.com/Mxbonn/MLRF
+              source: github
+              access: free
+              evidence: "GitHub: 96 stars; includes dedicated paper flashcard sets for VAEs, Denoising Autoencoders, Diffusion Models, Stable Diffusion, and Diffusion Policy."
+              note: Reinforces variational objectives, score/denoising formulations, latent diffusion, and robotics policy generation.
+
+  - id: mlres-stage-2
+    number: 2
+    title: "Stage 2 — Frontier LLM Science: Pretraining, Scaling Laws & RL Post-Training"
+    summary: >-
+      Moves into frontier foundation model science: web-scale data filtering, IsoFLOP compute-optimal scaling laws, training stability diagnostics, deep reinforcement learning, RLHF/DPO/GRPO, and test-time reasoning compute.
+    modules:
+      - id: mlres-s2-pretraining-scaling
+        code: MLRES-2.1
+        title: LLM Pretraining Science, Data Curation & Scaling Laws
+        why_it_matters: >-
+          Frontier capability gains increasingly come from data quality, deduplication, curriculum mixing, numerical stability (QK-Norm, z-loss), and compute-optimal IsoFLOP extrapolation rather than blind parameter scaling.
+        prerequisites:
+          - mlres-s1-seq-transformers
+          - mlsys-s0-ml-math
+        courses:
+          - title: Stanford CS336 — Language Modeling from Scratch
+            institution: Stanford University
+            instructor: Percy Liang & Tatsunori Hashimoto
+            url: https://stanford-cs336.github.io/spring2025/
+          - title: Stanford CS324 — Large Language Models
+            institution: Stanford University
+            instructor: Percy Liang, Tatsunori Hashimoto & Christopher Ré
+            url: https://stanford-cs324.github.io/winter2022/
+        books:
+          - tier: standard
+            title: "The Smol Training Playbook: The Secrets to Building World-Class LLMs"
+            author: Hugging Face TB Team
+            url: https://huggingface.co/spaces/HuggingFaceTB/smol-training-playbook
+          - tier: intuitive
+            title: "Build a Large Language Model (From Scratch)"
+            author: Sebastian Raschka
+            edition_or_year: "2024"
+        papers:
+          - title: "Scaling Laws for Neural Language Models"
+            authors: Jared Kaplan et al.
+            year: 2020
+            venue: arXiv
+            url: https://arxiv.org/abs/2001.08361
+          - title: "Training Compute-Optimal Large Language Models (Chinchilla)"
+            authors: Jordan Hoffmann et al.
+            year: 2022
+            venue: NeurIPS
+            url: https://arxiv.org/abs/2203.15556
+          - title: "The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale"
+            authors: Guilherme Penedo et al.
+            year: 2024
+            venue: NeurIPS
+            url: https://arxiv.org/abs/2406.17557
+          - title: "DataComp-LM (DCLM): In Search of the Next Generation of Training Sets for Language Models"
+            authors: Jeffrey Li et al.
+            year: 2024
+            venue: NeurIPS
+            url: https://arxiv.org/abs/2406.11794
+        labs:
+          - title: IsoFLOP Scaling-Law Fit & Data-Filtering Ablation Study
+            kind: coding
+            stack: Python, PyTorch, Hugging Face Datasets, MinHash
+            description: >-
+              Build a MinHash LSH deduplication and quality-classifier filtering pipeline, train four IsoFLOP model scales with QK-Norm and z-loss stability telemetry, and extrapolate compute-optimal token-to-parameter ratios across raw vs filtered mixtures.
+            deliverable: Reproducible data pipeline + fitted IsoFLOP frontier plot quantifying effective compute multiplier of data curation.
+        cross_domain_bridge: >-
+          Directly links theoretical pretraining data and scaling-law science with 3D distributed cluster execution in MLSYS-2.1.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Checked AnkiWeb ('scaling laws', 'Chinchilla', 'LLM pretraining', 'FineWeb') and GitHub (Mxbonn/MLRF, awesome-anki); no community-approved Anki deck covers IsoFLOP scaling laws, web-scale data curation, or LLM pretraining stability.
+
+      - id: mlres-s2-posttraining-rl
+        code: MLRES-2.2
+        title: Deep Reinforcement Learning, RLHF, GRPO & Test-Time Reasoning
+        why_it_matters: >-
+          Pretraining produces raw world knowledge; post-training with RLHF, DPO, and verifiable-reward RL (GRPO) unlocks instruction following, tool use, and extended chain-of-thought reasoning that scales with test-time compute.
+        prerequisites:
+          - mlres-s2-pretraining-scaling
+          - math-s2-probability
+        courses:
+          - title: UC Berkeley CS285 — Deep Reinforcement Learning
+            institution: UC Berkeley
+            instructor: Sergey Levine
+            url: https://rail.eecs.berkeley.edu/deeprlcourse/
+          - title: Stanford CS224R — Deep Reinforcement Learning
+            institution: Stanford University
+            instructor: Chelsea Finn
+            url: https://cs224r.stanford.edu/
+          - title: Hugging Face Deep RL Course
+            institution: Hugging Face
+            url: https://huggingface.co/learn/deep-rl-course/unit0/introduction
+        books:
+          - tier: standard
+            title: "Reinforcement Learning: An Introduction (2nd Ed.)"
+            author: Richard S. Sutton & Andrew G. Barto
+            url: http://incompleteideas.net/book/the-book-2nd.html
+          - tier: standard
+            title: "RLHF Book: Reinforcement Learning from Human Feedback"
+            author: Nathan Lambert
+            url: https://rlhfbook.com/
+        papers:
+          - title: "Proximal Policy Optimization Algorithms (PPO)"
+            authors: John Schulman et al.
+            year: 2017
+            venue: arXiv
+            url: https://arxiv.org/abs/1707.06347
+          - title: "Training Language Models to Follow Instructions with Human Feedback (InstructGPT)"
+            authors: Long Ouyang et al.
+            year: 2022
+            venue: NeurIPS
+            url: https://arxiv.org/abs/2203.02155
+          - title: "Direct Preference Optimization (DPO)"
+            authors: Rafael Rafailov et al.
+            year: 2023
+            venue: NeurIPS
+            url: https://arxiv.org/abs/2305.18290
+          - title: "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning"
+            authors: DeepSeek-AI
+            year: 2025
+            venue: arXiv
+            url: https://arxiv.org/abs/2501.12948
+          - title: "Scaling LLM Test-Time Compute Optimally Can Be More Effective Than Scaling Model Parameters"
+            authors: Charlie Snell et al.
+            year: 2024
+            venue: ICLR
+            url: https://arxiv.org/abs/2408.03314
+        labs:
+          - title: From-Scratch DPO & Verifiable-Reward GRPO Reasoning Trainer
+            kind: coding
+            stack: Python, PyTorch, vLLM/Transformers
+            description: >-
+              Implement KL-regularized DPO and Group Relative Policy Optimization (GRPO) on a verifiable math/code reward task; measure pass@k versus test-time compute budget and document reward-hacking and entropy-collapse failure modes.
+            deliverable: Post-training codebase + pass@k vs KL-divergence Pareto report with documented failure-mode traces.
+        anki_decks:
+          status: available
+          decks:
+            - title: RL Book Challenge — Sutton & Barto 2nd Ed. Anki Flashcards
+              url: https://github.com/mtrazzi/rl-book-challenge
+              source: github
+              access: open
+              evidence: "GitHub: 202 stars, MIT license; complete Sutton & Barto 2nd Ed. Anki flashcard summary deck alongside Python implementations of all book exercises."
+              note: Covers MDPs, Bellman equations, dynamic programming, Monte Carlo, TD learning, policy gradients, and function approximation.
+            - title: "MLRF: Machine Learning Research Flashcards"
+              url: https://github.com/Mxbonn/MLRF
+              source: github
+              access: free
+              evidence: "GitHub: 96 stars; includes dedicated paper-grounded flashcard sets for Deep RL, Double Q-Learning, and Proximal Policy Optimization (PPO)."
+              note: Paper-level cards reinforcing policy-gradient stabilization, value bootstrapping, and PPO clipping.
+
+  - id: mlres-stage-3
+    number: 3
+    title: Stage 3 — Mechanistic Interpretability, Alignment, Evals & Frontier Research Craft
+    summary: >-
+      Equips you to inspect model internals causally via transformer circuits and sparse autoencoders, evaluate agentic capabilities with statistical rigor, and publish reproducible frontier AI research.
+    modules:
+      - id: mlres-s3-mech-interp
+        code: MLRES-3.1
+        title: Mechanistic Interpretability, Circuits & Sparse Autoencoders
+        why_it_matters: >-
+          Reverse-engineering trained weights into human-understandable circuits, superposition geometry, and monosemantic sparse features unlocks principled debugging, steering, and safety auditing of frontier foundation models.
+        prerequisites:
+          - mlres-s2-pretraining-scaling
+        courses:
+          - title: ARENA 3.0 — Alignment Research Engineer Accelerator (Mechanistic Interpretability & Transformers)
+            institution: ARENA Education
+            url: https://learn.arena.education/
+            note: Open-source exercises and solutions also maintained at https://github.com/ARENA-education/ARENA_materials.
+          - title: Neel Nanda — Mechanistic Interpretability Getting Started Curriculum
+            institution: Google DeepMind / Neel Nanda
+            instructor: Neel Nanda
+            url: https://www.neelnanda.io/mechanistic-interpretability/getting-started
+        books:
+          - tier: primary
+            title: "Transformer Circuits Thread (Collected Monographs)"
+            author: Anthropic Interpretability Team
+            url: https://transformer-circuits.pub/
+          - tier: standard
+            title: "ARENA Materials & TransformerLens Engineering Reference"
+            author: ARENA & TransformerLens Contributors
+            url: https://github.com/ARENA-education/ARENA_materials
+        papers:
+          - title: "A Mathematical Framework for Transformer Circuits"
+            authors: Nelson Elhage et al.
+            year: 2021
+            venue: Transformer Circuits Thread
+            url: https://transformer-circuits.pub/2021/framework/index.html
+          - title: "Toy Models of Superposition"
+            authors: Nelson Elhage et al.
+            year: 2022
+            venue: Transformer Circuits Thread
+            url: https://transformer-circuits.pub/2022/toy_model/index.html
+          - title: "In-Context Learning and Induction Heads"
+            authors: Catherine Olsson et al.
+            year: 2022
+            venue: Transformer Circuits Thread
+            url: https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html
+          - title: "Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet"
+            authors: Adly Templeton et al.
+            year: 2024
+            venue: Transformer Circuits Thread
+            url: https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html
+        labs:
+          - title: Circuit Discovery with Activation Patching & Top-k Sparse Autoencoder
+            kind: coding
+            stack: Python, PyTorch, TransformerLens
+            description: >-
+              Isolate an algorithmic circuit (Indirect Object Identification or induction heads) via causal path patching, then train a Top-k Sparse Autoencoder on residual stream activations and verify causal feature steering with specificity controls.
+            deliverable: Annotated mechanistic interpretability notebook + SAE reconstruction-vs-sparsity (L0/CE) Pareto curve.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Checked AnkiWeb ('mechanistic interpretability', 'TransformerLens', 'sparse autoencoder', 'ARENA') and GitHub (awesome-anki, MLRF); no community-approved Anki deck covers transformer circuits, superposition, or SAEs.
+
+      - id: mlres-s3-evals-alignment-research
+        code: MLRES-3.2
+        title: Evaluation Science, AI Alignment, Agentic Systems & Research Methodology
+        why_it_matters: >-
+          Weak benchmarks and p-hacked ablations mislead entire subfields. Mastering contamination-resistant agent evaluations, scalable oversight, deception red-teaming, and rigorous experimental design turns engineering skill into durable scientific output.
+        prerequisites:
+          - mlres-s2-posttraining-rl
+          - mlres-s3-mech-interp
+        courses:
+          - title: UC Berkeley CS294-196 — Large Language Model Agents
+            institution: UC Berkeley
+            instructor: Dawn Song & Xinyun Chen
+            url: https://llmagents-learning.org/f24
+          - title: "BlueDot Impact — AI Safety Fundamentals: Technical Alignment"
+            institution: BlueDot Impact
+            url: https://course.aisafetyfundamentals.com/alignment
+        books:
+          - tier: standard
+            title: "Introduction to AI Safety, Ethics, and Society"
+            author: Dan Hendrycks
+            url: https://www.aisafetybook.com/
+          - tier: standard
+            title: "Empirical Methods for Artificial Intelligence"
+            author: Paul R. Cohen
+        papers:
+          - title: "Constitutional AI: Harmlessness from AI Feedback"
+            authors: Yuntao Bai et al.
+            year: 2022
+            venue: arXiv
+            url: https://arxiv.org/abs/2212.08073
+          - title: "Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision"
+            authors: Collin Burns et al.
+            year: 2023
+            venue: ICML
+            url: https://arxiv.org/abs/2312.09390
+          - title: "Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training"
+            authors: Evan Hubinger et al.
+            year: 2024
+            venue: arXiv
+            url: https://arxiv.org/abs/2401.05566
+          - title: "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?"
+            authors: Carlos E. Jimenez et al.
+            year: 2024
+            venue: ICLR
+            url: https://arxiv.org/abs/2310.06770
+        labs:
+          - title: Statistically Rigorous Agent Evaluation Harness & Reproducible Ablation Paper
+            kind: coding
+            stack: Python, Docker, pytest, paired bootstrap CI
+            description: >-
+              Build a sandboxed multi-turn coding/research agent benchmark with contamination audits and paired bootstrap confidence intervals, then author an 8-page NeurIPS-format workshop manuscript reporting complete ablations and negative results.
+            deliverable: Open-source containerized evaluation harness + NeurIPS-formatted research paper PDF with reproduction script.
+        cross_domain_bridge: >-
+          Connects directly to adversarial security testing in SEC-2.1 and meta-learning research methodology in META-3.1.
+        anki_decks:
+          status: gap
+          decks: []
+          gap_reason: >-
+            Checked AnkiWeb ('AI alignment', 'AI safety', 'LLM evaluation', 'SWE-bench') and GitHub (awesome-anki, MLRF); no community-approved Anki deck covers AI alignment, LLM evaluation statistics, or agentic research methodology.
+
+capstones:
+  - id: cap-mlres-scaling-posttrain
+    title: "End-to-End Frontier Mini-LLM: IsoFLOP Pretraining + GRPO Reasoning Post-Training"
+    stack: Python, PyTorch, Triton/FSDP, Weights & Biases, Verifiable Math/Code Harness
+    goal: >-
+      Train a family of compute-optimal mini-LLMs with curated web data and IsoFLOP scaling fits, then apply verifiable-reward GRPO to quantify reasoning capability emergence and test-time compute scaling curves.
+    resume_signal: Flagship research portfolio piece demonstrating full-pipeline foundation model science from data curation through RLVR reasoning.
+    modules_synthesized:
+      - mlres-s1-seq-transformers
+      - mlres-s2-pretraining-scaling
+      - mlres-s2-posttraining-rl
+      - mlsys-s0-ml-math
+
+  - id: cap-mlres-flow-dit
+    title: Conditional Flow Matching Diffusion Transformer with Controlled Sampling & Guidance Study
+    stack: Python, PyTorch, torchdiffeq, FID/IS Eval
+    goal: >-
+      Build an Optimal-Transport Conditional Flow Matching Diffusion Transformer and publish a controlled study comparing ODE/SDE discretizations, guidance schedules, and sample quality under fixed NFE budgets.
+    resume_signal: Strong empirical generative-modeling proof for multimodal, video, and scientific AI research labs.
+    modules_synthesized:
+      - mlres-s0-opt-dl-theory
+      - mlres-s1-generative-models
+      - math-s3-functional-highdim
+
+  - id: cap-mlres-interp-paper
+    title: Original Mechanistic Interpretability / Alignment Workshop Paper with Open-Source Reproduction Package
+    stack: Python, PyTorch, TransformerLens, LaTeX (NeurIPS/ICLR template)
+    goal: >-
+      Produce an original causal circuit or sparse-autoencoder steering study paired with a statistically rigorous evaluation harness and a fully reproducible LaTeX workshop manuscript.
+    resume_signal: Direct research signal for Anthropic, DeepMind Safety, OpenAI Safety, MATS, and PhD admissions committees.
+    modules_synthesized:
+      - mlres-s3-mech-interp
+      - mlres-s3-evals-alignment-research
+
+career_bridges:
+  - specialty: Frontier LLM & Foundation Model Research Scientist
+    key_prerequisites: Pretraining, Scaling Laws, Post-Training/RLVR, Reasoning, PyTorch/JAX
+    target_orgs:
+      - Google DeepMind
+      - Anthropic
+      - OpenAI
+      - Meta FAIR
+      - xAI
+      - Safe Superintelligence (SSI)
+    entry_pathways: Research Scientist / Resident roles, first-author NeurIPS/ICML/ICLR/COLM papers, open-source model releases
+  - specialty: Generative Modeling & Multimodal Research Scientist
+    key_prerequisites: Flow Matching, Diffusion Transformers, Score SDEs, Measure Theory, World Models
+    target_orgs:
+      - Google DeepMind
+      - Runway
+      - Black Forest Labs
+      - NVIDIA Research
+      - Adobe Research
+      - Meta FAIR
+    entry_pathways: PhD / Research Internships, CVPR/ICLR/NeurIPS publications
+  - specialty: Mechanistic Interpretability, Alignment & Evals Researcher
+    key_prerequisites: Transformer Circuits, SAEs, Scalable Oversight, Frontier Evals, Agentic Safety
+    target_orgs:
+      - Anthropic
+      - OpenAI Safety
+      - Google DeepMind Safety
+      - UK/US AISI
+      - METR
+      - Redwood Research
+    entry_pathways: ARENA/MATS fellowships, Transformer Circuits monographs & ICML/NeurIPS workshop/main-track papers

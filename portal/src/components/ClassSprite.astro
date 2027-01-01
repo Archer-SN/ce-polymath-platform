@@ -47,11 +47,12 @@ interface CharacterPalette {
     | "book"
     | "scales"
     | "globe"
-    | "polyhedron";
+    | "polyhedron"
+    | "neuralnet";
   label: string;
 }
 
-// 16 16Personalities (ENTJ Commander)-inspired flat-geometric vector characters
+// 17 16Personalities (ENTJ Commander)-inspired flat-geometric vector characters
 const CHARACTERS: Record<string, CharacterPalette> = {
   // Axiomatic Architect (Mathematics) — Royal indigo & antique-gold scholar-commander with icosahedron
   mathematics: {
@@ -232,6 +233,29 @@ const CHARACTERS: Record<string, CharacterPalette> = {
     outfit: "blazer",
     prop: "hypercube",
     label: "Tensor Forgemaster — AI/ML Systems",
+  },
+
+  // Neural Theorist (ML, DL & Frontier LLM Research) — Cosmic orchid & luminous violet/cyan blazer with attention graph
+  "ai-ml-research": {
+    bg: "#211636",
+    bgShape: "#352157",
+    ring: "#b985f7",
+    glow: "rgba(185, 133, 247, 0.44)",
+    skin: "#f0c9ad",
+    skinShade: "#d4a483",
+    hair: "#211830",
+    hairHi: "#473466",
+    coat: "#5e35b1",
+    coatShade: "#3f227a",
+    lapel: "#a78bfa",
+    shirt: "#f5f0ff",
+    accent: "#67e8f9",
+    accentHi: "#cffafe",
+    hairStyle: "swept",
+    outfit: "blazer",
+    eyewear: "round",
+    prop: "neuralnet",
+    label: "Neural Theorist — ML, Deep Learning & Frontier LLM Research",
   },
 
   // Cryptographic Sentinel (Security Research) — Crimson/slate upturned collar & ward shield
@@ -709,6 +733,32 @@ const c = CHARACTERS[disciplineId] || CHARACTERS["distributed-systems"];
           <line x1="0" y1="-15" x2="0" y2="15" stroke={c.accentHi} stroke-width="1.1" opacity="0.7" />
           <line x1="-13" y1="-7" x2="10" y2="-2" stroke={c.accentHi} stroke-width="1" opacity="0.6" />
           <line x1="13" y1="-7" x2="-10" y2="-2" stroke={c.accentHi} stroke-width="1" opacity="0.6" />
+        </g>
+      )}
+      {c.prop === "neuralnet" && (
+        <g transform="translate(92, 84)">
+          <rect x="-15" y="-14" width="30" height="28" rx="6" fill="#18102b" stroke={c.ring} stroke-width="1.6" opacity="0.92" />
+          <g stroke={c.accent} stroke-width="1.2" opacity="0.72">
+            <line x1="-9" y1="-7" x2="0" y2="-9" />
+            <line x1="-9" y1="-7" x2="0" y2="0" />
+            <line x1="-9" y1="0" x2="0" y2="-9" />
+            <line x1="-9" y1="0" x2="0" y2="0" />
+            <line x1="-9" y1="0" x2="0" y2="9" />
+            <line x1="-9" y1="7" x2="0" y2="0" />
+            <line x1="-9" y1="7" x2="0" y2="9" />
+            <line x1="0" y1="-9" x2="9" y2="-5" />
+            <line x1="0" y1="0" x2="9" y2="-5" />
+            <line x1="0" y1="0" x2="9" y2="5" />
+            <line x1="0" y1="9" x2="9" y2="5" />
+          </g>
+          <circle cx="-9" cy="-7" r="2.3" fill={c.accentHi} />
+          <circle cx="-9" cy="0" r="2.3" fill={c.accent} />
+          <circle cx="-9" cy="7" r="2.3" fill={c.accentHi} />
+          <circle cx="0" cy="-9" r="2.5" fill="#e9d5ff" />
+          <circle cx="0" cy="0" r="2.6" fill={c.accentHi} />
+          <circle cx="0" cy="9" r="2.5" fill="#e9d5ff" />
+          <circle cx="9" cy="-5" r="2.6" fill={c.accentHi} />
+          <circle cx="9" cy="5" r="2.6" fill={c.ring} />
         </g>
       )}
     </g>

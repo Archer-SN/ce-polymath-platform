@@ -184,6 +184,14 @@ const CLASS_PROFILES: Record<string, ClassProfileSeed> = {
     primaryWeapon: "CUDA, Triton & PagedAttention",
     base: { mat: 86, sys: 98, phy: 72, res: 95, crf: 94 },
   },
+  "ai-ml-research": {
+    className: "Neural Theorist",
+    archetype: "ML, DL & LLM Research Scientist",
+    tier: "Apex",
+    motto: "Proves generalization bounds, discovers scaling laws, trains reasoning agents, and reverse-engineers circuits inside frontier models",
+    primaryWeapon: "Chinchilla, Flow Matching & GRPO",
+    base: { mat: 96, sys: 82, phy: 44, res: 100, crf: 92 },
+  },
   "security-research": {
     className: "Cryptographic Sentinel",
     archetype: "Adversarial Systems Analyst",

@@ -1,6 +1,6 @@
 # Curated Community-Approved Anki Decks
 
-This catalog maps every discipline and module in the **CE Polymath Platform** (**16 disciplines**, **119 modules**) to free, community-approved Anki decks—or records an explicit, evidence-backed gap where no qualifying deck exists.
+This catalog maps every discipline and module in the **CE Polymath Platform** (**17 disciplines**, **127 modules**) to free, community-approved Anki decks—or records an explicit, evidence-backed gap where no qualifying deck exists.
 
 > **Generated artifact**: Synchronized deterministically from `curriculum/disciplines/*.yaml` via `node curriculum/scripts/generate-anki-decks.mjs`. Verify sync with `node curriculum/scripts/generate-anki-decks.mjs --check`.
 
@@ -17,6 +17,7 @@ This catalog maps every discipline and module in the **CE Polymath Platform** (*
 | [Computer Engineering & Systems Architecture](#computer-engineering) | `computer-engineering` | flagship | 8 | 4 | 4 | 6 |
 | [Distributed Systems, BFT & Cloud Control](#distributed-systems) | `distributed-systems` | flagship | 7 | 1 | 6 | 4 |
 | [AI, ML Systems & Distributed LLM Inference](#ai-ml-systems) | `ai-ml-systems` | flagship | 7 | 1 | 6 | 4 |
+| [ML, Deep Learning & Frontier LLM Research](#ai-ml-research) | `ai-ml-research` | flagship | 8 | 5 | 3 | 8 |
 | [Computer & Systems Security Research](#security-research) | `security-research` | flagship | 7 | 0 | 7 | 0 |
 | [Infrastructure & Platform Engineering Internals](#infrastructure-internals) | `infrastructure-internals` | flagship | 7 | 4 | 3 | 9 |
 | [Mathematics — From Proof Foundations to Modern Analysis, Probability & Statistics](#mathematics) | `mathematics` | flagship | 8 | 7 | 1 | 12 |
@@ -30,7 +31,7 @@ This catalog maps every discipline and module in the **CE Polymath Platform** (*
 | [Mechanical Engineering & Mechatronics](#mechanical-engineering) | `mechanical-engineering` | flagship | 7 | 0 | 7 | 0 |
 | [Economics & Economic History](#economics) | `economics` | seeded | 6 | 3 | 3 | 6 |
 | [International Relations & Geopolitics](#international-relations) | `international-relations` | seeded | 4 | 0 | 4 | 0 |
-| **Total** | **16 disciplines** | **14 flagship, 2 seeded** | **119** | **38** | **81** | **69** |
+| **Total** | **17 disciplines** | **15 flagship, 2 seeded** | **127** | **43** | **84** | **77** |
 
 ## Computer Engineering & Systems Architecture
 
@@ -82,6 +83,24 @@ This catalog maps every discipline and module in the **CE Polymath Platform** (*
 | Stage 2 | **MLSYS-2.1** — Distributed Training, 3D Parallelism & Collective Communication (`mlsys-s2-distributed-training`) | Gap | — | — | Checked AnkiWeb ("ZeRO", "distributed training", "multi-GPU", "NCCL") and GitHub (loruorg/cogore-anki has 0 stars; AnkiWeb 699301218 has 0 reviews/ratings); no community-approved deck covers 3D parallelism or NCCL collectives. | — |
 | Stage 2 | **MLSYS-2.2** — Distributed LLM Inference Engineering & KV-Cache Systems (`mlsys-s2-llm-inference`) | Gap | — | — | Checked AnkiWeb ("vLLM", "PagedAttention", "KV-cache", "LLM inference") and GitHub (awesome-anki, MLRF); no community-approved Anki deck covers PagedAttention, continuous batching, or disaggregated LLM inference serving. | — |
 | Stage 3 | **MLSYS-3.1** — GPU Cluster Scheduling, Serving SLOs & Datacenter Economics (`mlsys-s3-gpu-fleet-ops`) | Gap | — | — | Checked AnkiWeb and GitHub for GPU cluster scheduling, NVIDIA GPU Operator/Dynamo, and LLM serving SLOs; no community-approved Anki deck exists for AI datacenter fleet operations. | — |
+
+## ML, Deep Learning & Frontier LLM Research
+
+<a id="ai-ml-research"></a>**Discipline ID**: `ai-ml-research` · **Category**: stem · **Tier**: flagship · **Coverage**: 5/8 modules with verified decks (3 explicit gaps, 8 verified deck links)
+
+| Stage | Module | Status | Deck & Source URL | Source / Access | Community-Approval Evidence / Gap Reason | Study Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| Stage 0 | **MLRES-0.1** — Statistical Machine Learning, Kernels & Learning Theory (`mlres-s0-stat-ml`) | Available | [Machine Learning by Brian Spiering](https://ankiweb.net/shared/info/42614021) | AnkiWeb (Free, `free` · 1602 cards) | AnkiWeb: 16 thumbs up, 0 thumbs down (16 reviews); 1,602 notes covering ML foundations, optimization, kernels, and neural networks (also mirrored in MilesCranmer/anki_science with 267 GitHub stars). | Broad mathematical and conceptual ML bedrock covering supervised learning, loss functions, kernels, regularization, and probabilistic modeling. |
+| Stage 0 (cont.) | ↳ **MLRES-0.1** — Statistical Machine Learning, Kernels & Learning Theory (`mlres-s0-stat-ml`) | Available | [Machine Learning Engineering](https://ankiweb.net/shared/info/1575034413) | AnkiWeb (Free, `free` · 5342 cards) | AnkiWeb: 7 thumbs up, 0 thumbs down (7 reviews); 5,342 notes curated by a Google DeepMind SWE covering ML, mathematics, programming, and computer systems. | High-volume deck linking statistical ML theory directly to math and systems implementation. |
+| Stage 0 | **MLRES-0.2** — Deep Learning Foundations, Optimization & Implicit Bias (`mlres-s0-opt-dl-theory`) | Available | [Anki Decks for DeepLearning.ai Specialization](https://github.com/ViiSkor/Anki-decks-deeplearning.ai) | GitHub (Free, `free` · 661 cards) | GitHub: 85 stars; 5 .apkg decks totaling 661 cards covering Neural Networks, Optimization/BatchNorm, CNNs, and Sequence Models & Attention. | Structured chapter-by-chapter decks reinforcing backpropagation, initialization, regularization, Adam/RMSProp, and BatchNorm. |
+| Stage 0 (cont.) | ↳ **MLRES-0.2** — Deep Learning Foundations, Optimization & Implicit Bias (`mlres-s0-opt-dl-theory`) | Available | [MLRF: Machine Learning Research Flashcards](https://github.com/Mxbonn/MLRF) | GitHub (Free, `free`) | GitHub: 96 stars; 55 paper-grounded flashcard sets (including BatchNorm, Lottery Ticket Hypothesis, Large-Minibatch SGD, SimCLR, and Barlow Twins) with source_to_anki.py exporter. | Paper-grounded cards ideal for retaining empirical optimization and representation-learning breakthroughs. |
+| Stage 1 | **MLRES-1.1** — Transformers, State-Space Models, MoE & Multimodal Architectures (`mlres-s1-seq-transformers`) | Available | [MLRF: Machine Learning Research Flashcards](https://github.com/Mxbonn/MLRF) | GitHub (Free, `free`) | GitHub: 96 stars; 55 paper-grounded flashcard sets including Attention Is All You Need, Vision Transformers, CLIP, Mixture-of-Experts, Switch Transformers, Expert Choice, and LoRA. | Covers core mechanics of attention, ViT patching, sparse MoE routing, and multimodal alignment. |
+| Stage 1 | **MLRES-1.2** — Deep Generative Modeling — Diffusion, Flow Matching & Score SDEs (`mlres-s1-generative-models`) | Available | [MLRF: Machine Learning Research Flashcards](https://github.com/Mxbonn/MLRF) | GitHub (Free, `free`) | GitHub: 96 stars; includes dedicated paper flashcard sets for VAEs, Denoising Autoencoders, Diffusion Models, Stable Diffusion, and Diffusion Policy. | Reinforces variational objectives, score/denoising formulations, latent diffusion, and robotics policy generation. |
+| Stage 2 | **MLRES-2.1** — LLM Pretraining Science, Data Curation & Scaling Laws (`mlres-s2-pretraining-scaling`) | Gap | — | — | Checked AnkiWeb ('scaling laws', 'Chinchilla', 'LLM pretraining', 'FineWeb') and GitHub (Mxbonn/MLRF, awesome-anki); no community-approved Anki deck covers IsoFLOP scaling laws, web-scale data curation, or LLM pretraining stability. | — |
+| Stage 2 | **MLRES-2.2** — Deep Reinforcement Learning, RLHF, GRPO & Test-Time Reasoning (`mlres-s2-posttraining-rl`) | Available | [RL Book Challenge — Sutton & Barto 2nd Ed. Anki Flashcards](https://github.com/mtrazzi/rl-book-challenge) | GitHub (Open License, `open`) | GitHub: 202 stars, MIT license; complete Sutton & Barto 2nd Ed. Anki flashcard summary deck alongside Python implementations of all book exercises. | Covers MDPs, Bellman equations, dynamic programming, Monte Carlo, TD learning, policy gradients, and function approximation. |
+| Stage 2 (cont.) | ↳ **MLRES-2.2** — Deep Reinforcement Learning, RLHF, GRPO & Test-Time Reasoning (`mlres-s2-posttraining-rl`) | Available | [MLRF: Machine Learning Research Flashcards](https://github.com/Mxbonn/MLRF) | GitHub (Free, `free`) | GitHub: 96 stars; includes dedicated paper-grounded flashcard sets for Deep RL, Double Q-Learning, and Proximal Policy Optimization (PPO). | Paper-level cards reinforcing policy-gradient stabilization, value bootstrapping, and PPO clipping. |
+| Stage 3 | **MLRES-3.1** — Mechanistic Interpretability, Circuits & Sparse Autoencoders (`mlres-s3-mech-interp`) | Gap | — | — | Checked AnkiWeb ('mechanistic interpretability', 'TransformerLens', 'sparse autoencoder', 'ARENA') and GitHub (awesome-anki, MLRF); no community-approved Anki deck covers transformer circuits, superposition, or SAEs. | — |
+| Stage 3 | **MLRES-3.2** — Evaluation Science, AI Alignment, Agentic Systems & Research Methodology (`mlres-s3-evals-alignment-research`) | Gap | — | — | Checked AnkiWeb ('AI alignment', 'AI safety', 'LLM evaluation', 'SWE-bench') and GitHub (awesome-anki, MLRF); no community-approved Anki deck covers AI alignment, LLM evaluation statistics, or agentic research methodology. | — |
 
 ## Computer & Systems Security Research
 
